@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="G1 What is it? What are they? Where is it? 看圖文法遊戲 74 題"><title>G1 What is it? What are they? Where is it?</title><link rel="stylesheet" href="grammar-games.css?v=20261030-1">
+<style>
+.pic{display:flex;justify-content:center;margin:4px 0 12px}.pic img{max-height:240px;max-width:100%;background:#fff;border-radius:12px;padding:6px;border:2px dashed #cbd5e1}
+.pic.wide img{max-height:none;width:100%;max-width:760px}
+.sec{display:inline-block;background:#127A73;color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:8px}
+.question .blank{display:inline-block;min-width:54px;border-bottom:3px solid #127A73;margin:0 3px}
+.mode-grid .mode small{display:block;font-weight:500;opacity:.75}
+</style></head>
+<body><main class="wrap"><section class="hero"><p class="eyebrow">國小國中高中 Grammar 文法</p><h1>G1 What is it? What are they? Where is it?</h1><p>看圖問答｜be 動詞換位｜單複數＋介系詞｜74 題</p><p class="muted">看圖片，在每個空格輸入答案。It is / It's、They are / They're 都可以。</p><div class="toolbar"><a class="btn" href="dashboard.html#grammar">← 回 Dashboard</a></div></section>
+<section id="select" class="card"><h2>🕹️ 選擇遊戲模式</h2><div class="mode-grid">
+<button class="mode" data-count="74"><b>🏆 全部挑戰</b><span>74 題｜依單元順序</span></button>
+<button class="mode" data-count="20" data-shuffle="1"><b>⚡ 隨機 20 題</b><span>洗牌挑戰｜累積連勝</span></button>
+<button class="mode" data-sec="W,P1"><b>🔁 換位置＋玩具箱</b><span>22 題｜Is it? Are they?｜What is it?</span></button>
+<button class="mode" data-sec="P2"><b>🦁 動物園＋禮物袋</b><span>16 題｜a / an＋單複數</span></button>
+<button class="mode" data-sec="P3A,P3B"><b>✅ Yes / No 簡答</b><span>20 題｜it, he, she, you, we, they, I</span></button>
+<button class="mode" data-sec="P4A,P4B"><b>📍 Where is / are?</b><span>16 題｜in, on, under, behind, in front of, next to</span></button>
+</div><p id="best" class="best"></p></section>
+<section id="quiz" class="card hidden"><div class="hud"><span id="hearts">❤️❤️❤️</span><span>⭐ <b id="score">0</b></span><span>🔥 <b id="streak">0</b></span></div><div class="progress"><div id="bar" class="bar"></div></div><div id="meta" class="meta"></div><div id="sec"></div><div id="pic" class="pic"></div><div id="question" class="question"></div><div id="answerArea"></div><div id="feedback" class="feedback hidden"></div><div id="explain" class="explain hidden"></div><div class="actions"><button id="check" class="btn primary">送出答案</button><button id="next" class="btn primary hidden">下一題 →</button><button id="finish" class="btn danger">結束遊戲</button></div></section>
+<section id="result" class="card hidden"><h2>🎉 遊戲結果</h2><div id="summary" class="summary"></div><div id="wrongList"></div><div class="actions"><button id="download" class="btn primary">下載錯題 DOCX</button><button id="restart" class="btn">再玩一次</button></div></section></main>
+<script src="g1-what-where-grammar-data.js?v=20261129-1"></script>
+<script src="g1-what-where-grammar.js?v=20261129-1"></script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261128-3" defer></script>
+</body></html>
