@@ -1,4 +1,4 @@
-/* reward-games.js — 每答對 5 題解鎖一次一分鐘小遊戲（翻牌比大小・井字遊戲・打地鼠三態・彈弓砸塔）。
+/* reward-games.js — 每答對 5 題解鎖一次一分鐘小遊戲（恐龍跳躍・恐龍射擊・打地鼠三態・彈弓砸塔）。
    Drop-in: <script src="/high-school-blank-translation-quiz/reward-games.js?v=..." defer></script>
    Detects correct answers automatically (.feedback.ok, .q.right, .option-btn.correct without .incorrect).
    Pages can also call window.RewardGames.correct(). Games ported from verb-forms-arcade.html. */
@@ -7,7 +7,7 @@
   if (window.RewardGames) return;
   const EVERY = 5;
   const GAMES = [
-    { id: 'cards', name: '翻牌比大小', desc: '記住最高分的牌，洗牌後猜它在哪' },
+    { id: 'run', name: '恐龍跳躍', desc: '按空白鍵或點畫面，跳過仙人掌｜60 秒' },
     { id: 'dino', name: '恐龍射擊', desc: '點恐龍射擊，別讓牠們跑到城牆｜60 秒' },
     { id: 'moles', name: '打地鼠三態', desc: '40 秒內只敲正確的過去式' },
     { id: 'sling', name: '彈弓砸塔', desc: '拉彈弓打下木塔上的星星｜60 秒' },
@@ -120,7 +120,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     arena.innerHTML = `<h3 id="rg-title">選一個小遊戲！</h3><p>你已經答對 ${count} 題。選一個一分鐘小遊戲，玩完再回來繼續作答。</p>
       <div class="rg-picks">${GAMES.map(g => `<button class="rg-pick" type="button" data-g="${g.id}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('')}</div>
       <button class="rg-btn ghost" type="button" id="rg-later">等一下再玩</button>`;
-    arena.querySelectorAll('.rg-pick').forEach(b => b.onclick = () => { tickets--; lastGame = b.dataset.g; ({ cards: gameCards, dino: gameDino, moles: gameMoles, sling: gameSling })[b.dataset.g](); });
+    arena.querySelectorAll('.rg-pick').forEach(b => b.onclick = () => { tickets--; lastGame = b.dataset.g; ({ run: gameRun, dino: gameDino, moles: gameMoles, sling: gameSling })[b.dataset.g](); });
     q('#rg-later').onclick = close;
     arena.querySelector('.rg-pick').focus();
   }
@@ -132,47 +132,82 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && open()) close(); });
 
-  /* 1. 翻牌比大小 */
-  function gameCards() {
-    const vals = shuffle([10, 20, 30, 50, 100]); const top = Math.max(...vals);
-    arena.innerHTML = `<h3 id="rg-title">翻牌比大小</h3><p id="rg-msg">記住 <b style="color:var(--gold)">${top}</b> 分在哪一張！</p><div class="rg-table" id="rg-table"></div><div class="rg-result" id="rg-result"></div>`;
-    const table = q('#rg-table'); const slots = vals.map((_, i) => i);
-    const cards = vals.map(val => {
-      const c = document.createElement('button'); c.type = 'button'; c.className = 'rg-card'; c.disabled = true;
-      c.innerHTML = `<div class="in"><div class="f${val === top ? ' top' : ''}">${val}</div><div class="b"></div></div>`;
-      c.dataset.val = val; table.appendChild(c); return c;
-    });
-    const place = () => cards.forEach((c, i) => { c.style.left = (slots[i] * 20 + 1) + '%'; });
-    place();
-    later(() => { cards.forEach(c => c.classList.add('down')); q('#rg-msg').textContent = '洗牌中…盯緊它！'; }, 1800);
-    let swaps = 0;
-    later(() => {
-      every(() => {
-        if (swaps >= 9) return;
-        const a = Math.floor(Math.random() * 5); let b = Math.floor(Math.random() * 5); if (b === a) b = (a + 1) % 5;
-        [slots[a], slots[b]] = [slots[b], slots[a]]; place(); swaps++;
-        if (swaps === 9) later(pickable, 450);
-      }, 380);
-    }, 2400);
-    function pickable() {
-      const MAX = 4; let left = MAX, best = 0;
-      const msg = () => { q('#rg-msg').innerHTML = `最高分的牌在哪裡？你有 <b style="color:var(--gold)">${left}</b> 次機會！`; };
-      msg();
-      cards.forEach(c => {
-        c.disabled = false; c.classList.add('pickable'); c.onclick = () => {
-          if (c.classList.contains('picked')) return;
-          left--; c.disabled = true; c.classList.remove('pickable'); c.classList.add('picked'); c.classList.remove('down');
-          const val = +c.dataset.val; best = Math.max(best, val);
-          const end = val === top || left === 0;
-          if (!end) { q('#rg-msg').innerHTML = `這張是 ${val} 分，不是最高分！還有 <b style="color:var(--gold)">${left}</b> 次機會`; return; }
-          cards.forEach(x => { x.disabled = true; x.classList.remove('pickable'); x.onclick = null; });
-          later(() => cards.forEach(x => x.classList.remove('down')), 700);
-          const used = MAX - left;
-          if (val === top) award(top, `第 ${used} 次就猜中最高分！+${top}`);
-          else award(best, `4 次機會用完了，最高分的牌沒找到。得到 +${best} 分`);
-        };
-      });
+  /* 1. 恐龍跳躍 */
+  /* 恐龍跳躍 core (endless runner): space / ↑ / tap to jump over cacti. onPoint(n) per obstacle cleared. Returns stop(). */
+  function dinoRunner(cv, opt) {
+    const W = 760, H = 400, GY = 330, PM = opt.pointScale || 1;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const G = 2300, JUMP = 860, DX = 90, DS = 50;
+    let y = 0, vy = 0, speed, obs, clouds, spawnT, dist, dead = 0, runPts, best = 0, raf, run = true, last = performance.now(), AC = null, legT = 0;
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
+    const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
+    function reset() { y = 0; vy = 0; speed = 330; obs = []; spawnT = 1; dist = 0; runPts = 0; dead = 0; clouds = [0, 1, 2].map(i => ({ x: 120 + i * 260, y: 50 + Math.random() * 80 })); }
+    reset();
+    function jump() {
+      if (!run) return;
+      if (dead) { if (dead > .6) reset(); return; }
+      if (y === 0) { vy = -JUMP; beep(660, .08, 'square', .04); }
     }
+    const key = e => { if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); jump(); } };
+    const down = e => { e.preventDefault(); jump(); };
+    window.addEventListener('keydown', key); cv.addEventListener('pointerdown', down);
+    cv.style.touchAction = 'none'; cv.style.cursor = 'pointer';
+    function spawn() {
+      const r = Math.random();
+      if (r < .2 && dist > 1500) obs.push({ x: W + 30, kind: 'bird', w: 40, h: 30, yy: GY - 62 - Math.random() * 18, e: '🦅', s: 38 });
+      else { const n = r < .7 ? 1 : r < .92 ? 2 : 3, s = 40 + Math.floor(Math.random() * 14); obs.push({ x: W + 30, kind: 'cactus', n, w: n * s * .62, h: s * .9, s, e: '🌵' }); }
+    }
+    function hit(o) {
+      const dx1 = DX - DS * .32, dx2 = DX + DS * .32, dy2 = GY + y - 4, dy1 = dy2 - DS * .78;
+      const ox1 = o.x + 4, ox2 = o.x + o.w - 4, oy2 = o.kind === 'bird' ? o.yy : GY, oy1 = oy2 - o.h + 4;
+      return dx1 < ox2 && dx2 > ox1 && dy1 < oy2 && dy2 > oy1;
+    }
+    function loop(now) {
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
+      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      if (!dead) {
+        speed += 9 * dt; dist += speed * dt; legT += dt * speed / 40;
+        vy += G * dt; y = Math.min(0, y + vy * dt); if (y === 0) vy = 0;
+        spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = (0.75 + Math.random() * 1.1) * 330 / speed + .35; }
+        obs.forEach(o => { o.x -= speed * dt * (o.kind === 'bird' ? 1.12 : 1); if (!o.passed && o.x + o.w < DX - 20) { o.passed = true; runPts += PM; opt.onPoint && opt.onPoint(PM); } });
+        obs = obs.filter(o => o.x > -80);
+        if (obs.some(hit)) { dead = .001; best = Math.max(best, Math.floor(dist / 10)); beep(140, .35, 'sawtooth', .07); }
+        clouds.forEach(c => { c.x -= speed * .15 * dt; if (c.x < -80) { c.x = W + 40; c.y = 40 + Math.random() * 90; } });
+      } else dead += dt;
+      // draw
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#e2e8f0'; clouds.forEach(c => { ctx.beginPath(); ctx.ellipse(c.x, c.y, 38, 13, 0, 0, 7); ctx.ellipse(c.x + 22, c.y - 8, 22, 12, 0, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#475569'; ctx.fillRect(0, GY, W, 3);
+      ctx.fillStyle = '#94a3b8'; for (let i = 0; i < 26; i++) { const gx = ((i * 53 - dist * 1) % W + W) % W; ctx.fillRect(gx, GY + 10 + (i % 3) * 9, 6 + (i % 4) * 3, 2); }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      obs.forEach(o => {
+        if (o.kind === 'bird') { ctx.font = `${o.s}px serif`; ctx.fillText(o.e, o.x + o.w / 2, o.yy + Math.sin(now / 90) * 3); }
+        else { ctx.font = `${o.s}px serif`; for (let i = 0; i < o.n; i++) ctx.fillText(o.e, o.x + o.s * .31 + i * o.s * .62, GY + 4); }
+      });
+      ctx.save(); ctx.translate(DX, GY + y + 2); ctx.scale(-1, 1);
+      if (dead) ctx.rotate(-.35);
+      ctx.font = `${DS}px serif`; ctx.fillText('🦖', 0, (y === 0 && !dead) ? -Math.abs(Math.sin(legT)) * 3 : 0); ctx.restore();
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 20px "Courier New",monospace'; ctx.textAlign = 'right';
+      ctx.fillText(`HI ${String(best).padStart(5, '0')}  ${String(Math.floor(dist / 10)).padStart(5, '0')}`, W - 16, 32);
+      ctx.textAlign = 'center';
+      if (dist < 200 && !dead) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵 / ↑ 或點畫面跳躍！', W / 2, 150); }
+      if (dead) { ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 30px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('撞到了！', W / 2, 140); if (dead > .6) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵或點畫面再跑一次', W / 2, 180); } }
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    raf = requestAnimationFrame(loop);
+    return stop;
+  }
+  function gameRun() {
+    arena.innerHTML = `<h3 id="rg-title">恐龍跳躍</h3><p>按空白鍵、↑ 或點畫面跳過仙人掌！每跳過一個 +5。撞到可以再跑。60 秒</p><p>分數 <b id="rg-rscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    const token = ++TOKEN; let score = 0; const t0 = Date.now();
+    const stopG = dinoRunner(q('#rg-cv'), { pointScale: 5, alive: () => token === TOKEN, onPoint: p => { score += p; const e = q('#rg-rscore'); if (e) e.textContent = score; } });
+    const iv = every(() => {
+      const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
+      if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！跳過障礙得到 +${score} 分`); }
+    }, 200);
   }
 
   /* 2. 恐龍射擊 */

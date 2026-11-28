@@ -1,5 +1,5 @@
 /* 國中2000字 reward mini-games: every 5 correct answers -> one 60-second game.
-   Games rotate: 打地鼠 → 小精靈 → 恐龍射擊 → 找最大牌 → 射擊.
+   Games rotate: 打地鼠 → 小精靈 → 恐龍射擊 → 恐龍跳躍 → 射擊.
    Usage: J2KGames.after(correctCount, continueFn)  (calls continueFn right away if no game is due) */
 (function () {
   const GAME_SECONDS = 60, EVERY = 5;
@@ -195,36 +195,79 @@
     return dinoShooter(cv, { pointScale: 1, onHit: p => api.add(p) });
   }
 
-  function cards(stage, api) {
-    api.help("記住最大的數字在哪張牌！牌會蓋起來洗牌，猜中 +2");
-    const msg = document.createElement("div"); msg.className = "j2k-msg"; stage.appendChild(msg);
-    const area = document.createElement("div"); area.style.cssText = "position:relative;height:240px"; stage.appendChild(area);
-    const slots = [4, 36, 68]; let els = [], slotOf = [], vals = [], round = 0, timers = [], canPick = false;
-    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-    const place = () => els.forEach((e, i) => e.style.left = slots[slotOf[i]] + "%");
-    const startRound = () => {
-      area.innerHTML = ""; round++; canPick = false;
-      const nums = [100, 50, 10].map(n => n + rand(9)); nums.sort(() => Math.random() - .5); vals = nums;
-      els = vals.map((v, i) => { const d = document.createElement("div"); d.className = "j2k-card up"; d.textContent = v; area.appendChild(d);
-        d.addEventListener("click", () => pick(i)); return d; });
-      slotOf = [0, 1, 2]; place(); msg.textContent = `第 ${round} 回合：記住最大的牌！`;
-      later(() => { els.forEach(e => e.className = "j2k-card down"); msg.textContent = "洗牌中…"; shuffle(3 + round * 2, Math.max(180, 420 - round * 40)); }, 1400);
-    };
-    const shuffle = (n, ms) => {
-      if (n <= 0) { canPick = true; msg.textContent = "最大的牌在哪裡？點一張！"; return; }
-      const a = rand(3); let b = rand(3); while (b === a) b = rand(3);
-      const ia = slotOf.indexOf(a), ib = slotOf.indexOf(b); slotOf[ia] = b; slotOf[ib] = a;
-      els.forEach(e => e.style.transition = `left ${ms / 1000}s ease`); place(); later(() => shuffle(n - 1, ms), ms + 40);
-    };
-    const pick = i => {
-      if (!canPick) return; canPick = false;
-      const max = vals.indexOf(Math.max(...vals));
-      els.forEach((e, k) => e.className = "j2k-card " + (k === max ? "win" : "up"));
-      if (i === max) { api.add(2); msg.textContent = "🎯 猜對了！+2"; } else msg.textContent = "差一點！最大的是發亮的那張";
-      later(startRound, 1300);
-    };
-    startRound();
-    return () => timers.forEach(clearTimeout);
+  /* 恐龍跳躍 core (endless runner): space / ↑ / tap to jump over cacti. onPoint(n) per obstacle cleared. Returns stop(). */
+  function dinoRunner(cv, opt) {
+    const W = 760, H = 400, GY = 330, PM = opt.pointScale || 1;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const G = 2300, JUMP = 860, DX = 90, DS = 50;
+    let y = 0, vy = 0, speed, obs, clouds, spawnT, dist, dead = 0, runPts, best = 0, raf, run = true, last = performance.now(), AC = null, legT = 0;
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
+    const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
+    function reset() { y = 0; vy = 0; speed = 330; obs = []; spawnT = 1; dist = 0; runPts = 0; dead = 0; clouds = [0, 1, 2].map(i => ({ x: 120 + i * 260, y: 50 + Math.random() * 80 })); }
+    reset();
+    function jump() {
+      if (!run) return;
+      if (dead) { if (dead > .6) reset(); return; }
+      if (y === 0) { vy = -JUMP; beep(660, .08, 'square', .04); }
+    }
+    const key = e => { if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); jump(); } };
+    const down = e => { e.preventDefault(); jump(); };
+    window.addEventListener('keydown', key); cv.addEventListener('pointerdown', down);
+    cv.style.touchAction = 'none'; cv.style.cursor = 'pointer';
+    function spawn() {
+      const r = Math.random();
+      if (r < .2 && dist > 1500) obs.push({ x: W + 30, kind: 'bird', w: 40, h: 30, yy: GY - 62 - Math.random() * 18, e: '🦅', s: 38 });
+      else { const n = r < .7 ? 1 : r < .92 ? 2 : 3, s = 40 + Math.floor(Math.random() * 14); obs.push({ x: W + 30, kind: 'cactus', n, w: n * s * .62, h: s * .9, s, e: '🌵' }); }
+    }
+    function hit(o) {
+      const dx1 = DX - DS * .32, dx2 = DX + DS * .32, dy2 = GY + y - 4, dy1 = dy2 - DS * .78;
+      const ox1 = o.x + 4, ox2 = o.x + o.w - 4, oy2 = o.kind === 'bird' ? o.yy : GY, oy1 = oy2 - o.h + 4;
+      return dx1 < ox2 && dx2 > ox1 && dy1 < oy2 && dy2 > oy1;
+    }
+    function loop(now) {
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
+      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      if (!dead) {
+        speed += 9 * dt; dist += speed * dt; legT += dt * speed / 40;
+        vy += G * dt; y = Math.min(0, y + vy * dt); if (y === 0) vy = 0;
+        spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = (0.75 + Math.random() * 1.1) * 330 / speed + .35; }
+        obs.forEach(o => { o.x -= speed * dt * (o.kind === 'bird' ? 1.12 : 1); if (!o.passed && o.x + o.w < DX - 20) { o.passed = true; runPts += PM; opt.onPoint && opt.onPoint(PM); } });
+        obs = obs.filter(o => o.x > -80);
+        if (obs.some(hit)) { dead = .001; best = Math.max(best, Math.floor(dist / 10)); beep(140, .35, 'sawtooth', .07); }
+        clouds.forEach(c => { c.x -= speed * .15 * dt; if (c.x < -80) { c.x = W + 40; c.y = 40 + Math.random() * 90; } });
+      } else dead += dt;
+      // draw
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#e2e8f0'; clouds.forEach(c => { ctx.beginPath(); ctx.ellipse(c.x, c.y, 38, 13, 0, 0, 7); ctx.ellipse(c.x + 22, c.y - 8, 22, 12, 0, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#475569'; ctx.fillRect(0, GY, W, 3);
+      ctx.fillStyle = '#94a3b8'; for (let i = 0; i < 26; i++) { const gx = ((i * 53 - dist * 1) % W + W) % W; ctx.fillRect(gx, GY + 10 + (i % 3) * 9, 6 + (i % 4) * 3, 2); }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      obs.forEach(o => {
+        if (o.kind === 'bird') { ctx.font = `${o.s}px serif`; ctx.fillText(o.e, o.x + o.w / 2, o.yy + Math.sin(now / 90) * 3); }
+        else { ctx.font = `${o.s}px serif`; for (let i = 0; i < o.n; i++) ctx.fillText(o.e, o.x + o.s * .31 + i * o.s * .62, GY + 4); }
+      });
+      ctx.save(); ctx.translate(DX, GY + y + 2); ctx.scale(-1, 1);
+      if (dead) ctx.rotate(-.35);
+      ctx.font = `${DS}px serif`; ctx.fillText('🦖', 0, (y === 0 && !dead) ? -Math.abs(Math.sin(legT)) * 3 : 0); ctx.restore();
+      ctx.fillStyle = '#334155'; ctx.font = 'bold 20px "Courier New",monospace'; ctx.textAlign = 'right';
+      ctx.fillText(`HI ${String(best).padStart(5, '0')}  ${String(Math.floor(dist / 10)).padStart(5, '0')}`, W - 16, 32);
+      ctx.textAlign = 'center';
+      if (dist < 200 && !dead) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵 / ↑ 或點畫面跳躍！', W / 2, 150); }
+      if (dead) { ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 30px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('撞到了！', W / 2, 140); if (dead > .6) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵或點畫面再跑一次', W / 2, 180); } }
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    raf = requestAnimationFrame(loop);
+    return stop;
+  }
+  function runner(stage, api) {
+    api.help("按空白鍵、↑ 或點畫面跳過仙人掌！每跳過一個 +1，撞到可以再跑。");
+    const box = document.createElement("div"); box.style.cssText = "width:100%;max-width:760px;margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid #cbd5e1";
+    const cv = document.createElement("canvas"); cv.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:760/400";
+    box.appendChild(cv); stage.appendChild(box);
+    return dinoRunner(cv, { pointScale: 1, onPoint: p => api.add(p) });
   }
 
   function shooting(stage, api) {
@@ -250,7 +293,7 @@
     return () => cancelAnimationFrame(raf);
   }
 
-  const GAMES = [["打地鼠", whack], ["小精靈 Pac-Man", pacman], ["恐龍射擊", dino], ["找最大牌", cards], ["射擊氣球", shooting]];
+  const GAMES = [["打地鼠", whack], ["小精靈 Pac-Man", pacman], ["恐龍射擊", dino], ["恐龍跳躍", runner], ["射擊氣球", shooting]];
 
   function play(onDone) {
     addCss();
