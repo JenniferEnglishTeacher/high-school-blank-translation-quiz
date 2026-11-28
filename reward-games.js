@@ -1,4 +1,4 @@
-/* reward-games.js — 每答對 5 題解鎖一次一分鐘小遊戲（恐龍跳躍・恐龍射擊・打地鼠三態・彈弓砸塔）。
+/* reward-games.js — 每答對 5 題解鎖一次一分鐘小遊戲（恐龍跳躍・恐龍射擊・打地鼠三態・彈弓砸塔・魔法貓咪）。
    Drop-in: <script src="/high-school-blank-translation-quiz/reward-games.js?v=..." defer></script>
    Detects correct answers automatically (.feedback.ok, .q.right, .option-btn.correct without .incorrect).
    Pages can also call window.RewardGames.correct(). Games ported from verb-forms-arcade.html. */
@@ -11,6 +11,7 @@
     { id: 'dino', name: '恐龍射擊', desc: '點恐龍射擊，別讓牠們跑到城牆｜60 秒' },
     { id: 'moles', name: '打地鼠三態', desc: '40 秒內只敲正確的過去式' },
     { id: 'sling', name: '彈弓砸塔', desc: '拉彈弓打下木塔上的星星｜60 秒' },
+    { id: 'ghost', name: '魔法貓咪', desc: '📱 用手指在螢幕上畫出鬼魂頭上的符號｜60 秒' },
   ];
   // base, past, wrong forms (for moles)
   const VERBS = [['go', 'went', 'goed', 'gone'], ['eat', 'ate', 'eated', 'eaten'], ['see', 'saw', 'seed', 'seen'], ['buy', 'bought', 'buyed', 'brought'], ['bring', 'brought', 'bringed', 'brang'],
@@ -120,7 +121,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     arena.innerHTML = `<h3 id="rg-title">選一個小遊戲！</h3><p>你已經答對 ${count} 題。選一個一分鐘小遊戲，玩完再回來繼續作答。</p>
       <div class="rg-picks">${GAMES.map(g => `<button class="rg-pick" type="button" data-g="${g.id}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('')}</div>
       <button class="rg-btn ghost" type="button" id="rg-later">等一下再玩</button>`;
-    arena.querySelectorAll('.rg-pick').forEach(b => b.onclick = () => { tickets--; lastGame = b.dataset.g; ({ run: gameRun, dino: gameDino, moles: gameMoles, sling: gameSling })[b.dataset.g](); });
+    arena.querySelectorAll('.rg-pick').forEach(b => b.onclick = () => { tickets--; lastGame = b.dataset.g; ({ run: gameRun, dino: gameDino, moles: gameMoles, sling: gameSling, ghost: gameGhost })[b.dataset.g](); });
     q('#rg-later').onclick = close;
     arena.querySelector('.rg-pick').focus();
   }
@@ -286,6 +287,109 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const iv = every(() => {
       const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
       if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！打倒恐龍得到 +${score} 分`); }
+    }, 200);
+  }
+
+  /* 5. 魔法貓咪 */
+  /* 魔法貓咪 core: draw the symbol shown above each ghost (— | V ^) to defeat it. onPoint(n) per ghost. Returns stop(). */
+  function ghostDraw(cv, opt) {
+    const W = 760, H = 400, PM = opt.pointScale || 1, DUR = opt.seconds || 60;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const CAT = { x: W / 2, y: H - 46 };
+    const SYMS = ['—', '|', 'V', '^'];
+    let ghosts = [], parts = [], stroke = null, fade = [], spawnT = .6, last = performance.now(), t0 = last, run = true, raf, AC = null, catHit = 0, flash = null;
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
+    const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.value = v || .05; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
+    function spawn(prog) {
+      const n = 1 + (Math.random() < prog * .9 ? 1 : 0) + (Math.random() < prog * .45 ? 1 : 0);
+      const side = Math.random();
+      const x = side < .6 ? 60 + Math.random() * (W - 120) : side < .8 ? -30 : W + 30;
+      const y = side < .6 ? -30 : 40 + Math.random() * 120;
+      ghosts.push({ x, y, seq: Array.from({ length: n }, () => SYMS[Math.floor(Math.random() * 4)]), speed: (26 + Math.random() * 14) * (1 + prog * .8), wob: Math.random() * 6, hit: 0 });
+    }
+    function classify(pts) {
+      if (pts.length < 4) return null;
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, iMax = 0, iMin = 0;
+      pts.forEach((p, i) => { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) { y0 = p.y; iMin = i; } if (p.y > y1) { y1 = p.y; iMax = i; } });
+      const w = x1 - x0, h = y1 - y0; if (Math.max(w, h) < 30) return null;
+      if (w > h * 2.2) return '—';
+      if (h > w * 2.2) return '|';
+      const a = pts[0], b = pts[pts.length - 1], n = pts.length;
+      const mid = i => i > n * .15 && i < n * .85;
+      if (mid(iMax) && y1 - a.y > h * .5 && y1 - b.y > h * .5) return 'V';
+      if (mid(iMin) && a.y - y0 > h * .5 && b.y - y0 > h * .5) return '^';
+      return null;
+    }
+    function cast(sym) {
+      let n = 0;
+      ghosts.forEach(g => { if (g.seq[0] === sym) { g.seq.shift(); g.hit = .2; n++; } });
+      if (!n) { beep(180, .15, 'triangle', .05); flash = { t: .5, txt: sym ? `${sym}？沒有鬼魂是這個符號` : '再畫清楚一點！' }; return; }
+      beep(700, .1); 
+      ghosts = ghosts.filter(g => {
+        if (g.seq.length) return true;
+        opt.onPoint && opt.onPoint(PM); beep(1000, .18);
+        for (let k = 0; k < 14; k++) parts.push({ x: g.x, y: g.y, vx: (Math.random() - .5) * 300, vy: (Math.random() - .5) * 300, life: .6, c: ['#c4b5fd', '#f0abfc', '#fde047', '#ffffff'][k % 4] });
+        parts.push({ x: g.x, y: g.y - 30, vx: 0, vy: -50, life: 1, txt: '+' + PM });
+        return false;
+      });
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+    const pd = e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) { } stroke = [pos(e)]; };
+    const pm = e => { if (!stroke) return; e.preventDefault(); stroke.push(pos(e)); };
+    const pu = e => { if (!stroke) return; const s = stroke; stroke = null; fade.push({ pts: s, t: .3 }); if (run) cast(classify(s)); };
+    cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu);
+    cv.style.touchAction = 'none'; cv.style.cursor = 'crosshair';
+    function drawSym(s, x, y, size, col) {
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); const k = size / 2;
+      if (s === '—') { ctx.moveTo(x - k, y); ctx.lineTo(x + k, y); }
+      else if (s === '|') { ctx.moveTo(x, y - k); ctx.lineTo(x, y + k); }
+      else if (s === 'V') { ctx.moveTo(x - k, y - k); ctx.lineTo(x, y + k); ctx.lineTo(x + k, y - k); }
+      else { ctx.moveTo(x - k, y + k); ctx.lineTo(x, y - k); ctx.lineTo(x + k, y + k); }
+      ctx.stroke();
+    }
+    function loop(now) {
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const t = (now - t0) / 1000, prog = Math.min(1, t / DUR);
+      spawnT -= dt; if (spawnT <= 0 && ghosts.length < 6) { spawn(prog); spawnT = 2.3 - prog * 1.2 + Math.random() * .6; }
+      ghosts.forEach(g => { const dx = CAT.x - g.x, dy = CAT.y - 30 - g.y, d = Math.hypot(dx, dy) || 1; g.x += dx / d * g.speed * dt; g.y += dy / d * g.speed * dt; g.wob += dt * 3; g.hit = Math.max(0, g.hit - dt); });
+      ghosts = ghosts.filter(g => { if (Math.hypot(CAT.x - g.x, CAT.y - 30 - g.y) < 40) { catHit = .6; beep(120, .3, 'sawtooth', .06); parts.push({ x: CAT.x, y: CAT.y - 80, vx: 0, vy: -40, life: 1, txt: '嚇到了！', c: '#dc2626' }); return false; } return true; });
+      parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
+      fade.forEach(f => f.t -= dt); fade = fade.filter(f => f.t > 0); catHit = Math.max(0, catHit - dt); if (flash) { flash.t -= dt; if (flash.t <= 0) flash = null; }
+      // draw
+      const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#1e1b4b'); sky.addColorStop(1, '#4c1d95'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(660, 70, 36, 0, 7); ctx.fill(); ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(676, 60, 32, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffffff88'; for (let i = 0; i < 30; i++) ctx.fillRect((i * 137) % W, (i * 71) % 220, 2, 2);
+      ctx.fillStyle = '#312e81'; ctx.fillRect(0, H - 30, W, 30);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '62px serif'; ctx.save(); ctx.translate(CAT.x, CAT.y - 10); if (catHit) ctx.rotate(Math.sin(now / 30) * .2); ctx.fillText('🐱', 0, 0); ctx.restore();
+      ctx.font = '30px serif'; ctx.fillText('🪄', CAT.x + 38, CAT.y - 22);
+      ghosts.forEach(g => {
+        const gy = g.y + Math.sin(g.wob) * 6;
+        ctx.globalAlpha = g.hit ? .55 : 1; ctx.font = '50px serif'; ctx.fillText('👻', g.x, gy); ctx.globalAlpha = 1;
+        const bw = g.seq.length * 34 + 10; ctx.fillStyle = '#ffffffdd'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(g.x - bw / 2, gy - 66, bw, 34, 10) : ctx.rect(g.x - bw / 2, gy - 66, bw, 34); ctx.fill();
+        g.seq.forEach((s, i) => drawSym(s, g.x - (g.seq.length - 1) * 17 + i * 34, gy - 49, 20, i === 0 ? '#7c3aed' : '#94a3b8'));
+      });
+      const drawLine = (pts, a) => { if (pts.length < 2) return; ctx.strokeStyle = `rgba(253,224,71,${a})`; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke(); };
+      fade.forEach(f => drawLine(f.pts, f.t / .3)); if (stroke) drawLine(stroke, 1);
+      parts.forEach(p => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); if (p.txt) { ctx.fillStyle = p.c || '#fde047'; ctx.font = 'bold 24px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(p.txt, p.x, p.y); } else { ctx.fillStyle = p.c; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); } ctx.globalAlpha = 1; });
+      if (t < 5) { ctx.fillStyle = '#0009'; ctx.fillRect(W / 2 - 300, 150, 600, 74); ctx.fillStyle = '#fff'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('📱 請用手指在觸控螢幕上畫符號！', W / 2, 174); ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('畫出鬼魂頭上的 — | V ^ 就能打倒它', W / 2, 204); }
+      if (flash) { ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(flash.txt, W / 2, H - 100); }
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev, i) => cv.removeEventListener(ev, [pd, pm, pu, pu][i])); try { AC && AC.close(); } catch (_) { } }
+    raf = requestAnimationFrame(loop);
+    return stop;
+  }
+  function gameGhost() {
+    arena.innerHTML = `<h3 id="rg-title">魔法貓咪</h3><p>📱 <b>請用手指在觸控螢幕上畫！</b>畫出鬼魂頭上的符號（— | V ^）就能打倒它，每隻 +10。60 秒</p><p>分數 <b id="rg-gscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    const token = ++TOKEN; let score = 0; const t0 = Date.now();
+    const stopG = ghostDraw(q('#rg-cv'), { pointScale: 10, alive: () => token === TOKEN, onPoint: p => { score += p; const e = q('#rg-gscore'); if (e) e.textContent = score; } });
+    const iv = every(() => {
+      const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
+      if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！打倒鬼魂得到 +${score} 分`); }
     }, 200);
   }
 
