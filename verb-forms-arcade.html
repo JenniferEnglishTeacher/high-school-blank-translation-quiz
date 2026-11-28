@@ -524,7 +524,7 @@ const GRAMMAR = [
 
 const GAMES = [
   {id:'cards', name:'翻牌比大小', desc:'記住最高分的牌，洗牌後猜它在哪'},
-  {id:'ttt', name:'井字遊戲', desc:'玩家 vs 電腦，或兩人輪流｜60 秒'},
+  {id:'dino', name:'恐龍射擊', desc:'點恐龍射擊，別讓牠們跑到城牆｜60 秒'},
   {id:'moles', name:'打地鼠三態', desc:'40 秒內只敲正確的過去式'},
   {id:'sling', name:'彈弓砸塔', desc:'拉彈弓打下木塔上的星星｜60 秒'}
 ];
@@ -1073,7 +1073,7 @@ function launchGame(){
   let g=R(pool);if(pool.length>1){while(g===state.lastGame)g=R(pool);}
   state.lastGame=g;
   $('#overlay').classList.remove('hidden');
-  ({cards:gameCards,ttt:gameTTT,moles:gameMoles,sling:gameSling})[g]();
+  ({cards:gameCards,dino:gameDino,moles:gameMoles,sling:gameSling})[g]();
 }
 function award(pts,msg){
   state.score+=pts;renderPips();
@@ -1119,73 +1119,83 @@ function gameCards(){
   }
 }
 
-/* 2. 井字遊戲 Tic-Tac-Toe（60 秒內可玩多局） */
-function gameTTT(){
-  $('#arena').innerHTML=`<h3 id="gameTitle">井字遊戲</h3><p id="tMsg">先選模式，60 秒內可以玩好幾局</p>
-  <div class="row" style="justify-content:center" id="tMode"><button class="btn go" type="button" data-m="pvc">玩家 vs 電腦</button><button class="btn go" type="button" data-m="pvp">玩家 vs 玩家（輪流）</button></div>
-  <div class="timerbar hidden" id="tBarWrap"><i id="tbar"></i></div>
-  <div class="ttt-tally hidden" id="tTally"></div>
-  <div class="ttt hidden" id="tBoard"></div>
-  <div class="result" id="gResult"></div>`;
-  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  let mode='',board,turn,starter='X',busy=false,live=true;
-  const tally={X:0,O:0,D:0};
-  const cells=[];
-  const winner=b=>{for(const l of LINES){const [a,c,d]=l;if(b[a]&&b[a]===b[c]&&b[a]===b[d])return {p:b[a],l};}return b.every(Boolean)?{p:'D'}:null;};
-  const label=p=>mode==='pvc'?(p==='X'?'你':'電腦'):(p==='X'?'玩家 X':'玩家 O');
-  function showTally(){$('#tTally').innerHTML=mode==='pvc'?`你 <b>${tally.X}</b>　平手 <b>${tally.D}</b>　電腦 <b>${tally.O}</b>`:`玩家 X <b>${tally.X}</b>　平手 <b>${tally.D}</b>　玩家 O <b>${tally.O}</b>`;}
-  function status(){$('#tMsg').textContent=`輪到 ${turn}（${label(turn)}）`;}
-  function newRound(){
-    board=Array(9).fill('');turn=starter;starter=starter==='X'?'O':'X';busy=false;
-    cells.forEach(c=>{c.textContent='';c.className='cell';c.disabled=false;});
-    status();
-    if(mode==='pvc'&&turn==='O')aiMove();
-  }
-  function aiMove(){
-    busy=true;
-    later(()=>{
-      if(!live)return;
-      const empty=board.map((v,i)=>v?null:i).filter(i=>i!==null);
-      const tryWin=p=>empty.find(i=>{const b=board.slice();b[i]=p;const w=winner(b);return w&&w.p===p;});
-      let i;
-      if(chance(.3))i=R(empty);                 // 偶爾失誤，學生才有機會贏
-      else i=tryWin('O')??tryWin('X')??(board[4]?null:4)??R(empty.filter(x=>[0,2,6,8].includes(x)).concat(empty));
-      place(i);busy=false;
-    },450);
-  }
-  function place(i){
-    board[i]=turn;cells[i].textContent=turn;cells[i].classList.add(turn==='X'?'x':'o');cells[i].disabled=true;
-    const w=winner(board);
-    if(w){
-      busy=true;
-      if(w.p==='D'){tally.D++;$('#tMsg').textContent='平手！';}
-      else{tally[w.p]++;w.l.forEach(k=>cells[k].classList.add('win'));$('#tMsg').textContent=`${label(w.p)} 贏了！`;}
-      cells.forEach(c=>c.disabled=true);showTally();
-      later(()=>{if(live)newRound();},1100);
-      return;
+/* 2. 恐龍射擊 */
+  /* 恐龍射擊 core: draws on a canvas (760x400 logical), calls onHit(points) for each dinosaur shot down, returns stop(). */
+  function dinoShooter(cv, opt) {
+    const W = 760, H = 400, GROUND = 350, DUR = opt.seconds || 60, PM = opt.pointScale || 1;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let dinos = [], parts = [], shots = [], spawnT = .3, last = performance.now(), t0 = last, run = true, raf, AC = null;
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
+    const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .05; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
+    const TYPES = [
+      { e: '🦖', size: 58, speed: 65, pts: 2, hp: 2 },
+      { e: '🦕', size: 66, speed: 45, pts: 2, hp: 3 },
+      { e: '🦖', size: 36, speed: 130, pts: 3, hp: 1 },
+      { e: '🐊', size: 42, speed: 100, pts: 1, hp: 1 },
+    ];
+    function spawn(prog) {
+      const t = TYPES[Math.random() < .15 + prog * .25 ? 2 : Math.floor(Math.random() * 4)];
+      const air = Math.random() < .2;
+      dinos.push({ e: t.e, size: t.size, pts: t.pts, hp: t.hp, maxhp: t.hp, x: W + 40, y: air ? 120 + Math.random() * 120 : GROUND - 4, air, speed: t.speed * (1 + prog * .9), bob: Math.random() * 6, hit: 0 });
     }
-    turn=turn==='X'?'O':'X';status();
-    if(mode==='pvc'&&turn==='O')aiMove();
+    function shoot(px, py) {
+      if (!run) return;
+      shots.push({ x: px, y: py, t: 0 }); beep(880, .07);
+      for (let i = dinos.length - 1; i >= 0; i--) {
+        const d = dinos[i];
+        if (Math.hypot(px - d.x, py - (d.y - d.size * .4)) < d.size * .62) {
+          d.hp--; d.hit = .15;
+          if (d.hp <= 0) {
+            const p = d.pts * PM; dinos.splice(i, 1); beep(220, .25, 'sawtooth', .07); opt.onHit && opt.onHit(p);
+            for (let k = 0; k < 14; k++) parts.push({ x: px, y: py, vx: (Math.random() - .5) * 400, vy: (Math.random() - .8) * 360, life: .7, c: ['#f97316', '#facc15', '#ef4444', '#84cc16'][k % 4] });
+            parts.push({ x: d.x, y: d.y - d.size, vx: 0, vy: -60, life: 1, txt: '+' + p });
+          } else beep(500, .05, 'triangle', .05);
+          return;
+        }
+      }
+      parts.push({ x: px, y: py, vx: 0, vy: 0, life: .25, c: '#64748b' });
+    }
+    const down = e => { e.preventDefault(); const r = cv.getBoundingClientRect(); shoot((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height); };
+    cv.addEventListener('pointerdown', down);
+    cv.style.cursor = 'crosshair'; cv.style.touchAction = 'none';
+    function loop(now) {
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const prog = Math.min(1, (now - t0) / 1000 / DUR);
+      spawnT -= dt; if (spawnT <= 0) { spawn(prog); spawnT = 1.15 - prog * .7 + Math.random() * .4; }
+      dinos.forEach(d => { d.x -= d.speed * dt; d.bob += dt * 10; d.hit = Math.max(0, d.hit - dt); });
+      dinos = dinos.filter(d => { if (d.x < 70) { parts.push({ x: 95, y: d.y - 50, vx: 0, vy: -50, life: 1, txt: '逃走了!', c: '#dc2626' }); beep(120, .2, 'triangle', .08); return false; } return true; });
+      parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.txt) p.vy += 600 * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
+      shots.forEach(s => s.t += dt); shots = shots.filter(s => s.t < .12);
+      const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#7dd3fc'); sky.addColorStop(1, '#e0f2fe'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(680, 60, 30, 0, 7); ctx.fill();
+      ctx.fillStyle = '#a8a29e'; [[180, 220], [380, 190], [570, 230]].forEach(([x, h]) => { ctx.beginPath(); ctx.moveTo(x - 130, GROUND); ctx.lineTo(x, GROUND - h + 90); ctx.lineTo(x + 130, GROUND); ctx.fill(); });
+      ctx.fillStyle = '#65a30d'; ctx.fillRect(0, GROUND, W, H - GROUND); ctx.fillStyle = '#4d7c0f'; ctx.fillRect(0, GROUND, W, 6);
+      ctx.fillStyle = '#78716c'; ctx.fillRect(18, GROUND - 110, 48, 110); ctx.fillStyle = '#57534e'; for (let i = 0; i < 3; i++) ctx.fillRect(18 + i * 18, GROUND - 124, 12, 14);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      dinos.forEach(d => {
+        ctx.save(); ctx.translate(d.x, d.y + (d.air ? Math.sin(d.bob) * 8 : -Math.abs(Math.sin(d.bob)) * 4));
+        ctx.globalAlpha = d.hit ? .5 : 1; ctx.font = `${d.size}px serif`; ctx.fillText(d.e, 0, 0); ctx.restore();
+        if (d.maxhp > 1) { ctx.fillStyle = '#0003'; ctx.fillRect(d.x - 20, d.y - d.size - 6, 40, 5); ctx.fillStyle = '#22c55e'; ctx.fillRect(d.x - 20, d.y - d.size - 6, 40 * d.hp / d.maxhp, 5); }
+      });
+      shots.forEach(s => { ctx.strokeStyle = `rgba(239,68,68,${1 - s.t / .12})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(56, GROUND - 110); ctx.lineTo(s.x, s.y); ctx.stroke(); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 7); ctx.fill(); });
+      parts.forEach(p => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); if (p.txt) { ctx.fillStyle = p.c || '#1e3a8a'; ctx.font = 'bold 24px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(p.txt, p.x, p.y); } else { ctx.fillStyle = p.c; ctx.fillRect(p.x - 4, p.y - 4, 8, 8); } ctx.globalAlpha = 1; });
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    raf = requestAnimationFrame(loop);
+    return stop;
   }
-  function end(){
-    if(!live)return;live=false;busy=true;cells.forEach(c=>c.disabled=true);
-    let pts,msg;
-    if(mode==='pvc'){pts=Math.max(5,tally.X*20+tally.D*10);msg=`時間到！你贏 ${tally.X} 局、平手 ${tally.D} 局｜+${pts} 分`;}
-    else{pts=30;msg=`時間到！X 贏 ${tally.X} 局、O 贏 ${tally.O} 局｜+${pts} 分`;}
-    $('#tMsg').textContent='時間到！';
-    award(pts,msg);
-  }
-  document.querySelectorAll('#tMode button').forEach(b=>b.onclick=()=>{
-    mode=b.dataset.m;$('#tMode').remove();
-    ['#tBarWrap','#tTally','#tBoard'].forEach(s=>$(s).classList.remove('hidden'));
-    for(let i=0;i<9;i++){const c=document.createElement('button');c.type='button';c.className='cell';c.setAttribute('aria-label','第 '+(i+1)+' 格');
-      c.onclick=()=>{if(busy||board[i]||!live)return;if(mode==='pvc'&&turn!=='X')return;place(i);};$('#tBoard').appendChild(c);cells.push(c);}
-    const end2=$('#gResult');end2.innerHTML='<button class="mini" type="button" id="tStop">提早結束領分</button>';$('#tStop').onclick=()=>{end2.textContent='';end();};
-    showTally();newRound();
-    const t0=Date.now(),DUR=60000;
-    every(()=>{const left=Math.max(0,1-(Date.now()-t0)/DUR);$('#tbar').style.width=(left*100)+'%';if(left<=0){const s=$('#tStop');if(s)s.remove();end();}},200);
-  });
-  document.querySelector('#tMode button').focus();
+function gameDino(){
+  $('#arena').innerHTML=`<h3 id="gameTitle">恐龍射擊</h3><p>點恐龍射擊！小恐龍跑得快，分數比較高。60 秒</p><p>分數 <b id="dScore" style="color:var(--gold)">0</b></p><div class="timerbar"><i id="tbar"></i></div><div class="sling-wrap"><canvas id="dinoCv"></canvas></div><div class="result" id="gResult"></div>`;
+  const token=++GAME_TOKEN;let score=0;const t0=Date.now();
+  const stopG=dinoShooter($('#dinoCv'),{pointScale:5,alive:()=>token===GAME_TOKEN,onHit:p=>{score+=p;const e=$('#dScore');if(e)e.textContent=score;}});
+  const iv=every(()=>{
+    const left=Math.max(0,1-(Date.now()-t0)/60000);const tb=$('#tbar');if(tb)tb.style.width=(left*100)+'%';
+    if(left<=0){clearInterval(iv);stopG();award(score,`時間到！打倒恐龍得到 +${score} 分`);}
+  },200);
 }
 
 /* 3. 打地鼠三態（放慢速度，讓學生有時間想） */

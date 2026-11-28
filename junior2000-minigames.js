@@ -1,5 +1,5 @@
 /* 國中2000字 reward mini-games: every 5 correct answers -> one 60-second game.
-   Games rotate: 打地鼠 → 小精靈 → 井字棋 → 找最大牌 → 射擊.
+   Games rotate: 打地鼠 → 小精靈 → 恐龍射擊 → 找最大牌 → 射擊.
    Usage: J2KGames.after(correctCount, continueFn)  (calls continueFn right away if no game is due) */
 (function () {
   const GAME_SECONDS = 60, EVERY = 5;
@@ -119,32 +119,80 @@
     return () => { clearInterval(t1); clearInterval(t2); window.removeEventListener("keydown", key); };
   }
 
-  function tictactoe(stage, api) {
-    api.help("你是 X，電腦是 O。贏一局 +3，平手 +1，一直玩到時間結束！");
-    const msg = document.createElement("div"); msg.className = "j2k-msg"; stage.appendChild(msg);
-    const g = document.createElement("div"); g.className = "j2k-grid"; stage.appendChild(g);
-    const cells = [...Array(9)].map(() => { const b = document.createElement("button"); b.type = "button"; b.className = "j2k-cell"; g.appendChild(b); return b; });
-    const L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-    let board, lock = false, timers = [];
-    const winner = b => { for (const [a, c, d] of L) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a]; return b.every(Boolean) ? "draw" : null; };
-    const render = () => cells.forEach((c, i) => { c.textContent = board[i] || ""; c.className = "j2k-cell" + (board[i] === "O" ? " o" : ""); });
-    const reset = () => { board = Array(9).fill(null); lock = false; msg.textContent = "輪到你了！"; render(); };
-    const finish = w => { lock = true; if (w === "X") { api.add(3); msg.textContent = "🎉 你贏了！+3"; } else if (w === "draw") { api.add(1); msg.textContent = "🤝 平手 +1"; } else msg.textContent = "😅 電腦贏了，再來！"; timers.push(setTimeout(reset, 1100)); };
-    const ai = () => {
-      const free = board.map((v, i) => v ? null : i).filter(v => v !== null);
-      const tryFor = s => { for (const i of free) { const b = board.slice(); b[i] = s; if (winner(b) === s) return i; } return null; };
-      let m = tryFor("O"); if (m === null) m = tryFor("X");
-      if (m === null && Math.random() < .25) m = free[rand(free.length)];
-      if (m === null && board[4] === null) m = 4;
-      if (m === null) m = free[rand(free.length)];
-      board[m] = "O"; render(); const w = winner(board); if (w) finish(w); else { lock = false; msg.textContent = "輪到你了！"; }
-    };
-    cells.forEach((c, i) => c.addEventListener("click", () => {
-      if (lock || board[i]) return; board[i] = "X"; render(); const w = winner(board);
-      if (w) return finish(w); lock = true; msg.textContent = "電腦思考中…"; timers.push(setTimeout(ai, 350));
-    }));
-    reset();
-    return () => timers.forEach(clearTimeout);
+  /* 恐龍射擊 core: draws on a canvas (760x400 logical), calls onHit(points) for each dinosaur shot down, returns stop(). */
+  function dinoShooter(cv, opt) {
+    const W = 760, H = 400, GROUND = 350, DUR = opt.seconds || 60, PM = opt.pointScale || 1;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let dinos = [], parts = [], shots = [], spawnT = .3, last = performance.now(), t0 = last, run = true, raf, AC = null;
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
+    const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .05; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
+    const TYPES = [
+      { e: '🦖', size: 58, speed: 65, pts: 2, hp: 2 },
+      { e: '🦕', size: 66, speed: 45, pts: 2, hp: 3 },
+      { e: '🦖', size: 36, speed: 130, pts: 3, hp: 1 },
+      { e: '🐊', size: 42, speed: 100, pts: 1, hp: 1 },
+    ];
+    function spawn(prog) {
+      const t = TYPES[Math.random() < .15 + prog * .25 ? 2 : Math.floor(Math.random() * 4)];
+      const air = Math.random() < .2;
+      dinos.push({ e: t.e, size: t.size, pts: t.pts, hp: t.hp, maxhp: t.hp, x: W + 40, y: air ? 120 + Math.random() * 120 : GROUND - 4, air, speed: t.speed * (1 + prog * .9), bob: Math.random() * 6, hit: 0 });
+    }
+    function shoot(px, py) {
+      if (!run) return;
+      shots.push({ x: px, y: py, t: 0 }); beep(880, .07);
+      for (let i = dinos.length - 1; i >= 0; i--) {
+        const d = dinos[i];
+        if (Math.hypot(px - d.x, py - (d.y - d.size * .4)) < d.size * .62) {
+          d.hp--; d.hit = .15;
+          if (d.hp <= 0) {
+            const p = d.pts * PM; dinos.splice(i, 1); beep(220, .25, 'sawtooth', .07); opt.onHit && opt.onHit(p);
+            for (let k = 0; k < 14; k++) parts.push({ x: px, y: py, vx: (Math.random() - .5) * 400, vy: (Math.random() - .8) * 360, life: .7, c: ['#f97316', '#facc15', '#ef4444', '#84cc16'][k % 4] });
+            parts.push({ x: d.x, y: d.y - d.size, vx: 0, vy: -60, life: 1, txt: '+' + p });
+          } else beep(500, .05, 'triangle', .05);
+          return;
+        }
+      }
+      parts.push({ x: px, y: py, vx: 0, vy: 0, life: .25, c: '#64748b' });
+    }
+    const down = e => { e.preventDefault(); const r = cv.getBoundingClientRect(); shoot((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height); };
+    cv.addEventListener('pointerdown', down);
+    cv.style.cursor = 'crosshair'; cv.style.touchAction = 'none';
+    function loop(now) {
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const prog = Math.min(1, (now - t0) / 1000 / DUR);
+      spawnT -= dt; if (spawnT <= 0) { spawn(prog); spawnT = 1.15 - prog * .7 + Math.random() * .4; }
+      dinos.forEach(d => { d.x -= d.speed * dt; d.bob += dt * 10; d.hit = Math.max(0, d.hit - dt); });
+      dinos = dinos.filter(d => { if (d.x < 70) { parts.push({ x: 95, y: d.y - 50, vx: 0, vy: -50, life: 1, txt: '逃走了!', c: '#dc2626' }); beep(120, .2, 'triangle', .08); return false; } return true; });
+      parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.txt) p.vy += 600 * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
+      shots.forEach(s => s.t += dt); shots = shots.filter(s => s.t < .12);
+      const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#7dd3fc'); sky.addColorStop(1, '#e0f2fe'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(680, 60, 30, 0, 7); ctx.fill();
+      ctx.fillStyle = '#a8a29e'; [[180, 220], [380, 190], [570, 230]].forEach(([x, h]) => { ctx.beginPath(); ctx.moveTo(x - 130, GROUND); ctx.lineTo(x, GROUND - h + 90); ctx.lineTo(x + 130, GROUND); ctx.fill(); });
+      ctx.fillStyle = '#65a30d'; ctx.fillRect(0, GROUND, W, H - GROUND); ctx.fillStyle = '#4d7c0f'; ctx.fillRect(0, GROUND, W, 6);
+      ctx.fillStyle = '#78716c'; ctx.fillRect(18, GROUND - 110, 48, 110); ctx.fillStyle = '#57534e'; for (let i = 0; i < 3; i++) ctx.fillRect(18 + i * 18, GROUND - 124, 12, 14);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      dinos.forEach(d => {
+        ctx.save(); ctx.translate(d.x, d.y + (d.air ? Math.sin(d.bob) * 8 : -Math.abs(Math.sin(d.bob)) * 4));
+        ctx.globalAlpha = d.hit ? .5 : 1; ctx.font = `${d.size}px serif`; ctx.fillText(d.e, 0, 0); ctx.restore();
+        if (d.maxhp > 1) { ctx.fillStyle = '#0003'; ctx.fillRect(d.x - 20, d.y - d.size - 6, 40, 5); ctx.fillStyle = '#22c55e'; ctx.fillRect(d.x - 20, d.y - d.size - 6, 40 * d.hp / d.maxhp, 5); }
+      });
+      shots.forEach(s => { ctx.strokeStyle = `rgba(239,68,68,${1 - s.t / .12})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(56, GROUND - 110); ctx.lineTo(s.x, s.y); ctx.stroke(); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 7); ctx.fill(); });
+      parts.forEach(p => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); if (p.txt) { ctx.fillStyle = p.c || '#1e3a8a'; ctx.font = 'bold 24px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(p.txt, p.x, p.y); } else { ctx.fillStyle = p.c; ctx.fillRect(p.x - 4, p.y - 4, 8, 8); } ctx.globalAlpha = 1; });
+      raf = requestAnimationFrame(loop);
+    }
+    function stop() { run = false; cancelAnimationFrame(raf); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    raf = requestAnimationFrame(loop);
+    return stop;
+  }
+  function dino(stage, api) {
+    api.help("點恐龍射擊！大恐龍要打好幾下，小恐龍跑得快分數比較高。別讓牠們跑到城牆！");
+    const box = document.createElement("div"); box.style.cssText = "width:100%;max-width:760px;margin:0 auto;border-radius:12px;overflow:hidden";
+    const cv = document.createElement("canvas"); cv.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:760/400";
+    box.appendChild(cv); stage.appendChild(box);
+    return dinoShooter(cv, { pointScale: 1, onHit: p => api.add(p) });
   }
 
   function cards(stage, api) {
@@ -202,7 +250,7 @@
     return () => cancelAnimationFrame(raf);
   }
 
-  const GAMES = [["打地鼠", whack], ["小精靈 Pac-Man", pacman], ["井字棋", tictactoe], ["找最大牌", cards], ["射擊氣球", shooting]];
+  const GAMES = [["打地鼠", whack], ["小精靈 Pac-Man", pacman], ["恐龍射擊", dino], ["找最大牌", cards], ["射擊氣球", shooting]];
 
   function play(onDone) {
     addCss();
