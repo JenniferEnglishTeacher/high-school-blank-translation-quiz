@@ -36,6 +36,7 @@
 #rg-overlay{--felt:#0f5747;--felt-deep:#0a3f34;--gold:#f2b632;--coral:#e2574c;--mint:#1f9d6b;--display:"Lilita One","Arial Rounded MT Bold","Microsoft JhengHei",sans-serif;
 position:fixed;inset:0;z-index:2147483000;background:rgba(6,32,26,.82);display:grid;place-items:center;overflow:auto;font-family:"Nunito","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.5;
 padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#rg-badge[hidden]{display:none!important}
 #rg-overlay[hidden]{display:none!important}
 #rg-overlay *{box-sizing:border-box}
 .rg-arena{width:min(800px,100%);background:radial-gradient(130% 120% at 50% 0%,#17725d,var(--felt-deep));border:3px solid var(--gold);border-radius:22px;color:#fff;padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -104,6 +105,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   }
   function renderBadge() {
     if (!badge) return;
+    badge.hidden = !!(window.RewardGamesConfig && window.RewardGamesConfig.quietBadge) && !tickets && !count;
     const pips = Array.from({ length: EVERY }, (_, i) => `<i class="pip${i < count % EVERY || tickets ? ' on' : ''}"></i>`).join('');
     badge.classList.toggle('ready', tickets > 0);
     badge.innerHTML = tickets > 0 ? `🎮 小遊戲解鎖！點我玩${tickets > 1 ? ` ×${tickets}` : ''}` : `<span class="pips">${pips}</span><span>再答對 ${EVERY - count % EVERY} 題玩小遊戲${points ? `｜${points} 分` : ''}</span>`;
@@ -119,9 +121,9 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     TOKEN++; timers.forEach(t => { clearTimeout(t); clearInterval(t); }); timers = [];
     overlay.hidden = true; arena.innerHTML = ''; renderBadge();
   }
-  function picker() {
+  function picker(msg) {
     overlay.hidden = false;
-    arena.innerHTML = `<h3 id="rg-title">選一個小遊戲！</h3><p>你已經答對 ${count} 題。選一個一分鐘小遊戲，玩完再回來繼續作答。</p>
+    arena.innerHTML = `<h3 id="rg-title">選一個小遊戲！</h3><p>${msg || `你已經答對 ${count} 題。選一個一分鐘小遊戲，玩完再回來繼續作答。`}</p>
       <div class="rg-picks">${GAMES.map(g => `<button class="rg-pick" type="button" data-g="${g.id}"><b>${g.name}</b><span>${g.desc}</span></button>`).join('')}</div>
       <button class="rg-btn ghost" type="button" id="rg-later">等一下再玩</button>`;
     arena.querySelectorAll('.rg-pick').forEach(b => b.onclick = () => { tickets--; lastGame = b.dataset.g; ({ run: gameRun, dino: gameDino, moles: gameMoles, sling: gameSling, ghost: gameGhost })[b.dataset.g](); });
@@ -561,7 +563,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   const BAD_TXT = /(✗|✘|❌|✖|incorrect|not correct|\bwrong\b|不正確|不對|答錯|錯誤|錯了|再試|try again|正確答案|correct answer|answer is|參考答案)/i;
   let gest = 0, gestAt = 0, pend = null;
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
-    const t = e.target; if ((overlay && overlay.contains(t)) || (badge && badge.contains(t))) return;
+    const t = e.target; if ((overlay && overlay.contains(t)) || (badge && badge.contains(t)) || (t && t.closest && t.closest('#tt-ov'))) return;
     gest++; gestAt = Date.now();
   }, true));
   function signal(good, bad) {
@@ -571,7 +573,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     p.good += good; p.bad += bad; clearTimeout(p.timer);
     p.timer = setTimeout(() => { p.done = true; if (p.good && !p.bad && lastHit < p.at) correct(); }, 450);
   }
-  const ours = el => !el || (overlay && overlay.contains(el)) || (badge && badge.contains(el));
+  const ours = el => !el || (overlay && overlay.contains(el)) || (badge && badge.contains(el)) || !!(el.closest && el.closest('#tt-ov'));
   const txtScore = (t) => { t = (t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 160) return [0, 0]; const b = BAD_TXT.test(t); return [!b && GOOD_TXT.test(t) ? 1 : 0, b ? 1 : 0]; };
   function generic(m) {
     if (!gestAt || Date.now() - gestAt > 2500) return;
@@ -613,7 +615,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     });
     mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], attributeOldValue: true, childList: true, characterData: true });
   }
-  window.RewardGames = { correct, open: () => { mount(); picker(); }, get count() { return count; } };
+  window.RewardGames = { correct, open: () => { mount(); picker(); }, reward: msg => { mount(); tickets++; renderBadge(); picker(msg); }, get count() { return count; } };
   document.addEventListener('reward-correct', correct);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
