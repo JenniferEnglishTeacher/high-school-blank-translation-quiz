@@ -1,6 +1,8 @@
 /* reward-games.js — 每答對 5 題解鎖一次一分鐘小遊戲（恐龍跳躍・恐龍射擊・打地鼠三態・彈弓砸塔・魔法貓咪）。
    Drop-in: <script src="/high-school-blank-translation-quiz/reward-games.js?v=..." defer></script>
-   Detects correct answers automatically (.feedback.ok, .q.right, .option-btn.correct without .incorrect).
+   Detects correct answers automatically (.feedback.ok, .q.right, .option-btn.correct without .incorrect),
+   plus a generic detector for any page: right after a click/keypress, a new 'correct/right' class or ✓/Correct/答對 text
+   (with no wrong/incorrect signal in the same moment) counts as one correct answer.
    Pages can also call window.RewardGames.correct(). Games ported from verb-forms-arcade.html. */
 (() => {
   'use strict';
@@ -107,8 +109,9 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     badge.innerHTML = tickets > 0 ? `🎮 小遊戲解鎖！點我玩${tickets > 1 ? ` ×${tickets}` : ''}` : `<span class="pips">${pips}</span><span>再答對 ${EVERY - count % EVERY} 題玩小遊戲${points ? `｜${points} 分` : ''}</span>`;
     badge.setAttribute('aria-label', tickets > 0 ? '小遊戲已解鎖，點擊開始' : `再答對 ${EVERY - count % EVERY} 題解鎖小遊戲`);
   }
+  let lastHit = 0;
   function correct() {
-    mount(); count++;
+    lastHit = Date.now(); mount(); count++;
     if (count % EVERY === 0) tickets++;
     renderBadge();
   }
@@ -550,11 +553,56 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       setTimeout(() => { if (!document.querySelector('.option-btn.incorrect')) correct(); }, 0);
     }
   }
+
+  // ---------- generic detection for any quiz page (counts once per click/keypress) ----------
+  const GOOD_CLS = /^(correct|right|is-correct|is-right|answer-correct|correct-answer|ok|success|good|pass|passed)$/i;
+  const BAD_CLS = /^(wrong|incorrect|is-wrong|is-incorrect|answer-wrong|wrong-answer|error|bad|fail|failed|miss|missed)$/i;
+  const GOOD_TXT = /(✓|✔|✅|⭕|🎉|\bcorrect\b|\bright!|\bgreat\b|well done|excellent|perfect|nice|答對|正確|太棒|好棒|很棒|厲害)/i;
+  const BAD_TXT = /(✗|✘|❌|✖|incorrect|not correct|\bwrong\b|不正確|不對|答錯|錯誤|錯了|再試|try again|正確答案|correct answer|answer is|參考答案)/i;
+  let gest = 0, gestAt = 0, pend = null;
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
+    const t = e.target; if ((overlay && overlay.contains(t)) || (badge && badge.contains(t))) return;
+    gest++; gestAt = Date.now();
+  }, true));
+  function signal(good, bad) {
+    if (!gestAt || Date.now() - gestAt > 2500 || (!good && !bad)) return;
+    if (!pend || pend.g !== gest) pend = { g: gest, at: gestAt, good: 0, bad: 0, done: false, timer: 0 };
+    const p = pend; if (p.done) return;
+    p.good += good; p.bad += bad; clearTimeout(p.timer);
+    p.timer = setTimeout(() => { p.done = true; if (p.good && !p.bad && lastHit < p.at) correct(); }, 450);
+  }
+  const ours = el => !el || (overlay && overlay.contains(el)) || (badge && badge.contains(el));
+  const txtScore = (t) => { t = (t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 160) return [0, 0]; const b = BAD_TXT.test(t); return [!b && GOOD_TXT.test(t) ? 1 : 0, b ? 1 : 0]; };
+  function generic(m) {
+    if (!gestAt || Date.now() - gestAt > 2500) return;
+    if (m.type === 'attributes') {
+      const el = m.target; if (!(el instanceof Element) || ours(el)) return;
+      if (m.attributeName === 'class') {
+        const old = new Set((m.oldValue || '').split(/\s+/)); let g = 0, b = 0;
+        el.classList.forEach(c => { if (old.has(c)) return; if (GOOD_CLS.test(c)) g = 1; if (BAD_CLS.test(c)) b = 1; });
+        if (g || b) signal(g, b);
+        if (g || (m.oldValue && /\bhidden\b/.test(m.oldValue) && !el.classList.contains('hidden'))) { const [tg, tb] = txtScore(el.textContent); signal(tg, tb); }
+      } else if (m.attributeName === 'hidden' && !el.hidden) { const [tg, tb] = txtScore(el.textContent); signal(tg, tb); }
+    } else if (m.type === 'childList') {
+      const host = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (ours(host)) return;
+      m.addedNodes.forEach(n => {
+        if (n.nodeType === 3) { const [g, b] = txtScore(n.textContent); signal(g, b); return; }
+        if (n.nodeType !== 1 || ours(n)) return;
+        let g = 0, b = 0;
+        [n, ...n.querySelectorAll('[class]')].slice(0, 60).forEach(e => e.classList && e.classList.forEach(c => { if (GOOD_CLS.test(c)) g = 1; if (BAD_CLS.test(c)) b = 1; }));
+        const [tg, tb] = txtScore(n.textContent); signal(g || tg, b || tb);
+      });
+      if (m.addedNodes.length && host) { const [g, b] = txtScore(host.textContent); signal(g, b); }
+    } else if (m.type === 'characterData') {
+      const host = m.target.parentElement; if (ours(host)) return; const [g, b] = txtScore(host && host.textContent); signal(g, b);
+    }
+  }
   function start() {
     mount();
     document.querySelectorAll('.feedback').forEach(el => fbState.set(el, { armed: !el.classList.contains('ok'), sig: el.textContent.replace(/\s+/g, ' ').trim() }));
     const mo = new MutationObserver(list => {
       for (const m of list) {
+        try { generic(m); } catch (_) { }
         if (m.type === 'attributes') inspect(m.target, m.oldValue || '');
         else {
           const t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
