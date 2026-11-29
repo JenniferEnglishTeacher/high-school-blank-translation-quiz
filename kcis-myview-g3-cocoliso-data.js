@@ -1,7 +1,7 @@
 window.MYVIEW = {
  "grade": "Grade 3",
  "title": "Cocoliso",
- "fetLabel": "",
+ "fetLabel": "FET Set 13",
  "slug": "g3-cocoliso",
  "vocab": [
   {
@@ -595,53 +595,98 @@ window.MYVIEW = {
    "en": "to lift one’s head or hand",
    "zh": "抬起頭／舉手",
    "s": "The shy student slowly ___________________________ to ask the ranger a question."
+  },
+  {
+   "w": "swamp",
+   "ans": [
+    "swamp",
+    "swampd",
+    "swamped",
+    "swampes",
+    "swamping",
+    "swamps"
+   ],
+   "pos": "(n.)",
+   "en": "wet, soft land with shallow water, trees, and plants",
+   "zh": "沼澤",
+   "s": "Many crocodiles and birds live in the warm, muddy _____ near the river."
+  },
+  {
+   "w": "clinic",
+   "ans": [
+    "clinic",
+    "clinicd",
+    "cliniced",
+    "clinices",
+    "clinicing",
+    "clinics"
+   ],
+   "pos": "(n.)",
+   "en": "a small place where doctors or vets help sick people or animals",
+   "zh": "診所",
+   "s": "The vet took the injured bird to the animal _____ for help."
+  },
+  {
+   "w": "proud",
+   "ans": [
+    "proud",
+    "proudd",
+    "prouded",
+    "proudes",
+    "prouding",
+    "prouds"
+   ],
+   "pos": "(adj.)",
+   "en": "feeling happy and pleased because of something good you did",
+   "zh": "驕傲的；自豪的",
+   "s": "Mia felt _____ when she finished the science project all by herself."
   }
  ],
  "vocabMcq": [
   {
-   "q": "Planes take off and land at the ___.",
+   "q": "Our plane will ___ at nine o'clock, so we must be at the gate early.",
    "o": [
-    "airport",
-    "porch",
-    "shortcut",
-    "town"
-   ],
-   "a": 0
-  },
-  {
-   "q": "Alejandro's ___ is \"Ale.\" His parents call him that every day.",
-   "o": [
-    "rule",
-    "nickname",
-    "distance",
-    "sign"
+    "cheer up",
+    "take off",
+    "think of",
+    "dream of"
    ],
    "a": 1
   },
   {
-   "q": "Mama and Poppy work as ___s and take care of the swamp.",
+   "q": "Grandpa likes to sit on the ___ in front of his house and drink tea.",
    "o": [
-    "manatee",
-    "insect",
-    "park ranger",
-    "hummingbird"
-   ],
-   "a": 2
-  },
-  {
-   "q": "The family sits on the ___ in front of their house and watches the water.",
-   "o": [
-    "airplane",
-    "path",
-    "shadow",
+    "swamp",
+    "clinic",
+    "airport",
     "porch"
    ],
    "a": 3
   },
   {
-   "q": "A bee is a small ___ with six legs.",
+   "q": "The sick puppy was taken to the animal ___ in town.",
    "o": [
-    "insect",
+    "swamp",
+    "clinic",
+    "porch",
+    "airport"
+   ],
+   "a": 1
+  },
+  {
+   "q": "A whale is a ___ because its babies drink milk.",
+   "o": [
+    "mammal",
+    "hummingbird",
+    "crocodile",
+    "insect"
+   ],
+   "a": 0
+  },
+  {
+   "q": "The ___ beat its tiny wings so fast that we could hardly see them.",
+   "o": [
+    "hummingbird",
     "mammal",
     "crocodile",
     "manatee"
@@ -649,494 +694,901 @@ window.MYVIEW = {
    "a": 0
   },
   {
-   "q": "A manatee drinks milk as a baby, so it is a ___.",
+   "q": "Tom took a ___ through the park, so he got to school five minutes early.",
    "o": [
-    "shortcut",
-    "mammal",
-    "discovery",
-    "town"
-   ],
-   "a": 1
-  },
-  {
-   "q": "The zunzuncito is a tiny ___. It is the smallest bird in the world.",
-   "o": [
-    "crocodile",
-    "manatee",
-    "hummingbird",
-    "airplane"
-   ],
-   "a": 2
-  },
-  {
-   "q": "The tiny bird seems to ___ in the air right next to Alejandro's nose.",
-   "o": [
-    "examine",
-    "startle",
-    "protect",
-    "float"
-   ],
-   "a": 3
-  },
-  {
-   "q": "Don't take a ___ through the swamp. Take the safe way, please.",
-   "o": [
-    "shortcut",
-    "porch",
-    "nickname",
-    "science"
-   ],
-   "a": 0
-  },
-  {
-   "q": "Dr. Fernanda studies Cuban ___s at her clinic.",
-   "o": [
-    "airport",
-    "crocodile",
-    "straw hat",
-    "town"
-   ],
-   "a": 1
-  },
-  {
-   "q": "The doctor will ___ the baby crocodile carefully to see if it is hurt.",
-   "o": [
-    "race",
-    "zoom",
-    "examine",
-    "hum"
-   ],
-   "a": 2
-  },
-  {
-   "q": "Alejandro puts on his ___ to keep the hot sun off his head.",
-   "o": [
-    "path",
     "porch",
     "shadow",
-    "straw hat"
+    "nickname",
+    "shortcut"
    ],
    "a": 3
   },
   {
-   "q": "He stays on the ___ all the way to the clinic.",
+   "q": "When the sun is low in the evening, your ___ on the ground looks very long.",
    "o": [
-    "path",
     "sign",
-    "rule",
-    "mammal"
-   ],
-   "a": 0
-  },
-  {
-   "q": "Airplanes are very ___ to Alejandro. He loves them!",
-   "o": [
-    "boring",
-    "exciting",
-    "harmless",
-    "flat"
-   ],
-   "a": 1
-  },
-  {
-   "q": "At first, Alejandro thinks the swamp is ___. Nothing fun happens there.",
-   "o": [
-    "rare",
-    "helpful",
-    "boring",
-    "unusual"
-   ],
-   "a": 2
-  },
-  {
-   "q": "Dr. Fernanda tells funny jokes to ___ Alejandro when he feels sad.",
-   "o": [
-    "think of",
-    "take off",
-    "land",
-    "cheer up"
-   ],
-   "a": 3
-  },
-  {
-   "q": "The long, thin gar ___ through the water like little rockets.",
-   "o": [
-    "zoom",
-    "hum",
-    "examine",
-    "return"
-   ],
-   "a": 0
-  },
-  {
-   "q": "The big, slow shadow of the manatee ___ Alejandro, but it is not dangerous.",
-   "o": [
-    "protects",
-    "startles",
-    "lands",
-    "glides"
-   ],
-   "a": 1
-  },
-  {
-   "q": "A manatee is very big, but it is ___. It will not hurt you.",
-   "o": [
-    "boring",
-    "common",
-    "harmless",
-    "scientific"
-   ],
-   "a": 2
-  },
-  {
-   "q": "Never go near a wild animal. It is a ___ Alejandro has never broken.",
-   "o": [
-    "distance",
-    "discovery",
-    "shortcut",
+    "path",
+    "shadow",
     "rule"
    ],
-   "a": 3
+   "a": 2
   },
   {
-   "q": "Alejandro has to ___ home very fast to get his parents.",
+   "q": "Please stay on the ___, or you may step on the flowers.",
    "o": [
-    "race",
+    "nickname",
+    "distance",
+    "path",
+    "shadow"
+   ],
+   "a": 2
+  },
+  {
+   "q": "The vet will ___ the puppy's ears to see why it keeps scratching them.",
+   "o": [
     "float",
+    "startle",
     "hum",
     "examine"
    ],
-   "a": 0
+   "a": 3
   },
   {
-   "q": "Mama tells Alejandro to stand at a safe ___ from the baby crocodile.",
+   "q": "A loud knock on the door ___ the sleeping cat, and it jumped off the sofa.",
    "o": [
-    "porch",
-    "distance",
-    "nickname",
-    "town"
-   ],
-   "a": 1
-  },
-  {
-   "q": "A mother crocodile will ___ its baby from danger.",
-   "o": [
-    "startle",
-    "examine",
-    "protect",
-    "land"
+    "examined",
+    "returned",
+    "startled",
+    "floated"
    ],
    "a": 2
   },
   {
-   "q": "There are no ___s of the mother crocodile anywhere near the path.",
+   "q": "Don't worry about that little green snake. It is ___ and will not bite you.",
    "o": [
-    "airport",
-    "insect",
-    "shadow",
-    "sign"
-   ],
-   "a": 3
-  },
-  {
-   "q": "White crocodiles are very ___. There are only a few in the whole world.",
-   "o": [
-    "rare",
-    "common",
-    "boring",
+    "proud",
+    "harmless",
+    "amazing",
     "flat"
    ],
+   "a": 1
+  },
+  {
+   "q": "Our class has one important ___: raise your hand before you speak.",
+   "o": [
+    "distance",
+    "rule",
+    "discovery",
+    "sign"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Stand at a safe ___ from the fire so you don't get burned.",
+   "o": [
+    "shortcut",
+    "rule",
+    "distance",
+    "shadow"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Dark clouds in the sky are a ___ that it will rain soon.",
+   "o": [
+    "nickname",
+    "porch",
+    "sign",
+    "rule"
+   ],
+   "a": 2
+  },
+  {
+   "q": "It is ___ to see snow in Taipei, so everyone took pictures when it happened.",
+   "o": [
+    "rare",
+    "flat",
+    "helpful",
+    "common"
+   ],
    "a": 0
   },
   {
-   "q": "Most crocodiles are dark, so a pure white one is ___.",
+   "q": "Rice is very ___ in Taiwan; you can buy it in every supermarket.",
    "o": [
     "common",
+    "proud",
+    "harmless",
+    "rare"
+   ],
+   "a": 0
+  },
+  {
+   "q": "The table is not ___, so my pencil keeps rolling off it.",
+   "o": [
+    "rare",
+    "proud",
+    "flat",
+    "helpful"
+   ],
+   "a": 2
+  },
+  {
+   "q": "My brother ___ the long car ride, so he played games on his tablet.",
+   "o": [
+    "dreamed of",
+    "thought of",
+    "was excited about",
+    "was bored with"
+   ],
+   "a": 3
+  },
+  {
+   "q": "The dolphin show was so ___ that the children jumped up and cheered.",
+   "o": [
+    "harmless",
+    "flat",
+    "boring",
+    "exciting"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Thank you for carrying my books. You are very ___.",
+   "o": [
     "unusual",
     "helpful",
-    "boring"
+    "rare",
+    "flat"
    ],
    "a": 1
   },
   {
-   "q": "Finding a white crocodile is a great ___!",
+   "q": "The race car will ___ past us at more than 200 kilometers an hour.",
    "o": [
-    "rule",
-    "shortcut",
-    "discovery",
-    "distance"
+    "hum",
+    "zoom",
+    "float",
+    "examine"
    ],
-   "a": 2
+   "a": 1
   },
   {
-   "q": "Dr. Fernanda is a ___. She studies crocodiles and helps them.",
-   "o": [
-    "manatee",
-    "town",
-    "mammal",
-    "scientist"
-   ],
-   "a": 3
-  },
-  {
-   "q": "Alejandro likes to ___ around with his arms out like an airplane.",
-   "o": [
-    "glide",
-    "protect",
-    "examine",
-    "hum"
-   ],
-   "a": 0
-  },
-  {
-   "q": "Cocoliso ___ his head and watches Alejandro.",
+   "q": "The old fan in my bedroom ___ quietly all night while I sleep.",
    "o": [
     "examines",
-    "raises",
+    "hums",
     "startles",
-    "protects"
+    "zooms"
    ],
    "a": 1
   },
   {
-   "q": "The airplane will ___ and fly up into the sky.",
+   "q": "A piece of wood will ___ on the water, but a stone will sink.",
    "o": [
-    "take off",
-    "think of",
-    "cheer up",
-    "dream of"
+    "float",
+    "land",
+    "race",
+    "glide"
+   ],
+   "a": 0
+  },
+  {
+   "q": "The eagle spread its wings and began to ___ slowly over the valley.",
+   "o": [
+    "startle",
+    "hum",
+    "examine",
+    "glide"
+   ],
+   "a": 3
+  },
+  {
+   "q": "After the summer trip, we will ___ to school in September.",
+   "o": [
+    "return",
+    "race",
+    "land",
+    "glide"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Mom was ___ of me when I won first prize in the spelling contest.",
+   "o": [
+    "proud",
+    "harmless",
+    "flat",
+    "boring"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A seat belt helps ___ you if the car stops suddenly.",
+   "o": [
+    "examine",
+    "startle",
+    "float",
+    "protect"
+   ],
+   "a": 3
+  },
+  {
+   "q": "The ___ came to our school to teach us how to keep the forest clean.",
+   "o": [
+    "airport",
+    "porch",
+    "park ranger",
+    "swamp"
    ],
    "a": 2
   },
   {
-   "q": "Alejandro wants to be a pilot. He likes to ___ flying airplanes.",
+   "q": "Kevin's friends call him \"Speedy\" because he runs so fast. \"Speedy\" is his ___.",
    "o": [
-    "land",
-    "examine",
-    "race",
-    "dream of"
+    "nickname",
+    "discovery",
+    "rule",
+    "sign"
    ],
-   "a": 3
+   "a": 0
+  },
+  {
+   "q": "Finding a new kind of frog in the forest was a big ___ for the team.",
+   "o": [
+    "shortcut",
+    "discovery",
+    "shadow",
+    "distance"
+   ],
+   "a": 1
   }
  ],
- "fet": [],
- "fetMcq": [],
- "readingMcq": [
+ "fet": [
   {
-   "q": "What does Alejandro dream of at the beginning of the story?",
+   "w": "dream",
+   "ans": [
+    "dream",
+    "dreamd",
+    "dreamed",
+    "dreames",
+    "dreaming",
+    "dreams"
+   ],
+   "pos": "(v.)",
+   "en": "to hope for something you really want in the future",
+   "zh": "夢想",
+   "s": "I _____ of having my own puppy one day."
+  },
+  {
+   "w": "swamp",
+   "ans": [
+    "swamp",
+    "swampd",
+    "swamped",
+    "swampes",
+    "swamping",
+    "swamps"
+   ],
+   "pos": "(n.)",
+   "en": "wet, soft land with water, trees, and plants",
+   "zh": "沼澤",
+   "s": "Frogs and snakes hide in the muddy _____ behind the farm."
+  },
+  {
+   "w": "nickname",
+   "ans": [
+    "nickname",
+    "nicknamed",
+    "nicknameed",
+    "nicknamees",
+    "nicknameing",
+    "nicknames",
+    "nicknaming"
+   ],
+   "pos": "(n.)",
+   "en": "a short or funny name that people call you instead of your real name",
+   "zh": "綽號；暱稱",
+   "s": "Everyone calls Robert \"Bobby.\" It is his _____."
+  },
+  {
+   "w": "ranger",
+   "ans": [
+    "ranger",
+    "rangerd",
+    "rangered",
+    "rangeres",
+    "rangering",
+    "rangerred",
+    "rangerring",
+    "rangers"
+   ],
+   "pos": "(n.)",
+   "en": "a person whose job is to look after a park or forest",
+   "zh": "巡守員",
+   "s": "The forest _____ showed us how to stay safe from bears."
+  },
+  {
+   "w": "amazing",
+   "ans": [
+    "amazing",
+    "amazingd",
+    "amazinged",
+    "amazinges",
+    "amazinging",
+    "amazings"
+   ],
+   "pos": "(adj.)",
+   "en": "very surprising and wonderful",
+   "zh": "令人驚奇的",
+   "s": "The fireworks over Taipei 101 were _____!"
+  },
+  {
+   "w": "bored",
+   "ans": [
+    "bored",
+    "boredd",
+    "boredded",
+    "boredding",
+    "boreded",
+    "boredes",
+    "boreding",
+    "boreds"
+   ],
+   "pos": "(adj.)",
+   "en": "tired and unhappy because nothing is interesting",
+   "zh": "無聊的；厭倦的",
+   "s": "I was _____ because it rained all weekend and I couldn't go out."
+  },
+  {
+   "w": "clinic",
+   "ans": [
+    "clinic",
+    "clinicd",
+    "cliniced",
+    "clinices",
+    "clinicing",
+    "clinics"
+   ],
+   "pos": "(n.)",
+   "en": "a place where doctors or vets help sick people or animals",
+   "zh": "診所",
+   "s": "Mom took me to the _____ when I had a bad cough."
+  },
+  {
+   "w": "shortcut",
+   "ans": [
+    "shortcut",
+    "shortcutd",
+    "shortcuted",
+    "shortcutes",
+    "shortcuting",
+    "shortcuts",
+    "shortcutted",
+    "shortcutting"
+   ],
+   "pos": "(n.)",
+   "en": "a quicker or shorter way to get somewhere",
+   "zh": "捷徑",
+   "s": "We took a _____ through the alley and got home faster."
+  },
+  {
+   "w": "discovery",
+   "ans": [
+    "discovery",
+    "discoveried",
+    "discoveries",
+    "discoveryd",
+    "discoveryed",
+    "discoveryes",
+    "discoverying",
+    "discoverys"
+   ],
+   "pos": "(n.)",
+   "en": "the act of finding something new for the first time",
+   "zh": "發現",
+   "s": "The _____ of an old dinosaur bone was on the TV news."
+  },
+  {
+   "w": "proud",
+   "ans": [
+    "proud",
+    "proudd",
+    "prouded",
+    "proudes",
+    "prouding",
+    "prouds"
+   ],
+   "pos": "(adj.)",
+   "en": "pleased and happy about something good you or someone else did",
+   "zh": "驕傲的；自豪的",
+   "s": "Dad was _____ of my brother for helping the old man cross the street."
+  }
+ ],
+ "fetMcq": [
+  {
+   "q": "Many kids ___ of becoming famous singers.",
    "o": [
-    "Being an airplane pilot",
-    "Being a park ranger",
-    "Being a crocodile scientist",
-    "Living in Havana"
+    "dream",
+    "zoom",
+    "float",
+    "glide"
    ],
    "a": 0
   },
   {
-   "q": "Where does Alejandro live?",
+   "q": "Last night I ___ that I was flying over the ocean.",
    "o": [
-    "In the big city of Cienfuegos",
-    "In the Ciénaga de Zapata, a swamp in western Cuba",
-    "Next to an airport in Havana",
-    "In a small town by the sea"
+    "dreamed",
+    "glided",
+    "floated",
+    "zoomed"
    ],
-   "a": 1
+   "a": 0
   },
   {
-   "q": "What jobs do Mama and Poppy have?",
+   "q": "Alligators and turtles live in the warm, wet ___ in Florida.",
    "o": [
-    "They are airplane pilots",
-    "They are crocodile doctors",
-    "They are park rangers",
-    "They are newspaper writers"
-   ],
-   "a": 2
-  },
-  {
-   "q": "What is Alejandro's problem at the beginning of the story?",
-   "o": [
-    "He is afraid of the animals in the swamp",
-    "He gets lost on the path to the clinic",
-    "He cannot find his straw hat",
-    "He lives far from any airport and feels bored in the swamp"
+    "shortcut",
+    "nickname",
+    "clinic",
+    "swamp"
    ],
    "a": 3
   },
   {
-   "q": "What does Poppy always say when Alejandro asks, \"When are we going to Cienfuegos?\"",
+   "q": "The ___ was full of mud, tall grass, and buzzing mosquitoes.",
    "o": [
-    "\"Soon.\"",
-    "\"Never.\"",
-    "\"Tomorrow.\"",
-    "\"Next year.\""
+    "swamp",
+    "nickname",
+    "discovery",
+    "ranger"
    ],
    "a": 0
   },
   {
-   "q": "Why does Alejandro like to visit Dr. Fernanda's clinic?",
+   "q": "My grandma calls me \"Little Bean.\" It is my ___.",
    "o": [
-    "She lets him fly her small airplane",
-    "Her clinic is as exciting as airplanes, and she always cheers him up",
-    "She gives him a pet crocodile",
-    "It is the only place with a television"
+    "discovery",
+    "clinic",
+    "nickname",
+    "shortcut"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Because Jason is very tall, his friends gave him the ___ \"Tree.\"",
+   "o": [
+    "nickname",
+    "swamp",
+    "ranger",
+    "clinic"
+   ],
+   "a": 0
+  },
+  {
+   "q": "The ___ told the campers to keep their food away from the bears.",
+   "o": [
+    "swamp",
+    "discovery",
+    "ranger",
+    "shortcut"
+   ],
+   "a": 2
+  },
+  {
+   "q": "A park ___ found the lost hiker and led him back to the road.",
+   "o": [
+    "nickname",
+    "ranger",
+    "clinic",
+    "discovery"
    ],
    "a": 1
+  },
+  {
+   "q": "The magic show was ___. The man made a rabbit disappear!",
+   "o": [
+    "harmless",
+    "bored",
+    "amazing",
+    "proud"
+   ],
+   "a": 2
+  },
+  {
+   "q": "It is ___ that a tiny seed can grow into a giant tree.",
+   "o": [
+    "bored",
+    "proud",
+    "flat",
+    "amazing"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Sam felt ___ on the long, quiet bus ride, so he counted the cars outside.",
+   "o": [
+    "amazing",
+    "harmless",
+    "proud",
+    "bored"
+   ],
+   "a": 3
+  },
+  {
+   "q": "The kids were ___ because there was nothing to do inside on the rainy day.",
+   "o": [
+    "rare",
+    "proud",
+    "bored",
+    "amazing"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Our cat hurt its leg, so we took it to the animal ___.",
+   "o": [
+    "nickname",
+    "clinic",
+    "swamp",
+    "shortcut"
+   ],
+   "a": 1
+  },
+  {
+   "q": "The doctor at the ___ gave my sister some medicine for her fever.",
+   "o": [
+    "ranger",
+    "discovery",
+    "swamp",
+    "clinic"
+   ],
+   "a": 3
+  },
+  {
+   "q": "If we take the ___ through the park, we will get to the bus stop in five minutes.",
+   "o": [
+    "discovery",
+    "nickname",
+    "clinic",
+    "shortcut"
+   ],
+   "a": 3
+  },
+  {
+   "q": "The road around the hill is very long, so the hikers looked for a ___.",
+   "o": [
+    "swamp",
+    "shortcut",
+    "ranger",
+    "nickname"
+   ],
+   "a": 1
+  },
+  {
+   "q": "Finding a tiny new frog in the rainforest was an exciting ___.",
+   "o": [
+    "shortcut",
+    "nickname",
+    "discovery",
+    "clinic"
+   ],
+   "a": 2
+  },
+  {
+   "q": "Scientists made an important ___ about how birds find their way home.",
+   "o": [
+    "discovery",
+    "shortcut",
+    "ranger",
+    "swamp"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Emma felt ___ when her teacher put her painting on the classroom wall.",
+   "o": [
+    "harmless",
+    "proud",
+    "flat",
+    "bored"
+   ],
+   "a": 1
+  },
+  {
+   "q": "The parents were very ___ of their son for telling the truth.",
+   "o": [
+    "amazing",
+    "proud",
+    "flat",
+    "bored"
+   ],
+   "a": 1
+  }
+ ],
+ "readingMcq": [
+  {
+   "q": "What is the overall text structure of \"Cocoliso\"?",
+   "o": [
+    "It tells events in time order from the beginning to the end",
+    "It compares two cities in Cuba",
+    "It lists facts about crocodiles under headings",
+    "It gives steps for how to fly an airplane"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Where does the story take place?",
+   "o": [
+    "In a zoo in a small town",
+    "In the big city of Havana",
+    "In the Ciénaga de Zapata, a swamp in western Cuba",
+    "At the airport in Cienfuegos"
+   ],
+   "a": 2
+  },
+  {
+   "q": "(Problem and Solution) What is Alejandro's problem at the beginning of the story?",
+   "o": [
+    "He is afraid of all the animals in the swamp",
+    "He lives far from any airport, so he cannot see airplanes",
+    "His parents never let him go outside",
+    "He has no friends at all"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What do Mama and Poppy do for work?",
+   "o": [
+    "They are park rangers in the Ciénaga",
+    "They are doctors at the crocodile clinic",
+    "They are airplane pilots",
+    "They are teachers in Cienfuegos"
+   ],
+   "a": 0
+  },
+  {
+   "q": "What does Poppy always say when Alejandro asks about going to Cienfuegos?",
+   "o": [
+    "\"Next year\"",
+    "\"Tomorrow\"",
+    "\"Soon\"",
+    "\"Never\""
+   ],
+   "a": 2
+  },
+  {
+   "q": "(Cause and Effect) Why does Alejandro go to the crocodile clinic?",
+   "o": [
+    "He is bored, and he wants to see his friend Dr. Fernanda",
+    "He is sick and needs a doctor",
+    "He wants to find a shortcut to the airport",
+    "His mother asks him to bring her lunch"
+   ],
+   "a": 0
   },
   {
    "q": "What does Poppy warn Alejandro about before he leaves?",
    "o": [
-    "To come home before lunch",
-    "Not to talk to the manatees",
-    "Not to take any shortcuts, and to take the safe way",
-    "To wear his life jacket"
-   ],
-   "a": 2
-  },
-  {
-   "q": "What does Alejandro find at the edge of the path?",
-   "o": [
-    "A big gray manatee",
-    "A long-tailed hawk",
-    "A lost hummingbird",
-    "A tiny, pure white baby crocodile"
-   ],
-   "a": 3
-  },
-  {
-   "q": "Why doesn't Alejandro go close to the baby crocodile?",
-   "o": [
-    "He remembers the rule: never go near a wild animal in the swamp",
-    "He is too scared to move",
-    "The baby crocodile tries to bite him",
-    "Dr. Fernanda tells him to stay away"
+    "Not to take any shortcuts",
+    "Not to wear his straw hat",
+    "Not to talk to Dr. Fernanda",
+    "Not to listen to the birds"
    ],
    "a": 0
   },
   {
-   "q": "What does Alejandro do right after he finds the baby crocodile?",
+   "q": "(Compare and Contrast) Alejandro says he will zoom through the air when he is a pilot. What does he compare this to?",
    "o": [
-    "He picks it up and runs to the clinic",
+    "A hummingbird floating by his nose",
+    "Clouds drifting in the sky",
+    "The gar zipping through the water",
+    "A manatee swimming slowly"
+   ],
+   "a": 2
+  },
+  {
+   "q": "(Compare and Contrast) How is the baby crocodile different from other crocodiles?",
+   "o": [
+    "It has no teeth",
+    "It is very large",
+    "It is pure white",
+    "It can fly"
+   ],
+   "a": 2
+  },
+  {
+   "q": "(Cause and Effect) Why does Alejandro NOT go close to the baby crocodile?",
+   "o": [
+    "He remembers the rule never to go near a wild animal in the swamp",
+    "He is late for the clinic",
+    "Dr. Fernanda told him to stay away",
+    "He thinks the baby is mean"
+   ],
+   "a": 0
+  },
+  {
+   "q": "(Problem and Solution) How does Alejandro solve the problem of finding a baby crocodile alone?",
+   "o": [
+    "He waits for the mother crocodile all night",
+    "He picks it up and keeps it as a pet",
     "He races home to get his parents",
-    "He takes it home as a pet",
-    "He calls the newspaper"
-   ],
-   "a": 1
-  },
-  {
-   "q": "Why does Mama look around carefully for the baby's mother?",
-   "o": [
-    "She is looking for Alejandro's straw hat",
-    "She wants to find a shortcut home",
-    "She knows a mother crocodile will want to protect its baby",
-    "She hears an airplane in the sky"
+    "He leaves it on the path and forgets it"
    ],
    "a": 2
   },
   {
-   "q": "Why can't Alejandro keep the baby crocodile?",
+   "q": "(Cause and Effect) Why does Mama look around carefully?",
    "o": [
-    "The crocodile is too big for the house",
-    "Mama is afraid of crocodiles",
-    "Dr. Fernanda wants to sell it",
-    "Wild animals are not pets"
-   ],
-   "a": 3
-  },
-  {
-   "q": "Why does Alejandro name the crocodile \"Cocoliso\"?",
-   "o": [
-    "It looks a little flat and as white as paper",
-    "It is very big and strong",
-    "It likes to fly like an airplane",
-    "Dr. Fernanda gives it that name"
-   ],
-   "a": 0
-  },
-  {
-   "q": "What does Dr. Fernanda say about white crocodiles?",
-   "o": [
-    "They are very common in Cuba",
-    "They are very rare, and there are only a few in the whole world",
-    "They are dangerous to people",
-    "They cannot swim at all"
+    "She is looking for a shortcut home",
+    "She is looking for the baby's mother, who will want to protect her baby",
+    "She lost her straw hat",
+    "She wants to find the manatee"
    ],
    "a": 1
   },
   {
-   "q": "How does Alejandro feel about the swamp after his discovery?",
+   "q": "How do Mama and Poppy carry the baby crocodile?",
    "o": [
-    "He still thinks it is boring",
-    "He wants to move away from it",
-    "He feels proud, and the swamp doesn't seem boring anymore",
-    "He is afraid to walk on the path again"
-   ],
-   "a": 2
-  },
-  {
-   "q": "What does Alejandro want to be at the end of the story?",
-   "o": [
-    "Only an airplane pilot",
-    "A park ranger like his parents",
-    "A newspaper reporter",
-    "A pilot and also a scientist like Dr. Fernanda"
+    "In Alejandro's arms",
+    "In a wooden box",
+    "In a fishing net",
+    "In Mama's hat"
    ],
    "a": 3
   },
   {
-   "q": "What is the main message of the story?",
+   "q": "Why does Alejandro choose the name \"Cocoliso\"?",
    "o": [
-    "A surprising discovery can help you see your home in a new way and give you new dreams",
-    "Wild animals make good pets",
-    "It is fine to take shortcuts in the swamp",
-    "Dreams never come true"
+    "Dr. Fernanda gave it that name",
+    "It means \"giant crocodile\"",
+    "It is the name of a famous pilot",
+    "The crocodile looks a little flat and white, like paper"
    ],
-   "a": 0
+   "a": 3
+  },
+  {
+   "q": "(Compare and Contrast) How do Alejandro's feelings about the swamp change?",
+   "o": [
+    "At first he loves the swamp, but later he hates it",
+    "His feelings about the swamp never change",
+    "He is always scared of the swamp",
+    "At first the swamp seems boring, but after his discovery it does not"
+   ],
+   "a": 3
+  },
+  {
+   "q": "Which part of the story tells how Dr. Fernanda explains that white crocodiles are rare?",
+   "o": [
+    "The part at the airport",
+    "The part at the clinic",
+    "The part on the porch",
+    "The part on the path"
+   ],
+   "a": 1
+  },
+  {
+   "q": "What is the mood (feeling) of the story at the end?",
+   "o": [
+    "Angry and upset",
+    "Happy and hopeful",
+    "Scary and dark",
+    "Sad and lonely"
+   ],
+   "a": 1
+  },
+  {
+   "q": "(Cause and Effect) Why will scientists be grateful?",
+   "o": [
+    "A new airport will open in the swamp",
+    "Alejandro will fly them to Havana",
+    "Cocoliso will become their pet",
+    "They will have the chance to study Cocoliso"
+   ],
+   "a": 3
+  },
+  {
+   "q": "What does Dr. Fernanda mean when she says, \"This is a crocodile, not a little brother\"?",
+   "o": [
+    "Alejandro already has a little brother",
+    "Crocodiles do not like children",
+    "Cocoliso is too old to help",
+    "Cocoliso is a wild animal, not a pet or a person"
+   ],
+   "a": 3
+  },
+  {
+   "q": "What happens at the very end of the story?",
+   "o": [
+    "Alejandro flies an airplane to Havana",
+    "Cocoliso seems to laugh, and Alejandro feels as if he can finally fly",
+    "Cocoliso goes back to its mother",
+    "The family moves to Cienfuegos"
+   ],
+   "a": 1
   }
  ],
  "short": [
   {
    "q": "What is Alejandro's dream at the beginning of the story? Provide text evidence.",
-   "a": "Alejandro dreams of becoming an airplane pilot. The text says, “He dreams of being an airplane pilot.”"
+   "a": "Alejandro wants to fly and become a pilot. The text says, \"He dreams of being an airplane pilot.\""
   },
   {
-   "q": "Why does Alejandro feel bored in the swamp at first?",
-   "a": "He lives far away from any city, town, or airport, so he cannot see airplanes. The text says, “We live so far from an airport.”"
+   "q": "Why is it hard for Alejandro to see airplanes? Provide text evidence.",
+   "a": "His home in the swamp is far away from cities and airports. The text says, \"The Ciénaga is far from any city or town.\""
   },
   {
-   "q": "Why does Alejandro like to visit Dr. Fernanda's clinic? Provide text evidence.",
-   "a": "Her clinic is as exciting as airplanes to him, and she always makes him feel happy. The text says, “Her clinic is the only thing in the swamp as exciting as airplanes.”"
+   "q": "What do Alejandro and his parents like to do on the porch?",
+   "a": "They sit together, watch the water, and listen to insects and birds. The text says, \"They often sit with Alejandro on their porch and watch the sunlight dance on the water.\""
   },
   {
-   "q": "What does Alejandro find on the path? Provide text evidence.",
-   "a": "He finds a tiny baby crocodile that is pure white. The text says, “It is not like other crocs—it is pure white, as white as a cloud.”"
+   "q": "What is special about the zunzuncito? Provide text evidence.",
+   "a": "It is the smallest bird in the world. The text says, \"the zunzuncito, the smallest bird in the world\""
   },
   {
-   "q": "How does Alejandro show that he knows how to stay safe?",
-   "a": "He does not go near the baby crocodile; he runs home to get his parents. The text says, “never go near a wild animal in the swamp. It is a rule he has never broken.”"
+   "q": "Why does Alejandro feel bored and disappointed?",
+   "a": "The trip to Cienfuegos never happens. The text says, \"“Soon,” Poppy always says. But soon never comes.\""
   },
   {
-   "q": "Why does Mama look around for the baby's mother?",
-   "a": "A mother crocodile protects her baby, so she could be dangerous. The text says, “She knows that a mother croc will want to protect its baby.”"
+   "q": "What has Alejandro learned from Mama and Poppy? Provide text evidence.",
+   "a": "He knows the sounds of swamp animals and how to stay safe. The text says, \"He knows how to stay safe.\""
   },
   {
-   "q": "Why can't Alejandro keep the baby crocodile? Provide text evidence.",
-   "a": "Wild animals should not live with people as pets. The text says, “No, Ale. Wild animals are not pets.”"
+   "q": "Why does Alejandro like to visit Dr. Fernanda? Provide text evidence.",
+   "a": "She is funny and helpful, and she makes him feel happy. The text says, \"Dr. Fernanda is funny and helpful, and she always cheers him up.\""
   },
   {
-   "q": "Why is finding Cocoliso an important discovery? Provide text evidence.",
-   "a": "White crocodiles are very hard to find, and scientists want to study them. The text says, “White crocodiles are very rare, and there are only a few of them in the whole world.”"
+   "q": "What do the gar look like?",
+   "a": "They are long, thin fish that look like rockets. The text says, \"The long, thin fish look like rockets.\""
   },
   {
-   "q": "How do Alejandro's feelings about the swamp change? Provide text evidence.",
-   "a": "He feels proud, and the swamp is not boring to him anymore. The text says, “Alejandro feels proud. Suddenly the swamp doesn't seem so boring.”"
+   "q": "How does Alejandro feel when he sees the manatee? Why?",
+   "a": "He is startled because the manatee is so big, even though it is harmless. The text says, \"The slow shadow of a manatee startles him. It is harmless, but it is so big.\""
   },
   {
-   "q": "What does Alejandro want to be at the end of the story, and why?",
-   "a": "He wants to be a pilot and a scientist so he can care for baby crocodiles and teach people about them. The text says, “I still want to be a pilot, but I also want to be a scientist, just like Dr. Fernanda.”"
+   "q": "What does the baby crocodile look like? Provide text evidence.",
+   "a": "It is tiny and completely white. The text says, \"it is pure white, as white as a cloud.\""
   },
   {
-   "q": "What does the last sentence, “Alejandro feels as if he can finally fly,” mean?",
-   "a": "Alejandro feels very happy and proud, as if his dream has come true, even though he is not in an airplane. The text says, “Alejandro feels as if he can finally fly.”"
+   "q": "What rule does Alejandro remember when he sees the baby?",
+   "a": "He must never go near a wild animal in the swamp. The text says, \"never go near a wild animal in the swamp\""
+  },
+  {
+   "q": "Why does Mama make Alejandro stand at a safe distance? Provide text evidence.",
+   "a": "A mother crocodile could come back to protect her baby. The text says, \"She knows that a mother croc will want to protect its baby.\""
+  },
+  {
+   "q": "Why can't Alejandro keep the baby crocodile?",
+   "a": "Wild animals should not be kept as pets. The text says, \"Wild animals are not pets.\""
+  },
+  {
+   "q": "What ideas does Alejandro have to help Cocoliso? Provide text evidence.",
+   "a": "He wants to build him a home and help him make friends. The text says, \"I can build him a little house with a pool.\""
+  },
+  {
+   "q": "Why is finding Cocoliso so important? Provide text evidence.",
+   "a": "White crocodiles are very rare in the world. The text says, \"White crocodiles are very rare, and there are only a few of them in the whole world.\""
+  },
+  {
+   "q": "How does Alejandro feel after Dr. Fernanda talks about his discovery?",
+   "a": "He feels proud, and the swamp feels exciting now. The text says, \"Alejandro feels proud. Suddenly the swamp doesn’t seem so boring.\""
+  },
+  {
+   "q": "What does Alejandro want to do in Cienfuegos with Cocoliso? Provide text evidence.",
+   "a": "He wants to meet scientists and watch the airplanes. The text says, \"Then we can watch the airplanes take off and land.\""
+  },
+  {
+   "q": "How does Alejandro pretend to be an airplane?",
+   "a": "He moves around with his arms out like wings. The text says, \"He glides around with his arms out like an airplane.\""
+  },
+  {
+   "q": "How does Alejandro's dream change at the end of the story? Provide text evidence.",
+   "a": "He wants to be both a pilot and a scientist. The text says, \"I still want to be a pilot, but I also want to be a scientist, just like Dr. Fernanda.\""
+  },
+  {
+   "q": "What is one character trait of Alejandro, and what is the main message of the story? Provide text evidence.",
+   "a": "Alejandro is responsible because he follows the safety rules; the message is that caring for nature can lead to new dreams. The text says, \"It is a rule he has never broken.\""
   }
  ]
 };
