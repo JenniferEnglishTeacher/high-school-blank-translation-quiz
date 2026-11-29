@@ -139,16 +139,17 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && open()) close(); });
 
   /* 1. 恐龍跳躍 */
-  /* 恐龍跳躍 core (endless runner): space / ↑ / tap to jump over cacti. onPoint(n) per obstacle cleared. Returns stop(). */
+  /* 恐龍跳躍 core (endless runner): space / ↑ / tap to jump. Every 15 s without crashing = LEVEL UP (faster, flying birds that move up and down,
+     more packed cacti). Crash = back to Level 1. onPoint(n) per obstacle cleared (n = pointScale × level). Returns stop(). */
   function dinoRunner(cv, opt) {
     const W = 760, H = 400, GY = 330, PM = opt.pointScale || 1;
     const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const G = 2300, JUMP = 860, DX = 90, DS = 50;
-    let y = 0, vy = 0, speed, obs, clouds, spawnT, dist, dead = 0, runPts, best = 0, raf, run = true, last = performance.now(), AC = null, legT = 0;
+    let y = 0, vy = 0, speed, obs, clouds, spawnT, dist, dead = 0, runPts, best = 0, lvl = 1, lvlT = 0, banner = null, bestLvl = 1, raf, run = true, last = performance.now(), AC = null, legT = 0;
     try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
     const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .04; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
-    function reset() { y = 0; vy = 0; speed = 330; obs = []; spawnT = 1; dist = 0; runPts = 0; dead = 0; clouds = [0, 1, 2].map(i => ({ x: 120 + i * 260, y: 50 + Math.random() * 80 })); }
+    function reset() { y = 0; vy = 0; speed = 330; obs = []; spawnT = 1; dist = 0; runPts = 0; dead = 0; lvl = 1; lvlT = 0; banner = null; clouds = [0, 1, 2].map(i => ({ x: 120 + i * 260, y: 50 + Math.random() * 80 })); }
     reset();
     function jump() {
       if (!run) return;
@@ -160,9 +161,12 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     window.addEventListener('keydown', key); cv.addEventListener('pointerdown', down);
     cv.style.touchAction = 'none'; cv.style.cursor = 'pointer';
     function spawn() {
-      const r = Math.random();
-      if (r < .2 && dist > 1500) obs.push({ x: W + 30, kind: 'bird', w: 40, h: 30, yy: GY - 62 - Math.random() * 18, e: '🦅', s: 38 });
-      else { const n = r < .7 ? 1 : r < .92 ? 2 : 3, s = 40 + Math.floor(Math.random() * 14); obs.push({ x: W + 30, kind: 'cactus', n, w: n * s * .62, h: s * .9, s, e: '🌵' }); }
+      const r = Math.random(), birdP = lvl === 1 ? 0 : Math.min(.45, .18 + lvl * .07);
+      if (r < birdP) obs.push({ x: W + 30, kind: 'bird', w: 40, h: 30, base: GY - 50, amp: Math.min(46, 18 + lvl * 7), ph: Math.random() * 6.28, fr: 2.2 + Math.random() * 1.5 + lvl * .25, yy: GY - 50, e: '🦅', s: 38 });
+      else {
+        const maxN = Math.min(4, 1 + lvl), minN = lvl >= 3 ? 2 : 1, n = minN + Math.floor(Math.random() * (maxN - minN + 1)), s = 40 + Math.floor(Math.random() * 14);
+        obs.push({ x: W + 30, kind: 'cactus', n, w: n * s * .62, h: s * .9, s, e: Math.random() < .35 ? '🌿' : '🌵' });
+      }
     }
     function hit(o) {
       const dx1 = DX - DS * .32, dx2 = DX + DS * .32, dy2 = GY + y - 4, dy1 = dy2 - DS * .78;
@@ -174,12 +178,16 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       if (opt.alive && !opt.alive()) return stop();
       const dt = Math.min(.04, (now - last) / 1000); last = now;
       if (!dead) {
-        speed += 9 * dt; dist += speed * dt; legT += dt * speed / 40;
+        lvlT += dt;
+        if (lvlT >= lvl * 15) { lvl++; bestLvl = Math.max(bestLvl, lvl); banner = { t: 0, txt: `LEVEL ${lvl}！` }; beep(880, .12, 'square', .05); setTimeout(() => beep(1175, .15, 'square', .05), 120); }
+        speed = 330 + (lvl - 1) * 60 + (lvlT - (lvl - 1) * 15) * 3;
+        dist += speed * dt; legT += dt * speed / 40;
         vy += G * dt; y = Math.min(0, y + vy * dt); if (y === 0) vy = 0;
-        spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = (0.75 + Math.random() * 1.1) * 330 / speed + .35; }
-        obs.forEach(o => { o.x -= speed * dt * (o.kind === 'bird' ? 1.12 : 1); if (!o.passed && o.x + o.w < DX - 20) { o.passed = true; runPts += PM; opt.onPoint && opt.onPoint(PM); } });
+        spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = Math.max(.82, 1.0 + Math.random() * 1.2 - (lvl - 1) * .16); }
+        obs.forEach(o => { o.x -= speed * dt * (o.kind === 'bird' ? 1.12 : 1); if (o.kind === 'bird') { o.ph += o.fr * dt; o.yy = o.base + Math.sin(o.ph) * o.amp; } if (!o.passed && o.x + o.w < DX - 20) { o.passed = true; runPts += PM * lvl; opt.onPoint && opt.onPoint(PM * lvl); } });
         obs = obs.filter(o => o.x > -80);
         if (obs.some(hit)) { dead = .001; best = Math.max(best, Math.floor(dist / 10)); beep(140, .35, 'sawtooth', .07); }
+        if (banner) { banner.t += dt; if (banner.t > 1.6) banner = null; }
         clouds.forEach(c => { c.x -= speed * .15 * dt; if (c.x < -80) { c.x = W + 40; c.y = 40 + Math.random() * 90; } });
       } else dead += dt;
       // draw
@@ -189,7 +197,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       ctx.fillStyle = '#94a3b8'; for (let i = 0; i < 26; i++) { const gx = ((i * 53 - dist * 1) % W + W) % W; ctx.fillRect(gx, GY + 10 + (i % 3) * 9, 6 + (i % 4) * 3, 2); }
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       obs.forEach(o => {
-        if (o.kind === 'bird') { ctx.font = `${o.s}px serif`; ctx.fillText(o.e, o.x + o.w / 2, o.yy + Math.sin(now / 90) * 3); }
+        if (o.kind === 'bird') { ctx.font = `${o.s}px serif`; ctx.fillText(o.e, o.x + o.w / 2, o.yy); }
         else { ctx.font = `${o.s}px serif`; for (let i = 0; i < o.n; i++) ctx.fillText(o.e, o.x + o.s * .31 + i * o.s * .62, GY + 4); }
       });
       ctx.save(); ctx.translate(DX, GY + y + 2); ctx.scale(-1, 1);
@@ -197,9 +205,13 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       ctx.font = `${DS}px serif`; ctx.fillText('🦖', 0, (y === 0 && !dead) ? -Math.abs(Math.sin(legT)) * 3 : 0); ctx.restore();
       ctx.fillStyle = '#334155'; ctx.font = 'bold 20px "Courier New",monospace'; ctx.textAlign = 'right';
       ctx.fillText(`HI ${String(best).padStart(5, '0')}  ${String(Math.floor(dist / 10)).padStart(5, '0')}`, W - 16, 32);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`LEVEL ${lvl}`, 16, 32);
+      if (!dead) { ctx.fillStyle = '#64748b'; ctx.font = 'bold 15px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`下一級：${Math.max(0, Math.ceil(lvl * 15 - lvlT))} 秒`, 16, 54); }
+      ctx.fillStyle = '#334155';
       ctx.textAlign = 'center';
       if (dist < 200 && !dead) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵 / ↑ 或點畫面跳躍！', W / 2, 150); }
-      if (dead) { ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 30px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('撞到了！', W / 2, 140); if (dead > .6) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵或點畫面再跑一次', W / 2, 180); } }
+      if (banner && !dead) { ctx.globalAlpha = Math.max(0, Math.min(1, (1.6 - banner.t) / .4)); ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 40px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.txt, W / 2, 130); if (lvl > 1) { ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('更快！更多鳥和仙人掌！每跳過一個 ×' + lvl + ' 分', W / 2, 160); } ctx.globalAlpha = 1; }
+      if (dead) { ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 30px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(lvl > 1 ? `撞到了！回到 LEVEL 1` : '撞到了！', W / 2, 140); if (dead > .6) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵或點畫面再跑一次', W / 2, 180); } }
       raf = requestAnimationFrame(loop);
     }
     function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
@@ -424,37 +436,59 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   }
 
   /* 4. 彈弓砸塔 */
-  function gameSling() {
-    const W = 760, H = 400, GY = 356, G = 0.32, AX = 118, AY = 270, MAXPULL = 95, SR = 13, DUR = 60000;
-    arena.innerHTML = `<h3 id="rg-title">彈弓砸塔</h3><p>按住石頭往後拉、放開發射，打下所有星星！3 顆石頭、60 秒</p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
-    const cv = q('#rg-cv'), ctx = cv.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
-    const token = ++TOKEN;
-    const bodies = [];
+  /* 彈弓砸塔 core with levels: clear every star → next level (more towers, taller, shields, hidden stars) while time remains.
+     opt: { seconds, alive(), onScore(total), onTick(leftFraction), onEnd(total, msg) }. Returns stop(). */
+  function slingTowers(cv, opt) {
+    const W = 760, H = 400, GY = 356, G = 0.32, AX = 118, AY = 270, MAXPULL = 95, SR = 13, DUR = (opt.seconds || 60) * 1000;
+    const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const shuffleA = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let bodies = [], level = 0, totalStars = 0, starsHit = 0;
+    let stones = 0, stone = null, drag = false, score = 0, ended = false, t0 = Date.now(), parts = [], floats = [], idleSince = 0, banner = null, run = true, raf;
     const add = (x, y, w, h, type) => bodies.push({ x, y, w, h, type, state: 'static', vx: 0, vy: 0, rot: 0, vr: 0, hit: false });
-    const xs = shuffle([430, 535, 640]).slice(0, chance(.5) ? 2 : 3).sort((a, b) => a - b);
-    xs.forEach(cx => {
-      let base = GY; const levels = 1 + Math.floor(Math.random() * 3);
-      for (let l = 0; l < levels; l++) { const ph = 52; add(cx - 38, base - ph, 13, ph, 'wood'); add(cx + 25, base - ph, 13, ph, 'wood'); add(cx - 44, base - ph - 12, 88, 12, 'wood'); base = base - ph - 12; }
-      if (chance(.5)) add(cx - 15, GY - 30, 30, 30, 'crate');
-      add(cx - 14, base - 28, 28, 28, 'star');
-    });
-    const totalStars = bodies.filter(b => b.type === 'star').length;
-    let stones = 3, stone = null, drag = false, score = 0, ended = false, t0 = Date.now(), parts = [], floats = [], idleSince = 0;
     const ready = () => ({ x: AX, y: AY, vx: 0, vy: 0, fly: false, t: 0 });
-    stone = ready(); stones--;
+    function build(lv) {
+      bodies = [];
+      const nT = lv === 1 ? rnd(2, 3) : lv === 2 ? 3 : lv <= 4 ? rnd(3, 4) : 4;
+      const slots = nT === 4 ? [400, 490, 580, 670] : shuffleA([430, 535, 640]).slice(0, nT).sort((a, b) => a - b);
+      const minF = lv === 1 ? 1 : lv === 2 ? 2 : lv <= 4 ? 2 : 3, maxF = lv === 1 ? 3 : lv === 2 ? 3 : 4;
+      const hiddenAt = lv >= 3 ? rnd(0, slots.length - 1) : -1;
+      slots.forEach((cx, ti) => {
+        const floors = rnd(minF, maxF), ph = floors >= 4 ? 44 : 52, half = nT === 4 ? 36 : 44;
+        let base = GY;
+        for (let l = 0; l < floors; l++) { add(cx - half + 6, base - ph, 12, ph, 'wood'); add(cx + half - 18, base - ph, 12, ph, 'wood'); add(cx - half, base - ph - 12, half * 2, 12, 'wood'); base -= ph + 12; }
+        if (ti === hiddenAt) add(cx - 14, GY - 28, 28, 28, 'star');            // star hidden inside the bottom floor
+        else if (Math.random() < .4 + lv * .1) add(cx - 13, GY - 26, 26, 26, 'crate');
+        add(cx - 14, base - 28, 28, 28, 'star');
+      });
+      if (lv >= 2) {                                                            // crate wall shielding the first tower
+        const n = Math.min(lv - 1, 3), x = slots[0] - 78;
+        for (let i = 0; i < n; i++) add(x, GY - 30 * (i + 1), 30, 30, 'crate');
+      }
+      if (lv >= 4) { const x = slots[slots.length - 1] + 48; if (x < W - 40) { add(x, GY - 70, 12, 70, 'wood'); add(x - 10, GY - 82, 32, 12, 'wood'); add(x - 8, GY - 110, 28, 28, 'star'); } }
+      totalStars += bodies.filter(b => b.type === 'star').length;
+      stones = 3 + (lv >= 3 ? 1 : 0); stone = ready(); stones--; idleSince = performance.now();
+    }
+    function nextLevel() {
+      level++; build(level);
+      banner = { t: 0, txt: level === 1 ? '第 1 關' : `LEVEL ${level}！`, sub: level === 1 ? '打下所有星星就能進下一關' : '更多木塔、更難打！' };
+    }
+    nextLevel();
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
-    cv.addEventListener('pointerdown', e => { if (ended || !stone || stone.fly) return; const p = pos(e); if (Math.hypot(p.x - stone.x, p.y - stone.y) < 48) { drag = true; cv.setPointerCapture(e.pointerId); } });
-    cv.addEventListener('pointermove', e => { if (!drag) return; const p = pos(e); let dx = p.x - AX, dy = p.y - AY; const d = Math.hypot(dx, dy); if (d > MAXPULL) { dx *= MAXPULL / d; dy *= MAXPULL / d; } if (dx > 10) dx = 10; stone.x = AX + dx; stone.y = AY + dy; });
+    const pd = e => { if (ended || !stone || stone.fly) return; const p = pos(e); if (Math.hypot(p.x - stone.x, p.y - stone.y) < 48) { drag = true; try { cv.setPointerCapture(e.pointerId); } catch (_) { } } };
+    const pm = e => { if (!drag) return; const p = pos(e); let dx = p.x - AX, dy = p.y - AY; const d = Math.hypot(dx, dy); if (d > MAXPULL) { dx *= MAXPULL / d; dy *= MAXPULL / d; } if (dx > 10) dx = 10; stone.x = AX + dx; stone.y = AY + dy; };
     const release = () => { if (!drag) return; drag = false; const dx = AX - stone.x, dy = AY - stone.y; if (Math.hypot(dx, dy) < 12) { stone.x = AX; stone.y = AY; return; } stone.vx = dx * 0.19; stone.vy = dy * 0.19; stone.fly = true; };
-    cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+    cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+    cv.style.touchAction = 'none';
     const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-    const gain = (n, x, y) => { score += n; floats.push({ x, y, t: 0, txt: '+' + n }); };
-    function popStar(b) { if (b.state === 'gone') return; b.state = 'gone'; gain(20, b.x + b.w / 2, b.y); for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 3; parts.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, t: 0 }); } }
+    const gain = (n, x, y) => { score += n; floats.push({ x, y, t: 0, txt: '+' + n }); opt.onScore && opt.onScore(score); };
+    function popStar(b) { if (b.state === 'gone') return; b.state = 'gone'; starsHit++; gain(20, b.x + b.w / 2, b.y); for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 3; parts.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, t: 0 }); } }
     function knock(b, vx, vy) { if (b.type === 'star') { popStar(b); return; } b.state = 'fly'; b.vx = vx; b.vy = vy; b.vr = (Math.random() - .5) * .2; if (!b.hit) { b.hit = true; gain(1, b.x + b.w / 2, b.y); } }
     function supported(b) { if (b.y + b.h >= GY - 0.5) return true; return bodies.some(o => o !== b && (o.state === 'static' || o.state === 'rest') && Math.abs(o.y - (b.y + b.h)) <= 2.5 && Math.min(b.x + b.w, o.x + o.w) - Math.max(b.x, o.x) > 3); }
     let last = performance.now();
     function step(k) {
+      if (banner) return;
       if (stone && stone.fly) {
         stone.t += k; stone.vy += G * k; stone.x += stone.vx * k; stone.y += stone.vy * k;
         if (stone.y + SR > GY) { stone.y = GY - SR; stone.vy *= -0.35; stone.vx *= 0.75; }
@@ -479,19 +513,18 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
         if (b.type === 'star' && b.state === 'fly' && b.vy > 4) popStar(b);
         if (b.x > W + 80 || b.x < -80) b.state = 'gone';
       }
-      parts.forEach(p => { p.t += k; p.vy += 0.1 * k; p.x += p.vx * k; p.y += p.vy * k; }); parts = parts.filter(p => p.t < 45);
-      floats.forEach(f => { f.t += k; f.y -= 0.6 * k; }); floats = floats.filter(f => f.t < 50);
       const starsLeft = bodies.filter(b => b.type === 'star' && b.state !== 'gone').length;
       const moving = bodies.some(b => b.state === 'fly');
-      if (!ended && starsLeft === 0 && !moving) finish(true);
-      else if (!ended && !stone && !moving && performance.now() - idleSince > 700) { if (stones > 0) { stones--; stone = ready(); } else finish(false); }
+      if (ended) return;
+      if (starsLeft === 0 && !moving) {
+        const left = stones + (stone && !stone.fly ? 1 : 0);
+        gain(30 + 10 * left, W / 2, 90);                                     // level clear bonus + unused stones
+        if (Date.now() - t0 < DUR - 3000) nextLevel(); else finish('全部打下！');
+      } else if (!stone && !moving && performance.now() - idleSince > 700) { if (stones > 0) { stones--; stone = ready(); } else finish('石頭用完了！'); }
     }
-    function finish(clear) {
+    function finish(why) {
       if (ended) return; ended = true;
-      const left = stones + (stone && !stone.fly ? 1 : 0);
-      if (clear && left) gain(10 * left, W / 2, 80);
-      const popped = bodies.filter(b => b.type === 'star' && b.state === 'gone').length;
-      later(() => award(score, `${clear ? '全部打下！' : '結束！'}星星 ${popped}/${totalStars}｜+${score} 分`), 600);
+      setTimeout(() => { stop(); opt.onEnd && opt.onEnd(score, `${why}闖到第 ${level} 關，星星 ${starsHit}/${totalStars}｜+${score} 分`); }, 700);
     }
     function star(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = '#f2b632'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#9a6a05'; ctx.stroke(); ctx.restore(); }
     function draw() {
@@ -519,19 +552,36 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       parts.forEach(p => { ctx.fillStyle = `rgba(242,182,50,${1 - p.t / 45})`; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); });
       ctx.font = 'bold 22px Nunito, Arial'; ctx.textAlign = 'center';
       floats.forEach(f => { ctx.fillStyle = `rgba(29,42,38,${1 - f.t / 50})`; ctx.fillText(f.txt, f.x, f.y); });
-      ctx.textAlign = 'left'; ctx.fillStyle = '#1d2a26'; ctx.font = 'bold 20px Nunito, Arial'; ctx.fillText('分數 ' + score, 16, 30);
-      if (stone && !stone.fly && !drag && !ended) { ctx.font = 'bold 16px Nunito, "Microsoft JhengHei", Arial'; ctx.fillStyle = '#0f5747'; ctx.fillText('← 按住石頭往後拉', AX + 24, AY - 34); }
+      ctx.textAlign = 'left'; ctx.fillStyle = '#1d2a26'; ctx.font = 'bold 20px Nunito, Arial'; ctx.fillText(`第 ${level} 關　分數 ${score}`, 16, 30);
+      if (stone && !stone.fly && !drag && !ended && !banner) { ctx.font = 'bold 16px Nunito, "Microsoft JhengHei", Arial'; ctx.fillStyle = '#0f5747'; ctx.fillText('← 按住石頭往後拉', AX + 24, AY - 34); }
+      if (banner) {
+        const a = Math.min(1, banner.t / 15, (90 - banner.t) / 15);
+        ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = 'rgba(15,87,71,.88)'; ctx.fillRect(W / 2 - 200, 120, 400, 96);
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = 'bold 38px Nunito, "Microsoft JhengHei", Arial'; ctx.fillText(banner.txt, W / 2, 165);
+        ctx.font = 'bold 18px Nunito, "Microsoft JhengHei", Arial'; ctx.fillText(banner.sub, W / 2, 198); ctx.globalAlpha = 1; ctx.textAlign = 'left';
+      }
     }
     function loop(now) {
-      if (token !== TOKEN) return;
+      if (!run) return;
+      if (opt.alive && !opt.alive()) return stop();
       const k = Math.min(2.5, (now - last) / 16.67); last = now;
+      if (banner) { banner.t += k; if (banner.t > 90) { banner = null; idleSince = performance.now(); } }
       for (let i = 0; i < 3; i++) step(k / 3);
+      parts.forEach(p => { p.t += k; p.vy += 0.1 * k; p.x += p.vx * k; p.y += p.vy * k; }); parts = parts.filter(p => p.t < 45);
+      floats.forEach(f => { f.t += k; f.y -= 0.6 * k; }); floats = floats.filter(f => f.t < 50);
       draw();
-      const left = Math.max(0, 1 - (Date.now() - t0) / DUR); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
-      if (left <= 0 && !ended) finish(false);
-      requestAnimationFrame(loop);
+      const left = Math.max(0, 1 - (Date.now() - t0) / DUR); opt.onTick && opt.onTick(left);
+      if (left <= 0 && !ended) finish('時間到！');
+      raf = requestAnimationFrame(loop);
     }
-    requestAnimationFrame(loop);
+    function stop() { run = false; cancelAnimationFrame(raf); cv.removeEventListener('pointerdown', pd); cv.removeEventListener('pointermove', pm); cv.removeEventListener('pointerup', release); cv.removeEventListener('pointercancel', release); }
+    raf = requestAnimationFrame(loop);
+    return stop;
+  }
+  function gameSling() {
+    arena.innerHTML = `<h3 id="rg-title">彈弓砸塔</h3><p>按住石頭往後拉、放開發射，打下所有星星！全部打下就進下一關（木塔更多、更難）。60 秒</p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    const token = ++TOKEN;
+    slingTowers(q('#rg-cv'), { seconds: 60, alive: () => token === TOKEN, onTick: l => { const tb = q('#rg-tbar'); if (tb) tb.style.width = (l * 100) + '%'; }, onEnd: (score, msg) => { if (token === TOKEN) award(score, msg); } });
   }
 
   // ---------- automatic correct-answer detection ----------

@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   if (window.TypingTrainer) return;
-  const RG_SRC = '/high-school-blank-translation-quiz/reward-games.js?v=20261129-1';
+  const RG_SRC = '/high-school-blank-translation-quiz/reward-games.js?v=20261129-2';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem('typingTrainer:' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
