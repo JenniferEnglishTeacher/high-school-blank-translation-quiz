@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="My First Grammar 3 文法練習"><title>My First Grammar 3</title><link rel="stylesheet" href="grammar-games.css?v=20261030-1">
+<style>
+.pic{display:flex;justify-content:center;margin:4px 0 10px}.pic img{height:120px;background:#fff;border-radius:14px;padding:8px;border:2px dashed #cbd5e1}
+.sec{display:inline-block;background:#127A73;color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:8px}
+.question .blank{display:inline-block;min-width:60px;border-bottom:3px solid #127A73;margin:0 3px}
+.passage{background:#f0fdfa;border:1px solid #99f6e4;border-radius:14px;padding:14px 16px;margin:0 0 12px;font-size:18px;line-height:1.8}.passage h3{margin:0 0 6px;color:#127A73}.passage .g{color:#64748b;font-size:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tile{border:2px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:8px 13px;font:800 19px Arial;cursor:pointer}.tile.used{opacity:.25;pointer-events:none}
+.built{min-height:56px;border:2px dashed #94a3b8;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}.built.correct{border-color:#16a34a;background:#ecfdf3}.built.incorrect{border-color:#dc2626;background:#fee2e2}
+.option{display:block;width:100%;text-align:left;font:700 18px Arial;padding:13px 15px;border:2px solid #dbe3f2;border-radius:12px;background:#fff;cursor:pointer}.option.right{border-color:#16a34a;background:#ecfdf3}.option.wrongpick{border-color:#dc2626;background:#fee2e2}
+.lesson-list .mode b{font-size:18px}.dok{font-size:13px;color:#64748b;font-weight:700}
+.wh{margin:8px 0;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff}.wh summary{cursor:pointer;font-weight:800}
+</style></head>
+<body><main class="wrap"><section class="hero"><p class="eyebrow">國小國中高中 Grammar 文法｜My First Grammar 3</p><h1 id="title">My First Grammar 3</h1><p id="sub">選一課開始練習</p><p class="muted">圈選、填空、改錯、重組、看圖寫句子＋閱讀理解。答對後會朗讀整句。</p><div class="toolbar"><a class="btn" href="dashboard.html#grammar">← 回 Dashboard</a><a class="btn" id="allLessons" href="my-first-grammar-3.html">📚 全部課次</a></div></section>
+<section id="select" class="card"><h2>🕹️ 選擇練習模式</h2><div id="modes" class="mode-grid"></div><p id="best" class="best"></p></section>
+<section id="quiz" class="card hidden"><div class="hud"><span id="hearts">❤️❤️❤️</span><span>⭐ <b id="score">0</b></span><span>🔥 <b id="streak">0</b></span></div><div class="progress"><div id="bar" class="bar"></div></div><div id="meta" class="meta"></div><div id="sec"></div><div id="passage"></div><div id="pic" class="pic"></div><div id="question" class="question"></div><div id="answerArea"></div><div id="feedback" class="feedback hidden"></div><div class="actions"><button id="check" class="btn primary">送出答案</button><button id="next" class="btn primary hidden">下一題 →</button><button id="finish" class="btn danger">結束練習</button></div></section>
+<section id="result" class="card hidden"><h2>🎉 練習結果</h2><div id="summary" class="summary"></div><div id="wrongList"></div><div id="whBox"></div><div class="actions"><button id="restart" class="btn primary">再玩一次</button></div></section></main>
+<script src="mfg3/lessons.js?v=20261204-1"></script>
+<script src="my-first-grammar-3.js?v=20261204-1"></script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261129-2" defer></script>
+</body></html>
