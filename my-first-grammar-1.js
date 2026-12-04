@@ -18,7 +18,7 @@
     let html = '', lastSec = '';
     LESSONS.forEach(l => {
       if (l.section !== lastSec) { html += `<h3 style="grid-column:1/-1;margin:10px 0 0;color:#127A73">${esc(l.section)} ${esc(l.sectionzh)}</h3>`; lastSec = l.section }
-      html += `<a class="mode" style="text-decoration:none" href="my-first-grammar-1.html?lesson=${l.n}"><b>Lesson ${l.n}｜${esc(l.title)}</b><span>${esc(l.zh)}</span></a>`;
+      html += `<a class="mode" style="text-decoration:none" href="my-first-grammar-1.html?lesson=${l.n}"><b>${esc(l.label || 'Lesson ' + l.n)}｜${esc(l.title)}</b><span>${esc(l.zh)}</span></a>`;
     });
     $('#modes').innerHTML = html; $('#modes').classList.add('lesson-list'); $('#allLessons').classList.add('hidden');
     return;
@@ -30,7 +30,7 @@
   let L, items = [], questions = [], index = 0, score = 0, streak = 0, hearts = 3, wrong = new Map(), done = 0, locked = false, built = [];
   function init() {
     L = window.MFG1_LESSON; document.title = `MFG1 Lesson ${L.n} ${L.title}`;
-    $('#title').textContent = `Lesson ${L.n}｜${L.title}`; $('#sub').textContent = `${L.zh}｜${L.section} ${L.sectionzh}`;
+    $('#title').textContent = `${L.label || 'Lesson ' + L.n}｜${L.title}`; $('#sub').textContent = `${L.zh}｜${L.section} ${L.sectionzh}`;
     L.types.forEach((t, ti) => t.items.forEach((it, k) => items.push({ ...it, part: ti, partTitle: `Part ${ti + 1} ${t.title} ${t.zh}`, key: t.key, no: k + 1 })));
     L.passages.forEach((p, pi) => p.mcq.forEach((q, k) => items.push({ ...q, key: 'R', part: 5 + pi, partTitle: `Reading ${pi + 1} ${p.title}`, passage: pi, no: k + 1 })));
     items.forEach((it, i) => it.gid = i + 1);
@@ -65,7 +65,7 @@
   function show() {
     window.speechSynthesis?.cancel(); locked = false; const it = questions[index];
     $('#bar').style.width = (index + 1) / questions.length * 100 + '%';
-    $('#meta').textContent = `第 ${index + 1} / ${questions.length} 題｜Lesson ${L.n} ${L.title}`;
+    $('#meta').textContent = `第 ${index + 1} / ${questions.length} 題｜${L.label || 'Lesson ' + L.n} ${L.title}`;
     $('#sec').innerHTML = `<span class="sec">${esc(it.partTitle)}</span>`;
     $('#feedback').className = 'feedback hidden'; $('#check').classList.remove('hidden'); $('#next').classList.add('hidden');
     $('#passage').innerHTML = ''; $('#pic').innerHTML = it.icon ? `<img alt="" src="${IMG}${it.icon}">` : '';
