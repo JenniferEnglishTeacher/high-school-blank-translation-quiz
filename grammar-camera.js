@@ -1,24 +1,37 @@
 /* 國高中文法開麥拉 — Learn（表格＋填空即時對答案）與 MCQ（點選即顯示答案與解析）共用程式 */
 (() => {
   'use strict';
-  const DATA = window.GRAMMAR_CAMERA || [];
+  const C = Object.assign({
+    prefix: 'grammar-camera', param: 'ch', suite: '國高中文法開麥拉', list: window.GRAMMAR_CAMERA || [],
+    label: c => `第 ${Number(c.id)} 章 ${c.title}`, sub: c => c.en, load: null
+  }, window.GC_CONFIG || {});
+  const DATA = C.list;
   const mode = document.body.dataset.mode;
-  const id = new URLSearchParams(location.search).get('ch') || '01';
+  const id = new URLSearchParams(location.search).get(C.param) || (DATA[0] && DATA[0].id);
   const index = Math.max(0, DATA.findIndex(c => c.id === id));
-  const ch = DATA[index];
   const $ = s => document.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  if (!ch) { $('#app').textContent = '找不到這個章節。'; return; }
+  const entry = DATA[index];
+  if (!entry) { $('#app').textContent = '找不到這個單元。'; return; }
+  if (C.load) {
+    const tag = document.createElement('script');
+    tag.src = C.load(entry.id);
+    tag.onload = () => start(window.GC_UNIT);
+    tag.onerror = () => { $('#app').textContent = '這個單元還在製作中。'; };
+    document.head.append(tag);
+  } else start(entry);
 
-  const label = `第 ${Number(ch.id)} 章 ${ch.title}`;
-  document.title = `${label}｜${mode === 'mcq' ? 'MCQ' : 'Learn'}｜國高中文法開麥拉`;
-  $('#title').textContent = `${label} ${ch.en}`;
+  function start(ch) {
+  const label = C.label(ch);
+  document.title = `${label}｜${mode === 'mcq' ? 'MCQ' : 'Learn'}｜${C.suite}`;
+  $('#title').textContent = `${label} ${C.sub(ch)}`;
   const nav = $('#nav'), other = mode === 'mcq' ? 'learn' : 'mcq';
   const link = (text, href, primary) => { const a = el('a', 'btn' + (primary ? ' primary' : ''), text); a.href = href; nav.append(a); };
-  if (DATA[index - 1]) link('← 上一章', `grammar-camera-${mode}.html?ch=${DATA[index - 1].id}`);
-  link(other === 'mcq' ? '做本章 MCQ 20 題 →' : '回本章 Learn 表格', `grammar-camera-${other}.html?ch=${ch.id}`, true);
-  if (DATA[index + 1]) link('下一章 →', `grammar-camera-${mode}.html?ch=${DATA[index + 1].id}`);
+  const url = (m, c) => `${C.prefix}-${m}.html?${C.param}=${c.id}`;
+  if (DATA[index - 1]) link('← 上一個', url(mode, DATA[index - 1]));
+  link(other === 'mcq' ? `做 MCQ ${ch.mcq.length} 題 →` : '回 Learn 表格', url(other, ch), true);
+  if (DATA[index + 1]) link('下一個 →', url(mode, DATA[index + 1]));
   const app = $('#app');
 
   /* ---------- Learn ---------- */
@@ -115,4 +128,5 @@
   }
 
   (mode === 'mcq' ? renderMcq : renderLearn)();
+  }
 })();
