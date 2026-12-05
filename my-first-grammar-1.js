@@ -25,7 +25,7 @@
     return;
   }
   const s = document.createElement('script');
-  s.src = `mfg1/L${String(lessonNo).padStart(2, '0')}.js?v=20261205-2`;
+  s.src = `mfg1/L${String(lessonNo).padStart(2, '0')}.js?v=20261205-3`;
   s.onload = init; document.body.appendChild(s);
 
   let L, items = [], questions = [], index = 0, score = 0, streak = 0, hearts = 3, wrong = new Map(), done = 0, locked = false, built = [];
@@ -93,7 +93,7 @@
       const lab = it.key === 'X' ? '寫出改正後的完整句子' : it.key === 'F' ? '填入答案' : (it.s.includes('→') ? '寫出完整句子（或只寫空格的答案）' : '寫出答案');
       q = it.key === 'X' ? '❌ ' + esc(it.s) : esc(it.s).replace(/___/g, '<span class="blank">&nbsp;</span>');
       if (it.sp) q = esc(it.sp).replace(/___/g, '<span class="blank">&nbsp;</span>');
-      a = '<div class="fields">' + Array.from({ length: n }, (_, i) => `<div class="field-row"><label>${it.sp ? (i === 0 ? '1. 寫 this 或 that' : '2. 寫出完整答句') : (n > 1 ? (i + 1) + '. ' : '') + lab}</label><input class="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join('') + '</div>';
+      a = '<div class="fields">' + Array.from({ length: n }, (_, i) => `<div class="field-row"><label>${it.sp ? (i === 0 ? '1. 寫出括號裡正確的字' : '2. 寫出完整答句') : (n > 1 ? (i + 1) + '. ' : '') + lab}</label><input class="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join('') + '</div>';
     }
     $('#question').innerHTML = q; $('#answerArea').innerHTML = a; hud();
     document.querySelectorAll('.option').forEach(b => b.onclick = () => choose(b));
