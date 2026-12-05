@@ -9,12 +9,12 @@
   if (window.RewardGames) return;
   const EVERY = 5;
   const GAMES = [
-    { id: 'run', name: '恐龍跳躍', desc: '按空白鍵或點畫面，跳過仙人掌｜60 秒' },
-    { id: 'dino', name: '恐龍射擊', desc: '點恐龍射擊！每 10 秒升級：更多、更快、更耐打，還有飛龍｜60 秒' },
-    { id: 'moles', name: '打地鼠三態', desc: '40 秒內只敲正確的過去式' },
+    { id: 'run', name: '恐龍跳躍', desc: '按空白鍵或點畫面，跳過仙人掌｜3 條命｜60 秒' },
+    { id: 'dino', name: '恐龍射擊', desc: '點恐龍射擊！每 10 秒升級：更多、更快、更耐打，還有飛龍｜城牆 3 條命｜60 秒' },
+    { id: 'moles', name: '打地鼠三態', desc: '40 秒內只敲正確的過去式｜3 條命' },
     { id: 'sling', name: '彈弓砸塔', desc: '拉彈弓打下星星！越後面星星藏在石頭、鐵塊裡｜60 秒' },
-    { id: 'ghost', name: '魔法貓咪', desc: '📱 畫出鬼魂頭上的符號｜每 10 秒鬼更快、咒語更多｜60 秒' },
-    { id: 'pac', name: '小精靈 Pac-Man', desc: '方向鍵／滑動／按鈕移動吃豆子｜每 10 秒多一隻鬼｜60 秒' },
+    { id: 'ghost', name: '魔法貓咪', desc: '📱 畫出鬼魂頭上的符號｜每 10 秒鬼更快、咒語更多｜碰到分數歸零｜3 條命｜60 秒' },
+    { id: 'pac', name: '小精靈 Pac-Man', desc: '方向鍵／滑動／按鈕移動吃豆子｜每 10 秒多一隻鬼｜3 條命｜60 秒' },
   ];
   // base, past, wrong forms (for moles)
   const VERBS = [['go', 'went', 'goed', 'gone'], ['eat', 'ate', 'eated', 'eaten'], ['see', 'saw', 'seed', 'seen'], ['buy', 'bought', 'buyed', 'brought'], ['bring', 'brought', 'bringed', 'brang'],
@@ -140,6 +140,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const b = document.createElement('button'); b.className = 'rg-btn'; b.type = 'button'; b.textContent = '回到題目 →';
     b.onclick = close; arena.appendChild(b); b.focus();
   }
+  function quit(pts) { points += Math.max(0, pts); close(); }   // game over → straight back to the questions
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && open()) close(); });
 
   /* 1. 恐龍跳躍 */
@@ -149,6 +150,14 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const W = 760, H = 400, GY = 330, PM = opt.pointScale || 1;
     const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const LIVES = opt.lives || 0; let lives = LIVES, over = false;
+    function loseLife() { if (!LIVES || over) return false; lives--; if (lives > 0) return false; over = true; setTimeout(() => { stop(); opt.onGameOver && opt.onGameOver(); }, 700); return true; }
+    function drawLives(y) {
+      if (!LIVES) return;
+      ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '22px serif'; ctx.fillText('❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(LIVES - Math.max(0, lives)), W - 12, y);
+      if (over) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('GAME OVER', W / 2, H / 2 - 16); ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`${LIVES} 條命用完了，回到題目！`, W / 2, H / 2 + 24); }
+      ctx.restore();
+    }
     const G = 2300, JUMP = 860, DX = 90, DS = 50;
     let y = 0, vy = 0, speed, obs, clouds, spawnT, dist, dead = 0, runPts, best = 0, lvl = 1, lvlT = 0, banner = null, bestLvl = 1, raf, run = true, last = performance.now(), AC = null, legT = 0;
     try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
@@ -156,7 +165,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function reset() { y = 0; vy = 0; speed = 330; obs = []; spawnT = 1; dist = 0; runPts = 0; dead = 0; lvl = 1; lvlT = 0; banner = null; clouds = [0, 1, 2].map(i => ({ x: 120 + i * 260, y: 50 + Math.random() * 80 })); }
     reset();
     function jump() {
-      if (!run) return;
+      if (!run || over) return;
       if (dead) { if (dead > .6) reset(); return; }
       if (y === 0) { vy = -JUMP; beep(660, .08, 'square', .04); }
     }
@@ -180,7 +189,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function loop(now) {
       if (!run) return;
       if (opt.alive && !opt.alive()) return stop();
-      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      const dt = over ? 0 : Math.min(.04, (now - last) / 1000); last = now;
       if (!dead) {
         lvlT += dt;
         if (lvlT >= lvl * 15) { lvl++; bestLvl = Math.max(bestLvl, lvl); banner = { t: 0, txt: `LEVEL ${lvl}！` }; beep(880, .12, 'square', .05); setTimeout(() => beep(1175, .15, 'square', .05), 120); }
@@ -190,7 +199,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
         spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = Math.max(.82, 1.0 + Math.random() * 1.2 - (lvl - 1) * .16); }
         obs.forEach(o => { o.x -= speed * dt * (o.kind === 'bird' ? 1.12 : 1); if (o.kind === 'bird') { o.ph += o.fr * dt; o.yy = o.base + Math.sin(o.ph) * o.amp; } if (!o.passed && o.x + o.w < DX - 20) { o.passed = true; runPts += PM * lvl; opt.onPoint && opt.onPoint(PM * lvl); } });
         obs = obs.filter(o => o.x > -80);
-        if (obs.some(hit)) { dead = .001; best = Math.max(best, Math.floor(dist / 10)); beep(140, .35, 'sawtooth', .07); }
+        if (obs.some(hit)) { loseLife(); dead = .001; best = Math.max(best, Math.floor(dist / 10)); beep(140, .35, 'sawtooth', .07); }
         if (banner) { banner.t += dt; if (banner.t > 1.6) banner = null; }
         clouds.forEach(c => { c.x -= speed * .15 * dt; if (c.x < -80) { c.x = W + 40; c.y = 40 + Math.random() * 90; } });
       } else dead += dt;
@@ -216,17 +225,19 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       if (dist < 200 && !dead) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵 / ↑ 或點畫面跳躍！', W / 2, 150); }
       if (banner && !dead) { ctx.globalAlpha = Math.max(0, Math.min(1, (1.6 - banner.t) / .4)); ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 40px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.txt, W / 2, 130); if (lvl > 1) { ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('更快！更多鳥和仙人掌！每跳過一個 ×' + lvl + ' 分', W / 2, 160); } ctx.globalAlpha = 1; }
       if (dead) { ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 30px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(lvl > 1 ? `撞到了！回到 LEVEL 1` : '撞到了！', W / 2, 140); if (dead > .6) { ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('按空白鍵或點畫面再跑一次', W / 2, 180); } }
+      drawLives(60);
       raf = requestAnimationFrame(loop);
     }
-    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); cv.removeEventListener('pointerdown', down); try { if (AC && AC.state !== 'closed') AC.close().catch(() => { }); } catch (_) { } }
     raf = requestAnimationFrame(loop);
     return stop;
   }
   function gameRun() {
-    arena.innerHTML = `<h3 id="rg-title">恐龍跳躍</h3><p>按空白鍵、↑ 或點畫面跳過仙人掌！每跳過一個 +5。撞到可以再跑。60 秒</p><p>分數 <b id="rg-rscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    arena.innerHTML = `<h3 id="rg-title">恐龍跳躍</h3><p>按空白鍵、↑ 或點畫面跳過仙人掌！每跳過一個 +5。只有 3 條命 ❤️❤️❤️，撞到 3 次就結束、回到題目。60 秒</p><p>分數 <b id="rg-rscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
     const token = ++TOKEN; let score = 0; const t0 = Date.now();
-    const stopG = dinoRunner(q('#rg-cv'), { pointScale: 5, alive: () => token === TOKEN, onPoint: p => { score += p; const e = q('#rg-rscore'); if (e) e.textContent = score; } });
-    const iv = every(() => {
+    let iv;
+    const stopG = dinoRunner(q('#rg-cv'), { pointScale: 5, lives: 3, alive: () => token === TOKEN, onGameOver: () => { if (token !== TOKEN) return; clearInterval(iv); quit(score); }, onPoint: p => { score += p; const e = q('#rg-rscore'); if (e) e.textContent = score; } });
+    iv = every(() => {
       const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
       if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！跳過障礙得到 +${score} 分`); }
     }, 200);
@@ -239,6 +250,14 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const W = 760, H = 400, GROUND = 350, PM = opt.pointScale || 1, LV = opt.levelSeconds || 10;
     const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const LIVES = opt.lives || 0; let lives = LIVES, over = false;
+    function loseLife() { if (!LIVES || over) return false; lives--; if (lives > 0) return false; over = true; setTimeout(() => { stop(); opt.onGameOver && opt.onGameOver(); }, 700); return true; }
+    function drawLives(y) {
+      if (!LIVES) return;
+      ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '22px serif'; ctx.fillText('❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(LIVES - Math.max(0, lives)), W - 12, y);
+      if (over) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('GAME OVER', W / 2, H / 2 - 16); ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`${LIVES} 條命用完了，回到題目！`, W / 2, H / 2 + 24); }
+      ctx.restore();
+    }
     let dinos = [], parts = [], shots = [], spawnT = .3, last = performance.now(), t0 = last, run = true, raf, AC = null, lvl = 1, banner = { t: 0, txt: 'LEVEL 1', sub: '每 10 秒升一級！' };
     try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) { }
     const beep = (f, d, type, v) => { if (!AC) return; try { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.value = v || .05; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.stop(AC.currentTime + d); } catch (_) { } };
@@ -261,7 +280,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     }
     const drawY = d => d.fly ? d.baseY + Math.sin(d.ph) * d.amp : d.y + (d.air ? Math.sin(d.bob) * 8 : -Math.abs(Math.sin(d.bob)) * 4);
     function shoot(px, py) {
-      if (!run) return;
+      if (!run || over) return;
       shots.push({ x: px, y: py, t: 0 }); beep(880, .07);
       for (let i = dinos.length - 1; i >= 0; i--) {
         const d = dinos[i], dy = drawY(d);
@@ -283,13 +302,13 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function loop(now) {
       if (!run) return;
       if (opt.alive && !opt.alive()) return stop();
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const dt = over ? 0 : Math.min(.05, (now - last) / 1000); last = now;
       const t = (now - t0) / 1000, nl = 1 + Math.floor(t / LV);
       if (nl > lvl) { lvl = nl; spawnT = 0; banner = { t: 0, txt: `LEVEL ${lvl}！`, sub: lvl === 2 ? '更多恐龍、更快！飛龍來了！' : '更多、更快、更耐打！' }; beep(880, .12, 'square', .05); setTimeout(() => beep(1175, .15, 'square', .05), 120); }
       spawnT -= dt;
       if (spawnT <= 0) { spawn(); if (lvl >= 3 && Math.random() < Math.min(.6, (lvl - 2) * .2)) spawn(); spawnT = (1.15 + Math.random() * .4) / (1 + (lvl - 1) * .35); }
       dinos.forEach(d => { d.x -= d.speed * dt; d.bob += dt * 10; if (d.fly) d.ph += d.fr * dt; d.hit = Math.max(0, d.hit - dt); });
-      dinos = dinos.filter(d => { if (d.x < 70) { parts.push({ x: 95, y: drawY(d) - 50, vx: 0, vy: -50, life: 1, txt: '逃走了!', c: '#dc2626' }); beep(120, .2, 'triangle', .08); return false; } return true; });
+      dinos = dinos.filter(d => { if (d.x < 70) { parts.push({ x: 150, y: drawY(d) - 50, vx: 0, vy: -50, life: 1, txt: LIVES ? '撞到城牆！−1 ❤️' : '逃走了!', c: '#dc2626' }); beep(120, .2, 'triangle', .08); loseLife(); return false; } return true; });
       parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.txt) p.vy += 600 * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
       shots.forEach(s => s.t += dt); shots = shots.filter(s => s.t < .12);
       if (banner) { banner.t += dt; if (banner.t > 1.8) banner = null; }
@@ -309,17 +328,19 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       ctx.textAlign = 'left'; ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`LEVEL ${lvl}`, 80, 30);
       ctx.fillStyle = '#334155'; ctx.font = 'bold 15px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`下一級：${Math.max(0, Math.ceil(lvl * LV - t))} 秒`, 80, 52);
       if (banner) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.max(0, Math.min(1, (1.8 - banner.t) / .4)); ctx.fillStyle = '#7c3aed'; ctx.font = 'bold 40px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.txt, W / 2, 120); ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.sub, W / 2, 150); ctx.globalAlpha = 1; }
+      drawLives(26);
       raf = requestAnimationFrame(loop);
     }
-    function stop() { run = false; cancelAnimationFrame(raf); cv.removeEventListener('pointerdown', down); try { AC && AC.close(); } catch (_) { } }
+    function stop() { run = false; cancelAnimationFrame(raf); cv.removeEventListener('pointerdown', down); try { if (AC && AC.state !== 'closed') AC.close().catch(() => { }); } catch (_) { } }
     raf = requestAnimationFrame(loop);
     return stop;
   }
   function gameDino() {
-    arena.innerHTML = `<h3 id="rg-title">恐龍射擊</h3><p>點恐龍射擊！每 10 秒升一級：恐龍更多、更快、血更多，還有上下亂飛的飛龍 🐉。60 秒</p><p>分數 <b id="rg-dscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    arena.innerHTML = `<h3 id="rg-title">恐龍射擊</h3><p>點恐龍射擊！每 10 秒升一級：恐龍更多、更快、血更多，還有上下亂飛的飛龍 🐉。城牆只有 3 條命 ❤️❤️❤️，被恐龍撞到 3 次就結束、回到題目。60 秒</p><p>分數 <b id="rg-dscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
     const token = ++TOKEN; let score = 0, t0 = Date.now();
-    const stopG = dinoShooter(q('#rg-cv'), { pointScale: 5, alive: () => token === TOKEN, onHit: p => { score += p; const e = q('#rg-dscore'); if (e) e.textContent = score; } });
-    const iv = every(() => {
+    let iv;
+    const stopG = dinoShooter(q('#rg-cv'), { pointScale: 5, lives: 3, alive: () => token === TOKEN, onGameOver: () => { if (token !== TOKEN) return; clearInterval(iv); quit(score); }, onHit: p => { score += p; const e = q('#rg-dscore'); if (e) e.textContent = score; } });
+    iv = every(() => {
       const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
       if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！打倒恐龍得到 +${score} 分`); }
     }, 200);
@@ -332,6 +353,14 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const W = 760, H = 400, PM = opt.pointScale || 1, LV = opt.levelSeconds || 10;
     const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const LIVES = opt.lives || 0; let lives = LIVES, over = false;
+    function loseLife() { if (!LIVES || over) return false; lives--; if (lives > 0) return false; over = true; setTimeout(() => { stop(); opt.onGameOver && opt.onGameOver(); }, 700); return true; }
+    function drawLives(y) {
+      if (!LIVES) return;
+      ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '22px serif'; ctx.fillText('❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(LIVES - Math.max(0, lives)), W - 12, y);
+      if (over) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('GAME OVER', W / 2, H / 2 - 16); ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`${LIVES} 條命用完了，回到題目！`, W / 2, H / 2 + 24); }
+      ctx.restore();
+    }
     const CAT = { x: W / 2, y: H - 46 };
     const SYMS = ['—', '|', 'V', '^'];
     const RANGE = [[1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 4], [4, 4]];
@@ -374,7 +403,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
     const pd = e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) { } stroke = [pos(e)]; };
     const pm = e => { if (!stroke) return; e.preventDefault(); stroke.push(pos(e)); };
-    const pu = e => { if (!stroke) return; const s = stroke; stroke = null; fade.push({ pts: s, t: .3 }); if (run) cast(classify(s)); };
+    const pu = e => { if (!stroke) return; const s = stroke; stroke = null; fade.push({ pts: s, t: .3 }); if (run && !over) cast(classify(s)); };
     cv.addEventListener('pointerdown', pd); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu);
     cv.style.touchAction = 'none'; cv.style.cursor = 'crosshair';
     function drawSym(s, x, y, size, col) {
@@ -388,12 +417,12 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function loop(now) {
       if (!run) return;
       if (opt.alive && !opt.alive()) return stop();
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const dt = over ? 0 : Math.min(.05, (now - last) / 1000); last = now;
       const t = (now - t0) / 1000, nl = 1 + Math.floor(t / LV);
       if (nl > lvl) { lvl = nl; spawnT = 0; banner = { t: 0, txt: `LEVEL ${lvl}！`, sub: '鬼魂更快、頭上的咒語更多！' }; beep(880, .12); setTimeout(() => beep(1175, .15), 120); }
       spawnT -= dt; if (spawnT <= 0 && ghosts.length < Math.min(9, 4 + lvl)) { spawn(); spawnT = (2.3 + Math.random() * .6) / (1 + (lvl - 1) * .3); }
       ghosts.forEach(g => { const dx = CAT.x - g.x, dy = CAT.y - 30 - g.y, d = Math.hypot(dx, dy) || 1; g.x += dx / d * g.speed * dt; g.y += dy / d * g.speed * dt; g.wob += dt * 3; g.hit = Math.max(0, g.hit - dt); });
-      ghosts = ghosts.filter(g => { if (Math.hypot(CAT.x - g.x, CAT.y - 30 - g.y) < 40) { catHit = .6; beep(120, .3, 'sawtooth', .06); parts.push({ x: CAT.x, y: CAT.y - 80, vx: 0, vy: -40, life: 1, txt: '嚇到了！', c: '#dc2626' }); return false; } return true; });
+      ghosts = ghosts.filter(g => { if (Math.hypot(CAT.x - g.x, CAT.y - 30 - g.y) < 40) { catHit = .6; beep(120, .3, 'sawtooth', .06); parts.push({ x: CAT.x, y: CAT.y - 80, vx: 0, vy: -40, life: 1.4, txt: opt.onTouched ? '被碰到了！分數歸零！' : '嚇到了！', c: '#f87171' }); opt.onTouched && opt.onTouched(); loseLife(); return false; } return true; });
       parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
       fade.forEach(f => f.t -= dt); fade = fade.filter(f => f.t > 0); catHit = Math.max(0, catHit - dt); if (flash) { flash.t -= dt; if (flash.t <= 0) flash = null; }
       if (banner) { banner.t += dt; if (banner.t > 1.8) banner = null; }
@@ -420,17 +449,20 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       if (t < 5) { ctx.fillStyle = '#0009'; ctx.fillRect(W / 2 - 300, 150, 600, 74); ctx.fillStyle = '#fff'; ctx.font = 'bold 22px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('📱 請用手指在觸控螢幕上畫符號！', W / 2, 174); ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('畫出鬼魂頭上的 — | V ^ 就能打倒它', W / 2, 204); }
       else if (banner) { ctx.globalAlpha = Math.max(0, Math.min(1, (1.8 - banner.t) / .4)); ctx.fillStyle = '#fde047'; ctx.font = 'bold 40px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.txt, W / 2, 160); ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.sub, W / 2, 195); ctx.globalAlpha = 1; }
       if (flash) { ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(flash.txt, W / 2, H - 100); }
+      drawLives(26);
       raf = requestAnimationFrame(loop);
     }
-    function stop() { run = false; cancelAnimationFrame(raf); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev, i) => cv.removeEventListener(ev, [pd, pm, pu, pu][i])); try { AC && AC.close(); } catch (_) { } }
+    function stop() { run = false; cancelAnimationFrame(raf); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev, i) => cv.removeEventListener(ev, [pd, pm, pu, pu][i])); try { if (AC && AC.state !== 'closed') AC.close().catch(() => { }); } catch (_) { } }
     raf = requestAnimationFrame(loop);
     return stop;
   }
   function gameGhost() {
-    arena.innerHTML = `<h3 id="rg-title">魔法貓咪</h3><p>📱 <b>請用手指在觸控螢幕上畫！</b>畫出鬼魂頭上的符號（— | V ^）就能打倒它，每個符號 +10。每 10 秒升一級：鬼更快、頭上咒語更多！60 秒</p><p>分數 <b id="rg-gscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
+    arena.innerHTML = `<h3 id="rg-title">魔法貓咪</h3><p>📱 <b>請用手指在觸控螢幕上畫！</b>畫出鬼魂頭上的符號（— | V ^）就能打倒它，每個符號 +10。每 10 秒升一級：鬼更快、頭上咒語更多！⚠️ 鬼碰到貓咪，分數全部歸零！貓咪只有 3 條命 ❤️❤️❤️，碰到 3 次就結束、回到題目。60 秒</p><p>分數 <b id="rg-gscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-result" id="rg-result"></div>`;
     const token = ++TOKEN; let score = 0; const t0 = Date.now();
-    const stopG = ghostDraw(q('#rg-cv'), { pointScale: 10, alive: () => token === TOKEN, onPoint: p => { score += p; const e = q('#rg-gscore'); if (e) e.textContent = score; } });
-    const iv = every(() => {
+    let iv;
+    const stopG = ghostDraw(q('#rg-cv'), { pointScale: 10, lives: 3, alive: () => token === TOKEN, onGameOver: () => { if (token !== TOKEN) return; clearInterval(iv); quit(score); },
+      onTouched: () => { score = 0; const e = q('#rg-gscore'); if (e) e.textContent = score; }, onPoint: p => { score += p; const e = q('#rg-gscore'); if (e) e.textContent = score; } });
+    iv = every(() => {
       const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
       if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！打倒鬼魂得到 +${score} 分`); }
     }, 200);
@@ -444,6 +476,14 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const W = 760, H = 400, PM = opt.pointScale || 1, LV = opt.levelSeconds || 10, PEN = opt.caughtPenalty == null ? 10 : opt.caughtPenalty;
     const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const LIVES = opt.lives || 0; let lives = LIVES, over = false;
+    function loseLife() { if (!LIVES || over) return false; lives--; if (lives > 0) return false; over = true; setTimeout(() => { stop(); opt.onGameOver && opt.onGameOver(); }, 700); return true; }
+    function drawLives(y) {
+      if (!LIVES) return;
+      ctx.save(); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.font = '22px serif'; ctx.fillText('❤️'.repeat(Math.max(0, lives)) + '🤍'.repeat(LIVES - Math.max(0, lives)), W - 12, y);
+      if (over) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Arial,"Noto Sans TC",sans-serif'; ctx.fillText('GAME OVER', W / 2, H / 2 - 16); ctx.font = 'bold 20px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`${LIVES} 條命用完了，回到題目！`, W / 2, H / 2 + 24); }
+      ctx.restore();
+    }
     const MAP = [
       '#########################',
       '#o..........#..........o#',
@@ -472,7 +512,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     const addGhost = () => ghosts.push({ x: HOME.x, y: HOME.y, dx: 0, dy: 0, p: 0, c: COLORS[ghosts.length % COLORS.length], appear: 1.2, eaten: false });
     addGhost(); addGhost();
     const want = () => 1 + lvl;                                    // LEVEL 1 = 2 ghosts, +1 each level (max 8)
-    const setDir = (x, y) => { pac.nx = x; pac.ny = y; if (pac.dx === -x && pac.dy === -y && (x || y)) { pac.x += pac.dx; pac.y += pac.dy; pac.dx = x; pac.dy = y; pac.p = 1 - pac.p; } };
+    const setDir = (x, y) => { if (over) return; pac.nx = x; pac.ny = y; if (pac.dx === -x && pac.dy === -y && (x || y)) { pac.x += pac.dx; pac.y += pac.dy; pac.dx = x; pac.dy = y; pac.p = 1 - pac.p; } };
     const key = e => { const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0] }[e.key]; if (m) { e.preventDefault(); setDir(m[0], m[1]); } };
     window.addEventListener('keydown', key);
     let sw = null;
@@ -514,7 +554,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function loop(now) {
       if (!run) return;
       if (opt.alive && !opt.alive()) return stop();
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const dt = over ? 0 : Math.min(.05, (now - last) / 1000); last = now;
       const t = (now - t0) / 1000, nl = 1 + Math.floor(t / LV);
       if (nl > lvl) { lvl = nl; banner = { t: 0, txt: `LEVEL ${lvl}！`, sub: ghosts.length < 8 ? '又來一隻鬼！鬼也變快了！' : '鬼變得更快、更聰明！' }; beep(880, .12, 'square', .05); setTimeout(() => beep(1175, .15, 'square', .05), 120); }
       while (ghosts.length < Math.min(8, want())) addGhost();
@@ -527,6 +567,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
         if (fright > 0) { g.eaten = true; pts(10); beep(900, .15, 'square', .05); float(fx(g), fy(g) - 10, '+' + 10 * PM); }
         else if (!pac.inv) {
           if (PEN) pts(-PEN); beep(140, .4, 'sawtooth', .06); float(fx(pac), fy(pac) - 14, PEN ? `被抓到了！−${PEN * PM}` : '被抓到了！', '#f87171');
+          loseLife();
           Object.assign(pac, { x: START.x, y: START.y, dx: 0, dy: 0, p: 0, nx: 0, ny: 0, inv: 2 });
         }
       });
@@ -560,19 +601,22 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       ctx.textAlign = 'left'; ctx.fillStyle = '#0b1020'; ctx.fillRect(OX + 4, OY + 2, 300, CS - 4);
       ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(`LEVEL ${lvl}　👻×${ghosts.length}　下一級 ${Math.max(0, Math.ceil(lvl * LV - t))} 秒`, OX + 10, OY + CS / 2);
       if (banner) { ctx.textAlign = 'center'; ctx.globalAlpha = Math.max(0, Math.min(1, (1.8 - banner.t) / .4)); ctx.fillStyle = 'rgba(11,16,32,.8)'; ctx.fillRect(W / 2 - 220, 150, 440, 84); ctx.fillStyle = '#fde047'; ctx.font = 'bold 36px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.txt, W / 2, 180); ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Arial,"Noto Sans TC",sans-serif'; ctx.fillText(banner.sub, W / 2, 214); ctx.globalAlpha = 1; }
+      if (LIVES) { ctx.fillStyle = '#0b1020'; ctx.fillRect(W - 100, OY + 2, 92, CS - 4); }
+      drawLives(OY + CS / 2);
       raf = requestAnimationFrame(loop);
     }
-    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev, i) => cv.removeEventListener(ev, [pd, pm, pu, pu][i])); try { AC && AC.close(); } catch (_) { } }
+    function stop() { run = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach((ev, i) => cv.removeEventListener(ev, [pd, pm, pu, pu][i])); try { if (AC && AC.state !== 'closed') AC.close().catch(() => { }); } catch (_) { } }
     stop.dir = setDir;
     raf = requestAnimationFrame(loop);
     return stop;
   }
   function gamePac() {
-    arena.innerHTML = `<h3 id="rg-title">小精靈 Pac-Man</h3><p>方向鍵、在畫面上滑動或按下方按鈕移動。吃豆子 +1，大力丸 +5（鬼變藍色時可以吃掉 +10），被抓到 −10。每 10 秒多一隻鬼！60 秒</p><p>分數 <b id="rg-pscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-pad"><i></i><button type="button" data-d="0,-1" aria-label="上">▲</button><i></i><button type="button" data-d="-1,0" aria-label="左">◀</button><button type="button" data-d="0,1" aria-label="下">▼</button><button type="button" data-d="1,0" aria-label="右">▶</button></div><div class="rg-result" id="rg-result"></div>`;
+    arena.innerHTML = `<h3 id="rg-title">小精靈 Pac-Man</h3><p>方向鍵、在畫面上滑動或按下方按鈕移動。吃豆子 +1，大力丸 +5（鬼變藍色時可以吃掉 +10），只有 3 條命 ❤️❤️❤️，被抓到 3 次就結束、回到題目。每 10 秒多一隻鬼！60 秒</p><p>分數 <b id="rg-pscore" style="color:var(--gold)">0</b></p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-sling"><canvas id="rg-cv"></canvas></div><div class="rg-pad"><i></i><button type="button" data-d="0,-1" aria-label="上">▲</button><i></i><button type="button" data-d="-1,0" aria-label="左">◀</button><button type="button" data-d="0,1" aria-label="下">▼</button><button type="button" data-d="1,0" aria-label="右">▶</button></div><div class="rg-result" id="rg-result"></div>`;
     const token = ++TOKEN; let score = 0; const t0 = Date.now();
-    const stopG = pacmanCore(q('#rg-cv'), { pointScale: 1, caughtPenalty: 10, alive: () => token === TOKEN, onPoint: p => { score = Math.max(0, score + p); const e = q('#rg-pscore'); if (e) e.textContent = score; } });
+    let iv;
+    const stopG = pacmanCore(q('#rg-cv'), { pointScale: 1, caughtPenalty: 0, lives: 3, alive: () => token === TOKEN, onGameOver: () => { if (token !== TOKEN) return; clearInterval(iv); quit(score); }, onPoint: p => { score = Math.max(0, score + p); const e = q('#rg-pscore'); if (e) e.textContent = score; } });
     arena.querySelectorAll('.rg-pad button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = b.dataset.d.split(',').map(Number); stopG.dir(x, y); }));
-    const iv = every(() => {
+    iv = every(() => {
       const left = Math.max(0, 1 - (Date.now() - t0) / 60000); const tb = q('#rg-tbar'); if (tb) tb.style.width = (left * 100) + '%';
       if (left <= 0) { clearInterval(iv); stopG(); award(score, `時間到！小精靈得到 +${score} 分`); }
     }, 200);
@@ -581,10 +625,11 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   /* 3. 打地鼠三態 */
   function gameMoles() {
     const DUR = 40000, STAY = 3200, EVERY_MS = 1700, MAXUP = 3;
-    arena.innerHTML = `<h3 id="rg-title">打地鼠三態</h3><p>只敲<strong style="color:var(--gold)">過去式正確</strong>的地鼠！對 +5，錯 −3（40 秒）</p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-moles" id="rg-mg"></div><div class="rg-result" id="rg-result">0 分</div>`;
+    arena.innerHTML = `<h3 id="rg-title">打地鼠三態</h3><p>只敲<strong style="color:var(--gold)">過去式正確</strong>的地鼠！對 +5，敲錯扣 1 條命，3 條命用完就回到題目（40 秒）</p><div class="rg-timer"><i id="rg-tbar"></i></div><div class="rg-moles" id="rg-mg"></div><div class="rg-result" id="rg-result">0 分</div>`;
     const mg = q('#rg-mg'); const holes = [];
     for (let i = 0; i < 9; i++) { const h = document.createElement('div'); h.className = 'rg-hole'; const m = document.createElement('button'); m.type = 'button'; m.className = 'rg-mole'; h.appendChild(m); mg.appendChild(h); holes.push(m); }
-    let pts = 0, live = true; const t0 = Date.now(); const tb = q('#rg-tbar');
+    let pts = 0, live = true, lives = 3; const t0 = Date.now(); const tb = q('#rg-tbar');
+    const show = () => { q('#rg-result').textContent = `${pts} 分　${'❤️'.repeat(lives)}${'🤍'.repeat(3 - lives)}`; }; show();
     every(() => { tb.style.width = (Math.max(0, 1 - (Date.now() - t0) / DUR) * 100) + '%'; }, 100);
     function pop() {
       if (!live) return;
@@ -594,8 +639,8 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       m.textContent = `${v[0]} → ${good ? v[1] : R(v.slice(2))}`; m.dataset.good = good ? '1' : '0'; m.className = 'rg-mole up';
       m.onclick = () => {
         if (!m.classList.contains('up') || m.dataset.hit) return; m.dataset.hit = '1';
-        if (m.dataset.good === '1') { pts += 5; m.classList.add('hitok'); } else { pts -= 3; m.classList.add('hitbad'); m.textContent = `${v[0]} → ${v[1]}`; }
-        q('#rg-result').textContent = pts + ' 分'; later(() => { m.className = 'rg-mole'; delete m.dataset.hit; }, 900);
+        if (m.dataset.good === '1') { pts += 5; m.classList.add('hitok'); } else { lives--; m.classList.add('hitbad'); m.textContent = `${v[0]} → ${v[1]}`; }
+        show(); if (lives <= 0) { live = false; holes.forEach(h => h.onclick = null); later(() => quit(pts), 700); return; } later(() => { m.className = 'rg-mole'; delete m.dataset.hit; }, 900);
       };
       later(() => { if (!m.dataset.hit) m.className = 'rg-mole'; }, STAY);
     }
