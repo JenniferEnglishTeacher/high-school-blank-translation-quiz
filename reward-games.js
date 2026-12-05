@@ -270,15 +270,15 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     function spawn() {
       const sp = 1 + (lvl - 1) * .1, hpUp = Math.floor((lvl - 1) / 2), flyP = lvl < 2 ? 0 : Math.min(.35, .05 + lvl * .05);   // gentle ramp per level
       if (Math.random() < flyP) {                                   // flying dragon: rapid up-and-down zig-zag
-        const amp = Math.min(110, 50 + lvl * 8), lo = 40 + amp, hi = Math.max(lo, 290 - amp), hp = 1 + Math.floor((lvl - 1) / 3);
-        dinos.push({ e: '🐉', size: 46, pts: 4 + lvl - 1, hp, maxhp: hp, x: W + 40, fly: true, baseY: lo + Math.random() * (hi - lo), amp, fr: 5 + Math.random() * 2 + lvl * .3, ph: Math.random() * 6.28, speed: 85 * sp, bob: 0, hit: 0 });
+        const amp = Math.min(90, 40 + lvl * 6), lo = 40 + amp, hi = Math.max(lo, 290 - amp), hp = 1 + Math.floor((lvl - 1) / 3);
+        dinos.push({ e: '🐉', size: 46, pts: 4 + lvl - 1, hp, maxhp: hp, x: W + 40, fly: true, baseY: lo + Math.random() * (hi - lo), amp, fr: 2 + Math.random() * .8 + lvl * .15, ph: Math.random() * 6.28, speed: 55 * sp, bob: 0, hit: 0 });
         return;
       }
       const t = TYPES[Math.random() < .15 + Math.min(.15, lvl * .03) ? 2 : Math.floor(Math.random() * 4)];
       const air = Math.random() < .2, hp = t.hp + hpUp;
       dinos.push({ e: t.e, size: t.size, pts: t.pts + lvl - 1, hp, maxhp: hp, x: W + 40, y: air ? 120 + Math.random() * 120 : GROUND - 4, air, speed: t.speed * sp, bob: Math.random() * 6, hit: 0 });
     }
-    const drawY = d => d.fly ? d.baseY + Math.sin(d.ph) * d.amp : d.y + (d.air ? Math.sin(d.bob) * 8 : -Math.abs(Math.sin(d.bob)) * 4);
+    const drawY = d => d.fly ? d.baseY + Math.sin(d.ph) * d.amp : d.y + (d.air ? Math.sin(d.bob * .3) * 12 : -Math.abs(Math.sin(d.bob)) * 4);
     function shoot(px, py) {
       if (!run || over) return;
       shots.push({ x: px, y: py, t: 0 }); beep(880, .07);
