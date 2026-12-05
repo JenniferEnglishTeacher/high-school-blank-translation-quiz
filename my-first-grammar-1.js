@@ -9,7 +9,8 @@
   const CONTR = [[/\bisn't\b/g, 'is not'], [/\baren't\b/g, 'are not'], [/\bi'm\b/g, 'i am'], [/\byou're\b/g, 'you are'], [/\bwe're\b/g, 'we are'], [/\bthey're\b/g, 'they are'], [/\bhe's\b/g, 'he is'], [/\bshe's\b/g, 'she is'], [/\bit's\b/g, 'it is'], [/\bthat's\b/g, 'that is'], [/\bwhat's\b/g, 'what is'], [/\bwhere's\b/g, 'where is'], [/\bhow's\b/g, 'how is'], [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bthere's\b/g, 'there is']];
   const norm = v => { let s = String(v).toLowerCase().replace(/[‘’`]/g, "'").replace(/[.?!,]/g, ' ').replace(/\s+/g, ' ').trim(); CONTR.forEach(([r, x]) => s = s.replace(r, x)); return s };
   const shuffle = a => { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]] } return c };
-  const gloss = t => esc(t).replace(/\{([^}]+)\}/g, '<span class="g">($1)</span>');
+  const NUM = '①②③④⑤⑥⑦⑧⑨⑩';
+  const gloss = (t, cur) => { let k = 0; return esc(t).replace(/\{([^}]+)\}/g, '<span class="g">($1)</span>').replace(/\[([^\]]+)\]/g, (m, g) => { const i = k++; return `<b class="pick" style="${i === cur ? 'background:#FDE68A;outline:2px solid #F59E0B;' : ''}border-radius:6px;padding:0 3px">(${NUM[i]} ${g.split('/').map(x => x.trim().replace(/\*$/, '')).join(' / ')})</b>` }) };
   const plain = t => String(t).replace(/\{[^}]+\}/g, '');
 
   if (!lessonNo) {
@@ -24,7 +25,7 @@
     return;
   }
   const s = document.createElement('script');
-  s.src = `mfg1/L${String(lessonNo).padStart(2, '0')}.js?v=20261204-1`;
+  s.src = `mfg1/L${String(lessonNo).padStart(2, '0')}.js?v=20261205-2`;
   s.onload = init; document.body.appendChild(s);
 
   let L, items = [], questions = [], index = 0, score = 0, streak = 0, hearts = 3, wrong = new Map(), done = 0, locked = false, built = [];
@@ -32,7 +33,10 @@
     L = window.MFG1_LESSON; document.title = `MFG1 Lesson ${L.n} ${L.title}`;
     $('#title').textContent = `${L.label || 'Lesson ' + L.n}｜${L.title}`; $('#sub').textContent = `${L.zh}｜${L.section} ${L.sectionzh}`;
     L.types.forEach((t, ti) => t.items.forEach((it, k) => items.push({ ...it, part: ti, partTitle: `Part ${ti + 1} ${t.title} ${t.zh}`, key: t.key, no: k + 1 })));
-    L.passages.forEach((p, pi) => p.mcq.forEach((q, k) => items.push({ ...q, key: 'R', part: 5 + pi, partTitle: `Reading ${pi + 1} ${p.title}`, passage: pi, no: k + 1 })));
+    L.passages.forEach((p, pi) => {
+      (p.picks || []).forEach((q, k) => items.push({ ...q, key: 'R', dok: '文法圈選', q: `${NUM[k]} 選出短文括號裡正確的字`, part: 5 + pi, partTitle: `Reading ${pi + 1} ${p.title}`, passage: pi, pick: k, no: k + 1 }));
+      p.mcq.forEach((q, k) => items.push({ ...q, key: 'R', part: 5 + pi, partTitle: `Reading ${pi + 1} ${p.title}`, passage: pi, no: k + 1 }));
+    });
     items.forEach((it, i) => it.gid = i + 1);
     const g = items.filter(i => i.key !== 'R').length, r = items.length - g;
     let m = `<button class="mode" data-filter="grammar"><b>🏆 文法全部挑戰</b><span>${g} 題｜Part 1–5 依序</span></button>
@@ -72,7 +76,7 @@
     let q = '', a = '';
     if (it.key === 'R') {
       const p = L.passages[it.passage];
-      $('#passage').innerHTML = `<div class="passage"><h3>${esc(p.title)}</h3>${gloss(p.text)}</div>`; $('#pic').innerHTML = '';
+      $('#passage').innerHTML = `<div class="passage"><h3>${esc(p.title)}</h3>${gloss(p.text, it.pick)}</div>`; $('#pic').innerHTML = p.icon && /^(pair|near|far)-/.test(p.icon) ? `<img alt="" src="${IMG}${p.icon}">` : '';
       q = `<span class="dok">[${esc(it.dok)}]</span> ${esc(it.q)}`;
       a = '<div class="options">' + it.opts.map((o, i) => `<button class="option" data-i="${i}">(${'ABCD'[i]}) ${esc(o)}</button>`).join('') + '</div>';
       $('#check').classList.add('hidden');
@@ -88,7 +92,8 @@
       const n = it.a.split(' || ')[0].split(' | ').length;
       const lab = it.key === 'X' ? '寫出改正後的完整句子' : it.key === 'F' ? '填入答案' : (it.s.includes('→') ? '寫出完整句子（或只寫空格的答案）' : '寫出答案');
       q = it.key === 'X' ? '❌ ' + esc(it.s) : esc(it.s).replace(/___/g, '<span class="blank">&nbsp;</span>');
-      a = '<div class="fields">' + Array.from({ length: n }, (_, i) => `<div class="field-row"><label>${n > 1 ? (i + 1) + '. ' : ''}${lab}</label><input class="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join('') + '</div>';
+      if (it.sp) q = esc(it.sp).replace(/___/g, '<span class="blank">&nbsp;</span>');
+      a = '<div class="fields">' + Array.from({ length: n }, (_, i) => `<div class="field-row"><label>${it.sp ? (i === 0 ? '1. 寫 this 或 that' : '2. 寫出完整答句') : (n > 1 ? (i + 1) + '. ' : '') + lab}</label><input class="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join('') + '</div>';
     }
     $('#question').innerHTML = q; $('#answerArea').innerHTML = a; hud();
     document.querySelectorAll('.option').forEach(b => b.onclick = () => choose(b));
