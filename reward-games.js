@@ -268,13 +268,13 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       { e: '🐊', size: 42, speed: 100, pts: 1, hp: 1 },
     ];
     function spawn() {
-      const sp = 1 + (lvl - 1) * .22, hpUp = Math.ceil((lvl - 1) * .75), flyP = lvl < 2 ? 0 : Math.min(.5, .12 + lvl * .07);
+      const sp = 1 + (lvl - 1) * .1, hpUp = Math.floor((lvl - 1) / 2), flyP = lvl < 2 ? 0 : Math.min(.35, .05 + lvl * .05);   // gentle ramp per level
       if (Math.random() < flyP) {                                   // flying dragon: rapid up-and-down zig-zag
-        const amp = Math.min(115, 45 + lvl * 12), lo = 40 + amp, hi = Math.max(lo, 290 - amp), hp = 1 + Math.floor((lvl - 1) / 2);
-        dinos.push({ e: '🐉', size: 46, pts: 4 + lvl - 1, hp, maxhp: hp, x: W + 40, fly: true, baseY: lo + Math.random() * (hi - lo), amp, fr: 5.5 + Math.random() * 2.5 + lvl * .5, ph: Math.random() * 6.28, speed: 85 * sp, bob: 0, hit: 0 });
+        const amp = Math.min(110, 50 + lvl * 8), lo = 40 + amp, hi = Math.max(lo, 290 - amp), hp = 1 + Math.floor((lvl - 1) / 3);
+        dinos.push({ e: '🐉', size: 46, pts: 4 + lvl - 1, hp, maxhp: hp, x: W + 40, fly: true, baseY: lo + Math.random() * (hi - lo), amp, fr: 5 + Math.random() * 2 + lvl * .3, ph: Math.random() * 6.28, speed: 85 * sp, bob: 0, hit: 0 });
         return;
       }
-      const t = TYPES[Math.random() < .15 + Math.min(.3, lvl * .05) ? 2 : Math.floor(Math.random() * 4)];
+      const t = TYPES[Math.random() < .15 + Math.min(.15, lvl * .03) ? 2 : Math.floor(Math.random() * 4)];
       const air = Math.random() < .2, hp = t.hp + hpUp;
       dinos.push({ e: t.e, size: t.size, pts: t.pts + lvl - 1, hp, maxhp: hp, x: W + 40, y: air ? 120 + Math.random() * 120 : GROUND - 4, air, speed: t.speed * sp, bob: Math.random() * 6, hit: 0 });
     }
@@ -306,7 +306,7 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
       const t = (now - t0) / 1000, nl = 1 + Math.floor(t / LV);
       if (nl > lvl) { lvl = nl; spawnT = 0; banner = { t: 0, txt: `LEVEL ${lvl}！`, sub: lvl === 2 ? '更多恐龍、更快！飛龍來了！' : '更多、更快、更耐打！' }; beep(880, .12, 'square', .05); setTimeout(() => beep(1175, .15, 'square', .05), 120); }
       spawnT -= dt;
-      if (spawnT <= 0) { spawn(); if (lvl >= 3 && Math.random() < Math.min(.6, (lvl - 2) * .2)) spawn(); spawnT = (1.15 + Math.random() * .4) / (1 + (lvl - 1) * .35); }
+      if (spawnT <= 0) { spawn(); if (lvl >= 4 && Math.random() < Math.min(.3, (lvl - 3) * .1)) spawn(); spawnT = (1.15 + Math.random() * .4) / (1 + (lvl - 1) * .12); }
       dinos.forEach(d => { d.x -= d.speed * dt; d.bob += dt * 10; if (d.fly) d.ph += d.fr * dt; d.hit = Math.max(0, d.hit - dt); });
       dinos = dinos.filter(d => { if (d.x < 70) { parts.push({ x: 150, y: drawY(d) - 50, vx: 0, vy: -50, life: 1, txt: LIVES ? '撞到城牆！−1 ❤️' : '逃走了!', c: '#dc2626' }); beep(120, .2, 'triangle', .08); loseLife(); return false; } return true; });
       parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; if (!p.txt) p.vy += 600 * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
