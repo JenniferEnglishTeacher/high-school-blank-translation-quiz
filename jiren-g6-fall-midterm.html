@@ -87,5 +87,5 @@ renderGroups();
 MistakeKit.init({title:document.querySelector('h1')?.innerText||document.title,onEnd:()=>{if(!document.getElementById('quiz').classList.contains('hidden'))finish()}});
 MistakeKit.syncFrom(()=>[...wrong.values()].map(w=>({key:w.x.id,no:'Q'+w.x.id,category:w.x.group,question:(w.x.type==='order'?w.x.tiles.join(' / '):w.x.prompt)+(w.x.hint?' ('+w.x.hint+')':''),options:w.x.type==='mcq'?w.x.options:[],yourAnswer:w.tries.join('｜'),correctAnswer:w.x.answers.join(' / ')})));
 </script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-2" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-3" defer></script>
 </body></html>

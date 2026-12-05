@@ -1529,7 +1529,8 @@ function slingTowers(cv, opt) {
           const dist = Math.hypot(stone.x - nx, stone.y - ny);
           if (dist >= SR) continue;
           const sp = Math.hypot(stone.vx, stone.vy);
-          if (b.type === 'star' || (sp > 1.5 && damage(b, sp > 9 ? 2 : 1, stone.vx * 0.4, stone.vy * 0.3 - 1))) { stone.vx *= 0.35; stone.vy *= 0.5; continue; }
+          if (b.type === 'star') { popStar(b); continue; }                     // stars pop on touch; the stone keeps flying
+          if (sp > 1.5 && damage(b, sp > 9 ? 2 : 1, stone.vx * 0.4, stone.vy * 0.3 - 1)) { stone.vx *= 0.6; stone.vy *= 0.7; continue; }
           // block held: bounce the stone off it
           let ux = stone.x - nx, uy = stone.y - ny;
           if (dist < .01) { ux = -Math.sign(stone.vx) || -1; uy = 0; } else { ux /= dist; uy /= dist; }
