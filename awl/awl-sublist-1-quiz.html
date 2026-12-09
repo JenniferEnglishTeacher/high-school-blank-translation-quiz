@@ -866,2422 +866,1943 @@ const UNIT_NAME = "AWL Sublist 1";
 //  pos_category: "adj" | "adv" | "n" | "v" | "phr"
 // ══════════════════════════════════════════════════════
 const DEFS = {
-  "analyze": {
-    "word": "analyze",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to study something carefully to understand it",
-    "cn": "分析",
-    "ex": "After examining the data, he needs to analyze the results for trends."
-  },
-  "analysis": {
-    "word": "analysis",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a careful study of something to understand it",
-    "cn": "分析",
-    "ex": "His analysis of the novel was insightful and thorough."
-  },
-  "analytical": {
-    "word": "analytical",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "good at studying things carefully and logically",
-    "cn": "分析的",
-    "ex": "She has an analytical mind, always breaking problems down."
-  },
-  "approach (v) a taslmission": {
-    "word": "approach (v) a task/mission",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to start dealing with a task or job",
-    "cn": "靠近，處理",
-    "ex": "As the deadline neared, he began to approach the task with more urgency."
-  },
-  "approach (n)": {
-    "word": "approach (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a way of doing or dealing with something",
-    "cn": "方法",
-    "ex": "The new approach to teaching has received mixed feedback."
-  },
-  "contract": {
-    "word": "contract",
-    "pos": "noun",
-    "cat": "n",
-    "en": "a written legal agreement",
-    "cn": "合約",
-    "ex": "After lengthy negotiations, the two companies finally signed a contract."
-  },
-  "contract__2": {
-    "word": "contract",
-    "pos": "verb",
-    "cat": "v",
-    "en": "to make a legal agreement to do work",
-    "cn": "簽訂",
-    "ex": "The artist will contract with a new gallery for her upcoming exhibition."
-  },
-  "area": {
-    "word": "area",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a part of a place, town or country",
-    "cn": "區域",
-    "ex": "The area around the river is known for its rich biodiversity."
-  },
-  "assess": {
-    "word": "assess",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to judge how good, bad or important something is",
-    "cn": "評估",
-    "ex": "It's important to assess the risks before making a decision."
-  },
-  "assessment": {
-    "word": "assessment",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a judgment of how good or bad something is",
-    "cn": "評估",
-    "ex": "The teacher's assessment of the student's work was fair."
-  },
-  "assume": {
-    "word": "assume",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to think something is true without proof",
-    "cn": "假設",
-    "ex": "We cannot assume that everyone agrees with this perspective that gender is binary."
-  },
-  "assumption": {
-    "word": "assumption",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something you think is true without proof",
-    "cn": "假設",
-    "ex": "Under the assumption of constant growth in AI, the company invested heavily in data mining and statistic analysis."
-  },
-  "authorize": {
-    "word": "authorize",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give official permission for something",
-    "cn": "授權",
-    "ex": "Only the director can authorize such a large expenditure."
-  },
-  "authorized": {
-    "word": "authorized",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "having official permission",
-    "cn": "已授權的",
-    "ex": "This is an authorized biography, written with the subject's input."
-  },
-  "unauthorized": {
-    "word": "unauthorized",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "done without official permission",
-    "cn": "未經授權的",
-    "ex": "unauthorized access to the building is strictly prohibited."
-  },
-  "authority": {
-    "word": "authority",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an expert on a subject",
-    "cn": "權威",
-    "ex": "She's an authority on medieval history."
-  },
-  "the authorities": {
-    "word": "the authorities",
-    "pos": "n.",
-    "cat": "phr",
-    "en": "the police or government groups in charge",
-    "cn": "當局",
-    "ex": "the authorities have issued a warning about the storm."
-  },
-  "available": {
-    "word": "available",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "free to use, buy or get",
-    "cn": "可用的",
-    "ex": "Are there any tickets available for the concert?"
-  },
-  "benefit (v) from": {
-    "word": "人 benefit (v) from 事務",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to get something good from something",
-    "cn": "人從事務中受益",
-    "ex": "Many students 人 from extra tutoring."
-  },
-  "benefit": {
-    "word": "事務 benefit 人",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to be good or helpful for someone",
-    "cn": "事務造福人",
-    "ex": "The extra tutoring 事務 many students who struggle to learn a foreign language."
-  },
-  "benefit (n)": {
-    "word": "benefit (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a good or helpful result",
-    "cn": "好處",
-    "ex": "The benefit of exercising regularly are numerous."
-  },
-  "beneficial": {
-    "word": "beneficial",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "helpful; having a good effect",
-    "cn": "有益的",
-    "ex": "It's beneficial to take breaks when studying for long periods."
-  },
-  "concept": {
-    "word": "concept",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a general idea",
-    "cn": "概念",
-    "ex": "The concept of freedom varies from culture to culture."
-  },
-  "consist of": {
-    "word": "consist of",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to be made up of certain parts",
-    "cn": "由...組成",
-    "ex": "The team consist of experts from different fields."
-  },
-  "consistent": {
-    "word": "consistent",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "always the same; not changing",
-    "cn": "一致的",
-    "ex": "Her performance has been consistent throughout the year."
-  },
-  "consistency": {
-    "word": "consistency",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the quality of always being the same",
-    "cn": "一致性",
-    "ex": "There's a lack of consistency in his arguments."
-  },
-  "constitution": {
-    "word": "constitution",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the basic laws of a country",
-    "cn": "憲法",
-    "ex": "The country's constitution guarantees freedom of speech."
-  },
-  "constitutional": {
-    "word": "constitutional",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "allowed by or about a constitution",
-    "cn": "憲法的",
-    "ex": "This law may be a constitutional violation."
-  },
-  "context": {
-    "word": "context",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the situation or words around something",
-    "cn": "上下文",
-    "ex": "In this context, the word has a different meaning."
-  },
-  "contextual": {
-    "word": "contextual",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "related to the situation or words around something",
-    "cn": "與上下文有關的",
-    "ex": "contextual information is essential for understanding the statement."
-  },
-  "contract__3": {
-    "word": "contract",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a written legal agreement",
-    "cn": "合同",
-    "ex": "They signed a contract for the sale of the house."
-  },
-  "create": {
-    "word": "create",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make something new",
-    "cn": "創建",
-    "ex": "Artists create works that reflect their emotions and ideas."
-  },
-  "creation": {
-    "word": "creation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something new that someone makes",
-    "cn": "創作",
-    "ex": "The sculpture is this world-renowned artist's latest creation."
-  },
-  "creature": {
-    "word": "creature",
-    "pos": "n.",
-    "cat": "n",
-    "en": "any living animal",
-    "cn": "生物",
-    "ex": "The forest is home to many unique creature."
-  },
-  "creative": {
-    "word": "creative",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "good at thinking of new ideas",
-    "cn": "有創造力的",
-    "ex": "She's a very creative designer with innovative concepts."
-  },
-  "creativity": {
-    "word": "creativity",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the ability to make new and original things",
-    "cn": "創造力",
-    "ex": "Innovation requires creativity."
-  },
-  "data": {
-    "word": "data",
-    "pos": "n.",
-    "cat": "n",
-    "en": "facts or numbers collected to study",
-    "cn": "數據",
-    "ex": "The data collected will be used for further research."
-  },
-  "define": {
-    "word": "define",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to explain exactly what something means",
-    "cn": "定義",
-    "ex": "How do you define success?"
-  },
-  "definition": {
-    "word": "definition",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a sentence that explains what a word means",
-    "cn": "定義",
-    "ex": "The dictionary provides a clear definition of each word."
-  },
-  "derive fromoriginate from": {
-    "word": "derive from=originate from",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to come from something",
-    "cn": "來源於",
-    "ex": "The word \"piano\" derive from the Italian language."
-  },
-  "be derived from": {
-    "word": "be derived from",
-    "pos": "adj.",
-    "cat": "phr",
-    "en": "to come from or be made from something",
-    "cn": "衍生的",
-    "ex": "This oil be plants."
-  },
-  "distribute": {
-    "word": "distribute",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give things out to many people",
-    "cn": "分發",
-    "ex": "The organization will distribute food to those in need."
-  },
-  "distribution": {
-    "word": "distribution",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the way things are shared or given out",
-    "cn": "分配",
-    "ex": "The distribution of resources is a critical issue."
-  },
-  "economy": {
-    "word": "economy",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the money, trade and business of a country",
-    "cn": "經濟",
-    "ex": "The global economy has been affected by the pandemic."
-  },
-  "economic": {
-    "word": "economic",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "about money, trade and business",
-    "cn": "經濟的",
-    "ex": "The economic situation in the country is improving."
-  },
-  "economical": {
-    "word": "economical",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "saving money; not costing much",
-    "cn": "省錢的",
-    "ex": "It's more economical to buy groceries in bulk."
-  },
-  "economics": {
-    "word": "economics",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the study of money, trade and business",
-    "cn": "經濟學",
-    "ex": "He's studying economics at the university."
-  },
-  "environment": {
-    "word": "environment",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the air, water and land around us",
-    "cn": "環境",
-    "ex": "Protecting the environment should be a global priority."
-  },
-  "establish": {
-    "word": "establish",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to start or create something that will last",
-    "cn": "建立",
-    "ex": "They hope to establish a new school in the area."
-  },
-  "established": {
-    "word": "established",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "well known and accepted for a long time",
-    "cn": "知名的",
-    "ex": "The museum is an established institution in the city."
-  },
-  "establishment": {
-    "word": "establishment",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of starting something; an organization",
-    "cn": "建造，機構",
-    "ex": "The establishment of new parks benefits the community."
-  },
-  "estimate (v)": {
-    "word": "estimate (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to guess a number or amount",
-    "cn": "估計",
-    "ex": "We need to estimate the cost of the project."
-  },
-  "estimated (adj.)": {
-    "word": "estimated (adj.)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "guessed, not exact",
-    "cn": "估計的",
-    "ex": "The estimated arrival time is 5 pm."
-  },
-  "it is estimated that": {
-    "word": "It is estimated that",
-    "pos": "(phr.)",
-    "cat": "phr",
-    "en": "people believe the number is about...",
-    "cn": "據估計",
-    "ex": "It over 1,000 people attended the event."
-  },
-  "evidence": {
-    "word": "evidence",
-    "pos": "n.",
-    "cat": "n",
-    "en": "facts or things that show something is true",
-    "cn": "證據",
-    "ex": "The detective searched for evidence at the crime scene."
-  },
-  "evident": {
-    "word": "evident",
-    "pos": "(adj.)",
-    "cat": "adj",
-    "en": "clear and easy to see",
-    "cn": "明顯的",
-    "ex": "It was evident that she was tired after the trip."
-  },
-  "export": {
-    "word": "export",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to sell goods to another country",
-    "cn": "出口",
-    "ex": "The country plans to export more agricultural products."
-  },
-  "exported": {
-    "word": "exported",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "sold and sent to another country",
-    "cn": "出口的",
-    "ex": "The exported goods reached their destination safely."
-  },
-  "import": {
-    "word": "import",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to buy goods from another country",
-    "cn": "進口",
-    "ex": "They import electronics from several Asian countries."
-  },
-  "imported": {
-    "word": "imported",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "brought in from another country",
-    "cn": "進口的",
-    "ex": "She loves drinking imported wines from Europe."
-  },
-  "factor": {
-    "word": "factor",
-    "pos": "n.",
-    "cat": "n",
-    "en": "one of the things that cause a result",
-    "cn": "因素",
-    "ex": "There are several factor that contributed to the success."
-  },
-  "finance": {
-    "word": "finance",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the management of money",
-    "cn": "財務",
-    "ex": "He works in the field of finance."
-  },
-  "financial": {
-    "word": "financial",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "about money",
-    "cn": "財務的",
-    "ex": "The company faced financial difficulties."
-  },
-  "formula": {
-    "word": "formula",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a rule written in letters, numbers or symbols",
-    "cn": "公式",
-    "ex": "The scientist is working on a new chemical formula."
-  },
-  "function": {
-    "word": "function",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the job or purpose something has",
-    "cn": "功能",
-    "ex": "The function of the heart is to pump blood."
-  },
-  "functional": {
-    "word": "functional",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "useful and working well",
-    "cn": "有功能的",
-    "ex": "This tool is both decorative and functional."
-  },
-  "identify": {
-    "word": "identify",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to recognize and name someone or something",
-    "cn": "識別",
-    "ex": "She was able to identify the thief from a lineup."
-  },
-  "identified": {
-    "word": "identified",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "recognized and named",
-    "cn": "已識別的",
-    "ex": "The identified suspect was taken into custody."
-  },
-  "identity": {
-    "word": "identity",
-    "pos": "n.",
-    "cat": "n",
-    "en": "who or what a person is",
-    "cn": "身份",
-    "ex": "He struggles with his cultural identity."
-  },
-  "identification": {
-    "word": "identification",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a document that shows who you are",
-    "cn": "身份識別",
-    "ex": "Please show your identification at the checkpoint."
-  },
-  "income": {
-    "word": "income",
-    "pos": "n.",
-    "cat": "n",
-    "en": "money you get from work or investments",
-    "cn": "收入",
-    "ex": "His annual income has increased this year."
-  },
-  "indicate": {
-    "word": "indicate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to show or point to something",
-    "cn": "指示",
-    "ex": "The signs indicate the way to the emergency exit."
-  },
-  "indication": {
-    "word": "indication",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a sign that something may happen or is true",
-    "cn": "跡象",
-    "ex": "The forecast gives an indication of rain tomorrow."
-  },
-  "individual (n)": {
-    "word": "individual (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a single person",
-    "cn": "個體",
-    "ex": "Each individual has their own set of beliefs."
-  },
-  "individual (adj)": {
-    "word": "individual (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "for each person or thing separately",
-    "cn": "個別的",
-    "ex": "They addressed individual concerns during the meeting."
-  },
-  "interpret": {
-    "word": "interpret",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to change spoken words into another language",
-    "cn": "口譯",
-    "ex": "The role of the interpreter is to interpret the speaker's words."
-  },
-  "interpret__2": {
-    "word": "interpret",
-    "pos": "(v.)",
-    "cat": "v",
-    "en": "to explain the meaning of something",
-    "cn": "詮釋",
-    "ex": "She tried to interpret the poem for the class."
-  },
-  "interpretation": {
-    "word": "interpretation",
-    "pos": "(n.)",
-    "cat": "n",
-    "en": "the act of translating spoken words",
-    "cn": "口譯；詮釋",
-    "ex": "She did the interpretation during the meeting."
-  },
-  "interpretation__2": {
-    "word": "interpretation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an explanation of the meaning of something",
-    "cn": "解釋",
-    "ex": "His interpretation of the painting was quite original."
-  },
-  "involve": {
-    "word": "involve",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to include something as a necessary part",
-    "cn": "涉及",
-    "ex": "The project involve a lot of time and resources."
-  },
-  "be involved in": {
-    "word": "be involved in",
-    "pos": "phr",
-    "cat": "phr",
-    "en": "to take part in an activity",
-    "cn": "參與",
-    "ex": "She is be various charitable activities."
-  },
-  "issue (v)": {
-    "word": "issue (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to officially give out or print something",
-    "cn": "發行",
-    "ex": "They plan to issue a new edition of the book."
-  },
-  "issue (n)": {
-    "word": "issue (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an important problem or topic",
-    "cn": "問題",
-    "ex": "The main issue discussed was the budget."
-  },
-  "labor (n)": {
-    "word": "labor (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "hard physical work",
-    "cn": "勞動",
-    "ex": "Manual labor is highly valued in some professions."
-  },
-  "laborer": {
-    "word": "laborer",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a worker who does hard physical work",
-    "cn": "勞工",
-    "ex": "The laborer worked long hours under the sun."
-  },
-  "legal": {
-    "word": "legal",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "allowed by the law",
-    "cn": "合法的",
-    "ex": "It's not legal to park here. It's prohibited."
-  },
-  "illegal": {
-    "word": "illegal",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not allowed by the law",
-    "cn": "非法的",
-    "ex": "Selling counterfeit goods is illegal. People  with violation of the regulation will be sentenced to 3 years of jail"
-  },
-  "legislation": {
-    "word": "legislation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "laws made by a government",
-    "cn": "立法",
-    "ex": "The new legislation aims to protect the environment by illegalizing proaching endangered species."
-  },
-  "legislator": {
-    "word": "legislator",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who makes laws",
-    "cn": "立法者",
-    "ex": "The legislator proposed a bill to support local businesses."
-  },
-  "major (adj)": {
-    "word": "major (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "very important or big",
-    "cn": "主要的",
-    "ex": "The museum underwent a major renovation."
-  },
-  "major in": {
-    "word": "major in",
-    "pos": "phr",
-    "cat": "phr",
-    "en": "to study a subject as your main subject at university",
-    "cn": "主修",
-    "ex": "She decided to major biology."
-  },
-  "method": {
-    "word": "method",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a way of doing something",
-    "cn": "方法",
-    "ex": "They adopted a new method to solve the problem."
-  },
-  "occur": {
-    "word": "occur",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to happen",
-    "cn": "發生",
-    "ex": "Accidents can occur if precautions are not taken."
-  },
-  "occurrence": {
-    "word": "occurrence",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something that happens",
-    "cn": "事件",
-    "ex": "The sudden occurrence left everyone in shock."
-  },
-  "percent": {
-    "word": "percent",
-    "pos": "n.",
-    "cat": "n",
-    "en": "one part in every hundred",
-    "cn": "百分比",
-    "ex": "Only ten percent of the applicants passed the exam."
-  },
-  "percentage": {
-    "word": "percentage",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an amount shown as part of 100",
-    "cn": "百分比",
-    "ex": "A large percentage of the budget is allocated for research."
-  },
-  "period (n)": {
-    "word": "period (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a length of time",
-    "cn": "時期",
-    "ex": "The Renaissance was a significant period in European history."
-  },
-  "policy": {
-    "word": "policy",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an official plan or set of rules",
-    "cn": "政策",
-    "ex": "The company's new policy allows remote work."
-  },
-  "principle": {
-    "word": "principle",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a basic rule or belief",
-    "cn": "原則",
-    "ex": "He lives by the principle of honesty."
-  },
-  "procedure": {
-    "word": "procedure",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the correct steps for doing something",
-    "cn": "程式",
-    "ex": "The medical procedure is complex."
-  },
-  "process": {
-    "word": "process",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a series of steps to do something",
-    "cn": "過程",
-    "ex": "The process of making wine is intricate."
-  },
-  "require": {
-    "word": "require",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to need something",
-    "cn": "需要",
-    "ex": "This task will require your full attention."
-  },
-  "required": {
-    "word": "required",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "needed; must be done",
-    "cn": "所需的",
-    "ex": "All the required documents have been submitted."
-  },
-  "requirement": {
-    "word": "requirement",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something that you must have or do",
-    "cn": "要求",
-    "ex": "One of the job requirement is proficiency in English."
-  },
-  "research (v)": {
-    "word": "research (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to study something to find new facts",
-    "cn": "研究",
-    "ex": "She decided to research the topic thoroughly."
-  },
-  "research (n)": {
-    "word": "research (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "careful study to find new facts",
-    "cn": "研究",
-    "ex": "His research on the subject won an award."
-  },
-  "researcher": {
-    "word": "researcher",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who studies something to find new facts",
-    "cn": "研究員",
-    "ex": "The researcher spent years in the Amazon studying plant life."
-  },
-  "make a response to n": {
-    "word": "make a response to N",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to reply to something",
-    "cn": "對…做回應",
-    "ex": "The president make a a response the recent allegations."
-  },
-  "in response to": {
-    "word": "in response to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "as a reply to something",
-    "cn": "作為對...的回應",
-    "ex": "in response to the crisis, the government took immediate action."
-  },
-  "respond to": {
-    "word": "respond to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to reply or react to something",
-    "cn": "回應",
-    "ex": "How did she respond to your question?"
-  },
-  "play a significant role": {
-    "word": "play a significant role",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to be very important in something",
-    "cn": "發揮重要作用",
-    "ex": "Proper nutrition play a a significant in an athlete's performance."
-  },
-  "section (n)": {
-    "word": "section (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "one part of something",
-    "cn": "部分",
-    "ex": "Please read this section of the report for more details."
-  },
-  "sector": {
-    "word": "sector",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a part of the economy or society",
-    "cn": "部門",
-    "ex": "The tech sector has seen rapid growth this year."
-  },
-  "significant": {
-    "word": "significant",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "large or important",
-    "cn": "顯著的",
-    "ex": "There has been a significant increase in sales."
-  },
-  "significance": {
-    "word": "significance",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the importance of something",
-    "cn": "重要性",
-    "ex": "The significance of this discovery cannot be understated."
-  },
-  "be similar to": {
-    "word": "be similar to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "almost the same as something",
-    "cn": "與...相似",
-    "ex": "Her style is be similar that of a famous painter."
-  },
-  "similarly": {
-    "word": "similarly",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in the same way",
-    "cn": "同樣地",
-    "ex": "He's an expert in mathematics, and similarly, she excels in physics."
-  },
-  "source": {
-    "word": "source",
-    "pos": "n.",
-    "cat": "n",
-    "en": "where something comes from",
-    "cn": "來源",
-    "ex": "The river is the main source of water for the town."
-  },
-  "resource": {
-    "word": "resource",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something useful, like water, oil or money",
-    "cn": "資源",
-    "ex": "The country has abundant natural resource."
-  },
-  "specific": {
-    "word": "specific",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "exact and clear; certain",
-    "cn": "特定的",
-    "ex": "Can you give a more specific example?"
-  },
-  "specifically": {
-    "word": "specifically",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "for one special purpose; clearly",
-    "cn": "具體地",
-    "ex": "He asked specifically for a chocolate cake."
-  },
-  "specify": {
-    "word": "specify",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to say exactly what you want",
-    "cn": "指定",
-    "ex": "Please specify the number of items you want."
-  },
-  "structure": {
-    "word": "structure",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the way the parts of something are put together",
-    "cn": "結構",
-    "ex": "The structure of the building is sound."
-  },
-  "structural": {
-    "word": "structural",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "about the structure of something",
-    "cn": "結構的",
-    "ex": "There are some structural issues with the bridge."
-  },
-  "structured": {
-    "word": "structured",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "well organized; planned in parts",
-    "cn": "有結構的",
-    "ex": "The course is well-structured."
-  },
-  "theory": {
-    "word": "theory",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an idea that explains why something happens",
-    "cn": "理論",
-    "ex": "The scientist proposed a new theory on the origin of the universe."
-  },
-  "theoretical": {
-    "word": "theoretical",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "based on ideas, not practice",
-    "cn": "理論的",
-    "ex": "His approach is more theoretical than practical."
-  },
-  "vary": {
-    "word": "vary",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to change or be different",
-    "cn": "變化",
-    "ex": "Prices can vary depending on the season."
-  },
-  "various": {
-    "word": "various",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "many different kinds of",
-    "cn": "各種各樣的",
-    "ex": "The exhibition showcased various types of artwork."
-  },
-  "varied": {
-    "word": "varied",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "including many different kinds",
-    "cn": "多種多樣的",
-    "ex": "The menu was varied and offered something for everyone."
-  },
-  "a variety of": {
-    "word": "a variety of",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "many different kinds of",
-    "cn": "各種各樣的",
-    "ex": "The shop sells a variety of products."
-  },
-  "variable (n)": {
-    "word": "variable (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something that can change",
-    "cn": "變數",
-    "ex": "There are too many variable to predict the outcome accurately."
-  },
-  "intricate": {
-    "word": "intricate",
-    "pos": "(adj.)",
-    "cat": "adj",
-    "en": "having many small parts and details",
-    "cn": "錯綜複雜的",
-    "ex": "The artist drew an intricate design on the paper."
-  },
-  "proficient": {
-    "word": "proficient",
-    "pos": "(adj.)",
-    "cat": "adj",
-    "en": "skilled and good at something",
-    "cn": "熟練的",
-    "ex": "She is proficient in both English and Japanese."
-  },
-  "proficiency": {
-    "word": "proficiency",
-    "pos": "(n.)",
-    "cat": "n",
-    "en": "a high level of skill in something",
-    "cn": "熟練程度",
-    "ex": "He showed his proficiency in playing the piano."
-  },
-  "occur__2": {
-    "word": "occur",
-    "pos": "(v.)",
-    "cat": "v",
-    "en": "to happen",
-    "cn": "發生",
-    "ex": "Many accidents occur on this road."
-  },
-  "occurrence__2": {
-    "word": "occurrence",
-    "pos": "(n.)",
-    "cat": "n",
-    "en": "something that happens",
-    "cn": "事件；發生",
-    "ex": "The occurrence of the storm surprised everyone."
-  },
-  "counterfeit": {
-    "word": "counterfeit",
-    "pos": "(adj.)",
-    "cat": "adj",
-    "en": "made to look real to trick people; fake",
-    "cn": "偽造的",
-    "ex": "The police found many counterfeit bills in the shop."
-  }
+ "analyze": {
+  "word": "analyze",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to study something carefully to understand it",
+  "cn": "分析",
+  "ex": "After examining the data, he needs to analyze the results for trends."
+ },
+ "analysis": {
+  "word": "analysis",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a careful study of something to understand it",
+  "cn": "分析",
+  "ex": "His analysis of the novel was insightful and thorough."
+ },
+ "analytical": {
+  "word": "analytical",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "good at studying things carefully and logically",
+  "cn": "分析的",
+  "ex": "She has an analytical mind, always breaking problems down."
+ },
+ "approach (v) a taslmission": {
+  "word": "approach (v) a task/mission",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to start dealing with a task or job",
+  "cn": "靠近，處理",
+  "ex": "As the deadline neared, he began to approach a task/mission with more urgency."
+ },
+ "approach (n)": {
+  "word": "approach (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a way of doing or dealing with something",
+  "cn": "方法",
+  "ex": "The new approach to teaching has received mixed feedback."
+ },
+ "contract": {
+  "word": "contract",
+  "pos": "noun",
+  "cat": "n",
+  "en": "a written legal agreement",
+  "cn": "合約",
+  "ex": "After lengthy negotiations, the two companies finally signed a contract."
+ },
+ "contract__2": {
+  "word": "contract",
+  "pos": "verb",
+  "cat": "v",
+  "en": "to make a legal agreement to do work",
+  "cn": "簽訂",
+  "ex": "The artist will contract with a new gallery for her upcoming exhibition."
+ },
+ "area": {
+  "word": "area",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a part of a place, town or country",
+  "cn": "區域",
+  "ex": "The area around the river is known for its rich biodiversity."
+ },
+ "assess": {
+  "word": "assess",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to judge how good, bad or important something is",
+  "cn": "評估",
+  "ex": "It's important to assess the risks before making a decision."
+ },
+ "assessment": {
+  "word": "assessment",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a judgment of how good or bad something is",
+  "cn": "評估",
+  "ex": "The teacher's assessment of the student's work was fair."
+ },
+ "assume": {
+  "word": "assume",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to think something is true without proof",
+  "cn": "假設",
+  "ex": "We cannot assume that everyone agrees with this perspective that gender is binary."
+ },
+ "assumption": {
+  "word": "assumption",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something you think is true without proof",
+  "cn": "假設",
+  "ex": "Under the assumption of constant growth in AI, the company invested heavily in data mining and statistic analysis."
+ },
+ "authorize": {
+  "word": "authorize",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give official permission for something",
+  "cn": "授權",
+  "ex": "Only the director can authorize such a large expenditure."
+ },
+ "authorized": {
+  "word": "authorized",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "having official permission",
+  "cn": "已授權的",
+  "ex": "This is an authorized biography, written with the subject's input."
+ },
+ "unauthorized": {
+  "word": "unauthorized",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "done without official permission",
+  "cn": "未經授權的",
+  "ex": "unauthorized access to the building is strictly prohibited."
+ },
+ "authority": {
+  "word": "authority",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an expert on a subject",
+  "cn": "權威",
+  "ex": "She's an authority on medieval history."
+ },
+ "the authorities": {
+  "word": "the authorities",
+  "pos": "n.",
+  "cat": "phr",
+  "en": "the police or government groups in charge",
+  "cn": "當局",
+  "ex": "the authorities have issued a warning about the storm."
+ },
+ "available": {
+  "word": "available",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "free to use, buy or get",
+  "cn": "可用的",
+  "ex": "Are there any tickets available for the concert?"
+ },
+ "benefit (v) from": {
+  "word": "人 benefit (v) from 事務",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to get something good from something",
+  "cn": "人從事務中受益",
+  "ex": "Many students benefit from extra tutoring."
+ },
+ "benefit": {
+  "word": "事務 benefit 人",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to be good or helpful for someone",
+  "cn": "事務造福人",
+  "ex": "The extra tutoring benefit many students who struggle to learn a foreign language."
+ },
+ "benefit (n)": {
+  "word": "benefit (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a good or helpful result",
+  "cn": "好處",
+  "ex": "The benefit of exercising regularly are numerous."
+ },
+ "beneficial": {
+  "word": "beneficial",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "helpful; having a good effect",
+  "cn": "有益的",
+  "ex": "It's beneficial to take breaks when studying for long periods."
+ },
+ "concept": {
+  "word": "concept",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a general idea",
+  "cn": "概念",
+  "ex": "The concept of freedom varies from culture to culture."
+ },
+ "consist of": {
+  "word": "consist of",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to be made up of certain parts",
+  "cn": "由...組成",
+  "ex": "The team consist of experts from different fields."
+ },
+ "consistent": {
+  "word": "consistent",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "always the same; not changing",
+  "cn": "一致的",
+  "ex": "Her performance has been consistent throughout the year."
+ },
+ "consistency": {
+  "word": "consistency",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the quality of always being the same",
+  "cn": "一致性",
+  "ex": "There's a lack of consistency in his arguments."
+ },
+ "constitution": {
+  "word": "constitution",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the basic laws of a country",
+  "cn": "憲法",
+  "ex": "The country's constitution guarantees freedom of speech."
+ },
+ "constitutional": {
+  "word": "constitutional",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "allowed by or about a constitution",
+  "cn": "憲法的",
+  "ex": "This law may be a constitutional violation."
+ },
+ "context": {
+  "word": "context",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the situation or words around something",
+  "cn": "上下文",
+  "ex": "In this context, the word has a different meaning."
+ },
+ "contextual": {
+  "word": "contextual",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "related to the situation or words around something",
+  "cn": "與上下文有關的",
+  "ex": "contextual information is essential for understanding the statement."
+ },
+ "contract__3": {
+  "word": "contract",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a written legal agreement",
+  "cn": "合同",
+  "ex": "They signed a contract for the sale of the house."
+ },
+ "create": {
+  "word": "create",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make something new",
+  "cn": "創建",
+  "ex": "Artists create works that reflect their emotions and ideas."
+ },
+ "creation": {
+  "word": "creation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something new that someone makes",
+  "cn": "創作",
+  "ex": "The sculpture is this world-renowned artist's latest creation."
+ },
+ "creature": {
+  "word": "creature",
+  "pos": "n.",
+  "cat": "n",
+  "en": "any living animal",
+  "cn": "生物",
+  "ex": "The forest is home to many unique creature."
+ },
+ "creative": {
+  "word": "creative",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "good at thinking of new ideas",
+  "cn": "有創造力的",
+  "ex": "She's a very creative designer with innovative concepts."
+ },
+ "creativity": {
+  "word": "creativity",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the ability to make new and original things",
+  "cn": "創造力",
+  "ex": "Innovation in art and design requires creativity and imagination."
+ },
+ "data": {
+  "word": "data",
+  "pos": "n.",
+  "cat": "n",
+  "en": "facts or numbers collected to study",
+  "cn": "數據",
+  "ex": "The data collected will be used for further research."
+ },
+ "define": {
+  "word": "define",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to explain exactly what something means",
+  "cn": "定義",
+  "ex": "How do you define success?"
+ },
+ "definition": {
+  "word": "definition",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a sentence that explains what a word means",
+  "cn": "定義",
+  "ex": "The dictionary provides a clear definition of each word."
+ },
+ "derive fromoriginate from": {
+  "word": "derive from=originate from",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to come from something",
+  "cn": "來源於",
+  "ex": "The word \"piano\" derive from the Italian language."
+ },
+ "be derived from": {
+  "word": "be derived from",
+  "pos": "adj.",
+  "cat": "phr",
+  "en": "to come from or be made from something",
+  "cn": "衍生的",
+  "ex": "This cooking oil be derived from plants such as olives and sunflowers."
+ },
+ "distribute": {
+  "word": "distribute",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give things out to many people",
+  "cn": "分發",
+  "ex": "The organization will distribute food to those in need."
+ },
+ "distribution": {
+  "word": "distribution",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the way things are shared or given out",
+  "cn": "分配",
+  "ex": "The distribution of resources is a critical issue."
+ },
+ "economy": {
+  "word": "economy",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the money, trade and business of a country",
+  "cn": "經濟",
+  "ex": "The global economy has been affected by the pandemic."
+ },
+ "economic": {
+  "word": "economic",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "about money, trade and business",
+  "cn": "經濟的",
+  "ex": "The economic situation in the country is improving."
+ },
+ "economical": {
+  "word": "economical",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "saving money; not costing much",
+  "cn": "省錢的",
+  "ex": "It's more economical to buy groceries in bulk."
+ },
+ "economics": {
+  "word": "economics",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the study of money, trade and business",
+  "cn": "經濟學",
+  "ex": "He's studying economics at the university."
+ },
+ "environment": {
+  "word": "environment",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the air, water and land around us",
+  "cn": "環境",
+  "ex": "Protecting the environment should be a global priority."
+ },
+ "establish": {
+  "word": "establish",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to start or create something that will last",
+  "cn": "建立",
+  "ex": "They hope to establish a new school in the area."
+ },
+ "established": {
+  "word": "established",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "well known and accepted for a long time",
+  "cn": "知名的",
+  "ex": "The museum is an established institution in the city."
+ },
+ "establishment": {
+  "word": "establishment",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of starting something; an organization",
+  "cn": "建造，機構",
+  "ex": "The establishment of new parks benefits the community."
+ },
+ "estimate (v)": {
+  "word": "estimate (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to guess a number or amount",
+  "cn": "估計",
+  "ex": "We need to estimate the cost of the project."
+ },
+ "estimated (adj.)": {
+  "word": "estimated (adj.)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "guessed, not exact",
+  "cn": "估計的",
+  "ex": "The estimated arrival time is 5 pm."
+ },
+ "it is estimated that": {
+  "word": "It is estimated that",
+  "pos": "(phr.)",
+  "cat": "phr",
+  "en": "people believe the number is about...",
+  "cn": "據估計",
+  "ex": "It is estimated that over 1,000 people attended the event."
+ },
+ "evidence": {
+  "word": "evidence",
+  "pos": "n.",
+  "cat": "n",
+  "en": "facts or things that show something is true",
+  "cn": "證據",
+  "ex": "The detective searched for evidence at the crime scene."
+ },
+ "evident": {
+  "word": "evident",
+  "pos": "(adj.)",
+  "cat": "adj",
+  "en": "clear and easy to see",
+  "cn": "明顯的",
+  "ex": "It was evident that she was tired after the trip."
+ },
+ "export": {
+  "word": "export",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to sell goods to another country",
+  "cn": "出口",
+  "ex": "The country plans to export more agricultural products."
+ },
+ "exported": {
+  "word": "exported",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "sold and sent to another country",
+  "cn": "出口的",
+  "ex": "The exported goods reached their destination safely."
+ },
+ "import": {
+  "word": "import",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to buy goods from another country",
+  "cn": "進口",
+  "ex": "They import electronics from several Asian countries."
+ },
+ "imported": {
+  "word": "imported",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "brought in from another country",
+  "cn": "進口的",
+  "ex": "She loves drinking imported wines from Europe."
+ },
+ "factor": {
+  "word": "factor",
+  "pos": "n.",
+  "cat": "n",
+  "en": "one of the things that cause a result",
+  "cn": "因素",
+  "ex": "There are several factor that contributed to the success."
+ },
+ "finance": {
+  "word": "finance",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the management of money",
+  "cn": "財務",
+  "ex": "He works in the field of finance."
+ },
+ "financial": {
+  "word": "financial",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "about money",
+  "cn": "財務的",
+  "ex": "The company faced financial difficulties."
+ },
+ "formula": {
+  "word": "formula",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a rule written in letters, numbers or symbols",
+  "cn": "公式",
+  "ex": "The scientist is working on a new chemical formula."
+ },
+ "function": {
+  "word": "function",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the job or purpose something has",
+  "cn": "功能",
+  "ex": "The function of the heart is to pump blood."
+ },
+ "functional": {
+  "word": "functional",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "useful and working well",
+  "cn": "有功能的",
+  "ex": "This tool is both decorative and functional."
+ },
+ "identify": {
+  "word": "identify",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to recognize and name someone or something",
+  "cn": "識別",
+  "ex": "She was able to identify the thief from a lineup."
+ },
+ "identified": {
+  "word": "identified",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "recognized and named",
+  "cn": "已識別的",
+  "ex": "The identified suspect was taken into custody."
+ },
+ "identity": {
+  "word": "identity",
+  "pos": "n.",
+  "cat": "n",
+  "en": "who or what a person is",
+  "cn": "身份",
+  "ex": "He struggles with his cultural identity."
+ },
+ "identification": {
+  "word": "identification",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a document that shows who you are",
+  "cn": "身份識別",
+  "ex": "Please show your identification at the checkpoint."
+ },
+ "income": {
+  "word": "income",
+  "pos": "n.",
+  "cat": "n",
+  "en": "money you get from work or investments",
+  "cn": "收入",
+  "ex": "His annual income has increased this year."
+ },
+ "indicate": {
+  "word": "indicate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to show or point to something",
+  "cn": "指示",
+  "ex": "The signs indicate the way to the emergency exit."
+ },
+ "indication": {
+  "word": "indication",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a sign that something may happen or is true",
+  "cn": "跡象",
+  "ex": "The forecast gives an indication of rain tomorrow."
+ },
+ "individual (n)": {
+  "word": "individual (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a single person",
+  "cn": "個體",
+  "ex": "Each individual has their own set of beliefs."
+ },
+ "individual (adj)": {
+  "word": "individual (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "for each person or thing separately",
+  "cn": "個別的",
+  "ex": "They addressed individual concerns during the meeting."
+ },
+ "interpret": {
+  "word": "interpret",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to change spoken words into another language",
+  "cn": "口譯",
+  "ex": "Her job at the UN is to interpret the speakers' words into French at once."
+ },
+ "interpret__2": {
+  "word": "interpret",
+  "pos": "(v.)",
+  "cat": "v",
+  "en": "to explain the meaning of something",
+  "cn": "詮釋",
+  "ex": "She tried to interpret the poem for the class."
+ },
+ "interpretation": {
+  "word": "interpretation",
+  "pos": "(n.)",
+  "cat": "n",
+  "en": "the act of translating spoken words",
+  "cn": "口譯；詮釋",
+  "ex": "She did the interpretation at the meeting, turning the manager's English into Chinese."
+ },
+ "interpretation__2": {
+  "word": "interpretation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an explanation of the meaning of something",
+  "cn": "解釋",
+  "ex": "His interpretation of the painting was quite original."
+ },
+ "involve": {
+  "word": "involve",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to include something as a necessary part",
+  "cn": "涉及",
+  "ex": "The project involve a lot of time and resources."
+ },
+ "be involved in": {
+  "word": "be involved in",
+  "pos": "phr",
+  "cat": "phr",
+  "en": "to take part in an activity",
+  "cn": "參與",
+  "ex": "She is be involved in various charitable activities."
+ },
+ "issue (v)": {
+  "word": "issue (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to officially give out or print something",
+  "cn": "發行",
+  "ex": "They plan to issue a new edition of the book."
+ },
+ "issue (n)": {
+  "word": "issue (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an important problem or topic",
+  "cn": "問題",
+  "ex": "The main issue discussed was the budget."
+ },
+ "labor (n)": {
+  "word": "labor (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "hard physical work",
+  "cn": "勞動",
+  "ex": "Manual labor is highly valued in some professions."
+ },
+ "laborer": {
+  "word": "laborer",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a worker who does hard physical work",
+  "cn": "勞工",
+  "ex": "The laborer worked long hours under the sun."
+ },
+ "legal": {
+  "word": "legal",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "allowed by the law",
+  "cn": "合法的",
+  "ex": "It's not legal to park here. It's prohibited."
+ },
+ "illegal": {
+  "word": "illegal",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not allowed by the law",
+  "cn": "非法的",
+  "ex": "Selling counterfeit goods is illegal. People who violate the regulation will be sentenced to up to 3 years in jail."
+ },
+ "legislation": {
+  "word": "legislation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "laws made by a government",
+  "cn": "立法",
+  "ex": "The new legislation aims to protect the environment by making the poaching of endangered species illegal."
+ },
+ "legislator": {
+  "word": "legislator",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who makes laws",
+  "cn": "立法者",
+  "ex": "The legislator proposed a bill to support local businesses."
+ },
+ "major (adj)": {
+  "word": "major (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "very important or big",
+  "cn": "主要的",
+  "ex": "The museum underwent a major renovation."
+ },
+ "major in": {
+  "word": "major in",
+  "pos": "phr",
+  "cat": "phr",
+  "en": "to study a subject as your main subject at university",
+  "cn": "主修",
+  "ex": "She decided to major in biology."
+ },
+ "method": {
+  "word": "method",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a way of doing something",
+  "cn": "方法",
+  "ex": "They adopted a new method to solve the problem."
+ },
+ "occur": {
+  "word": "occur",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to happen",
+  "cn": "發生",
+  "ex": "Accidents can occur if precautions are not taken."
+ },
+ "occurrence": {
+  "word": "occurrence",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something that happens",
+  "cn": "事件",
+  "ex": "The sudden occurrence of the earthquake left everyone in shock."
+ },
+ "percent": {
+  "word": "percent",
+  "pos": "n.",
+  "cat": "n",
+  "en": "one part in every hundred",
+  "cn": "百分比",
+  "ex": "Only ten percent of the applicants passed the exam."
+ },
+ "percentage": {
+  "word": "percentage",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an amount shown as part of 100",
+  "cn": "百分比",
+  "ex": "A large percentage of the budget is allocated for research."
+ },
+ "period (n)": {
+  "word": "period (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a length of time",
+  "cn": "時期",
+  "ex": "The Renaissance was a significant period in European history."
+ },
+ "policy": {
+  "word": "policy",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an official plan or set of rules",
+  "cn": "政策",
+  "ex": "The company's new policy allows remote work."
+ },
+ "principle": {
+  "word": "principle",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a basic rule or belief",
+  "cn": "原則",
+  "ex": "He lives by the principle of honesty."
+ },
+ "procedure": {
+  "word": "procedure",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the correct steps for doing something",
+  "cn": "程式",
+  "ex": "The medical procedure is complex."
+ },
+ "process": {
+  "word": "process",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a series of steps to do something",
+  "cn": "過程",
+  "ex": "The process of making wine is intricate."
+ },
+ "require": {
+  "word": "require",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to need something",
+  "cn": "需要",
+  "ex": "This task will require your full attention."
+ },
+ "required": {
+  "word": "required",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "needed; must be done",
+  "cn": "所需的",
+  "ex": "All the required documents have been submitted."
+ },
+ "requirement": {
+  "word": "requirement",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something that you must have or do",
+  "cn": "要求",
+  "ex": "One of the job requirement is proficiency in English."
+ },
+ "research (v)": {
+  "word": "research (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to study something to find new facts",
+  "cn": "研究",
+  "ex": "She decided to research the topic thoroughly."
+ },
+ "research (n)": {
+  "word": "research (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "careful study to find new facts",
+  "cn": "研究",
+  "ex": "His research on the subject won an award."
+ },
+ "researcher": {
+  "word": "researcher",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who studies something to find new facts",
+  "cn": "研究員",
+  "ex": "The researcher spent years in the Amazon studying plant life."
+ },
+ "make a response to n": {
+  "word": "make a response to N",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to reply to something",
+  "cn": "對…做回應",
+  "ex": "The president make a response to the recent allegations at a press conference."
+ },
+ "in response to": {
+  "word": "in response to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "as a reply to something",
+  "cn": "作為對...的回應",
+  "ex": "in response to the crisis, the government took immediate action."
+ },
+ "respond to": {
+  "word": "respond to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to reply or react to something",
+  "cn": "回應",
+  "ex": "How did she respond to your question?"
+ },
+ "play a significant role": {
+  "word": "play a significant role",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to be very important in something",
+  "cn": "發揮重要作用",
+  "ex": "Proper nutrition play a significant role in an athlete's performance."
+ },
+ "section (n)": {
+  "word": "section (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "one part of something",
+  "cn": "部分",
+  "ex": "Please read this section of the report for more details."
+ },
+ "sector": {
+  "word": "sector",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a part of the economy or society",
+  "cn": "部門",
+  "ex": "The tech sector has seen rapid growth this year."
+ },
+ "significant": {
+  "word": "significant",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "large or important",
+  "cn": "顯著的",
+  "ex": "There has been a significant increase in sales."
+ },
+ "significance": {
+  "word": "significance",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the importance of something",
+  "cn": "重要性",
+  "ex": "The significance of this discovery cannot be understated."
+ },
+ "be similar to": {
+  "word": "be similar to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "almost the same as something",
+  "cn": "與...相似",
+  "ex": "Her style be similar to that of a famous painter."
+ },
+ "similarly": {
+  "word": "similarly",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in the same way",
+  "cn": "同樣地",
+  "ex": "He's an expert in mathematics, and similarly, she excels in physics."
+ },
+ "source": {
+  "word": "source",
+  "pos": "n.",
+  "cat": "n",
+  "en": "where something comes from",
+  "cn": "來源",
+  "ex": "The river is the main source of water for the town."
+ },
+ "resource": {
+  "word": "resource",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something useful, like water, oil or money",
+  "cn": "資源",
+  "ex": "The country has abundant natural resource."
+ },
+ "specific": {
+  "word": "specific",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "exact and clear; certain",
+  "cn": "特定的",
+  "ex": "Can you give a more specific example?"
+ },
+ "specifically": {
+  "word": "specifically",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "for one special purpose; clearly",
+  "cn": "具體地",
+  "ex": "He asked specifically for a chocolate cake."
+ },
+ "specify": {
+  "word": "specify",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to say exactly what you want",
+  "cn": "指定",
+  "ex": "Please specify the number of items you want."
+ },
+ "structure": {
+  "word": "structure",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the way the parts of something are put together",
+  "cn": "結構",
+  "ex": "The structure of the building is sound."
+ },
+ "structural": {
+  "word": "structural",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "about the structure of something",
+  "cn": "結構的",
+  "ex": "There are some structural issues with the bridge."
+ },
+ "structured": {
+  "word": "structured",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "well organized; planned in parts",
+  "cn": "有結構的",
+  "ex": "The course is well-structured."
+ },
+ "theory": {
+  "word": "theory",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an idea that explains why something happens",
+  "cn": "理論",
+  "ex": "The scientist proposed a new theory on the origin of the universe."
+ },
+ "theoretical": {
+  "word": "theoretical",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "based on ideas, not practice",
+  "cn": "理論的",
+  "ex": "His approach is more theoretical than practical."
+ },
+ "vary": {
+  "word": "vary",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to change or be different",
+  "cn": "變化",
+  "ex": "Prices can vary depending on the season."
+ },
+ "various": {
+  "word": "various",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "many different kinds of",
+  "cn": "各種各樣的",
+  "ex": "The exhibition showcased various types of artwork."
+ },
+ "varied": {
+  "word": "varied",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "including many different kinds",
+  "cn": "多種多樣的",
+  "ex": "The menu was varied and offered something for everyone."
+ },
+ "a variety of": {
+  "word": "a variety of",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "many different kinds of",
+  "cn": "各種各樣的",
+  "ex": "The shop sells a variety of products."
+ },
+ "variable (n)": {
+  "word": "variable (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something that can change",
+  "cn": "變數",
+  "ex": "There are too many variable to predict the outcome accurately."
+ },
+ "intricate": {
+  "word": "intricate",
+  "pos": "(adj.)",
+  "cat": "adj",
+  "en": "having many small parts and details",
+  "cn": "錯綜複雜的",
+  "ex": "The artist drew an intricate design on the paper."
+ },
+ "proficient": {
+  "word": "proficient",
+  "pos": "(adj.)",
+  "cat": "adj",
+  "en": "skilled and good at something",
+  "cn": "熟練的",
+  "ex": "She is proficient in both English and Japanese."
+ },
+ "proficiency": {
+  "word": "proficiency",
+  "pos": "(n.)",
+  "cat": "n",
+  "en": "a high level of skill in something",
+  "cn": "熟練程度",
+  "ex": "He showed his proficiency in playing the piano."
+ },
+ "occur__2": {
+  "word": "occur",
+  "pos": "(v.)",
+  "cat": "v",
+  "en": "to happen",
+  "cn": "發生",
+  "ex": "Many accidents occur on this road."
+ },
+ "occurrence__2": {
+  "word": "occurrence",
+  "pos": "(n.)",
+  "cat": "n",
+  "en": "something that happens",
+  "cn": "事件；發生",
+  "ex": "The occurrence of the storm surprised everyone."
+ },
+ "counterfeit": {
+  "word": "counterfeit",
+  "pos": "(adj.)",
+  "cat": "adj",
+  "en": "made to look real to trick people; fake",
+  "cn": "偽造的",
+  "ex": "The police found many counterfeit bills in the shop."
+ }
 };
 
 const QUESTION_POOL = [
-  [
-    "analyze",
-    "After examining the data, he needs to __________ the results for trends.",
-    "在檢查資料後，他需要分析趨勢結果。",
-    [
-      "examining",
-      "needs",
-      "results"
-    ]
-  ],
-  [
-    "analysis",
-    "His __________ of the novel was insightful and thorough.",
-    "他對小說的分析既有洞見又全面。",
-    [
-      "novel",
-      "insightful",
-      "thorough"
-    ]
-  ],
-  [
-    "analytical",
-    "She has an __________ mind, always breaking problems down.",
-    "她有分析的頭腦，總是分解問題。",
-    [
-      "always",
-      "breaking",
-      "problems"
-    ]
-  ],
-  [
-    "approach (v) a taslmission",
-    "As the deadline neared, he began to __________ the task with more urgency.",
-    "隨著截止日期的臨近，他開始更緊迫地處理這項任務。",
-    [
-      "deadline",
-      "neared",
-      "began"
-    ]
-  ],
-  [
-    "approach (n)",
-    "The new __________ to teaching has received mixed feedback.",
-    "新的教學方法收到了不同的回饋。",
-    [
-      "teaching",
-      "received",
-      "mixed"
-    ]
-  ],
-  [
-    "contract",
-    "After lengthy negotiations, the two companies finally signed a __________.",
-    "經過冗長的談判，這兩家公司終於簽署了一份合約。",
-    [
-      "lengthy",
-      "negotiations",
-      "companies"
-    ]
-  ],
-  [
-    "contract__2",
-    "The artist will __________ with a new gallery for her upcoming exhibition.",
-    "藝術家將與一家新畫廊簽訂合約，為她即將到來的展覽做準備。",
-    [
-      "artist",
-      "gallery",
-      "upcoming"
-    ]
-  ],
-  [
-    "area",
-    "The __________ around the river is known for its rich biodiversity.",
-    "河流周圍的區域以其豐富的生物多樣性而著稱。",
-    [
-      "around",
-      "river",
-      "known"
-    ]
-  ],
-  [
-    "assess",
-    "It's important to __________ the risks before making a decision.",
-    "在做決定之前，評估風險非常重要。",
-    [
-      "important",
-      "risks",
-      "making"
-    ]
-  ],
-  [
-    "assessment",
-    "The teacher's __________ of the student's work was fair.",
-    "老師對學生的工作的評估是公正的。",
-    [
-      "teacher's",
-      "student's"
-    ]
-  ],
-  [
-    "assume",
-    "We cannot __________ that everyone agrees with this perspective that gender is binary.",
-    "我們不能假設每個人都同意性別二元論這種觀點。",
-    [
-      "cannot",
-      "everyone",
-      "agrees"
-    ]
-  ],
-  [
-    "assumption",
-    "Under the __________ of constant growth in AI, the company invested heavily in data mining and statistic analysis.",
-    "在AI持續增長的假設下，公司大舉投資在數據挖掘與數據分析。",
-    [
-      "constant",
-      "growth",
-      "company"
-    ]
-  ],
-  [
-    "authorize",
-    "Only the director can __________ such a large expenditure.",
-    "只有總監可以授權這麼大的開支。",
-    [
-      "director",
-      "large",
-      "expenditure"
-    ]
-  ],
-  [
-    "authorized",
-    "This is an __________ biography, written with the subject's input.",
-    "這是一部已授權的傳記，是在當事人的參與下寫的。",
-    [
-      "biography",
-      "written",
-      "subject's"
-    ]
-  ],
-  [
-    "unauthorized",
-    "__________ access to the building is strictly prohibited.",
-    "嚴禁未經授權進入該建築。",
-    [
-      "access",
-      "building",
-      "strictly"
-    ]
-  ],
-  [
-    "authority",
-    "She's an __________ on medieval history.",
-    "她是中世紀歷史的權威。",
-    [
-      "she's",
-      "medieval",
-      "history"
-    ]
-  ],
-  [
-    "the authorities",
-    "__________ __________ have issued a warning about the storm.",
-    "當局已就暴風雨發出警告。",
-    [
-      "issued",
-      "warning",
-      "storm"
-    ]
-  ],
-  [
-    "available",
-    "Are there any tickets __________ for the concert?",
-    "音樂會還有票嗎？",
-    [
-      "there",
-      "tickets",
-      "concert"
-    ]
-  ],
-  [
-    "benefit (v) from",
-    "Many students __________ from extra tutoring.",
-    "許多學生從額外的輔導中受益。",
-    [
-      "students",
-      "extra",
-      "tutoring"
-    ]
-  ],
-  [
-    "benefit",
-    "The extra tutoring __________ many students who struggle to learn a foreign language.",
-    "額外的輔導造福許多在學習外語方面遇到困難的學生。",
-    [
-      "extra",
-      "tutoring",
-      "students"
-    ]
-  ],
-  [
-    "benefit (n)",
-    "The __________ of exercising regularly are numerous.",
-    "定期鍛煉的好處很多。",
-    [
-      "exercising",
-      "regularly",
-      "numerous"
-    ]
-  ],
-  [
-    "beneficial",
-    "It's __________ to take breaks when studying for long periods.",
-    "長時間學習時，休息是有益的。",
-    [
-      "breaks",
-      "studying",
-      "periods"
-    ]
-  ],
-  [
-    "concept",
-    "The __________ of freedom varies from culture to culture.",
-    "自由的概念因文化而異。",
-    [
-      "freedom",
-      "varies",
-      "culture"
-    ]
-  ],
-  [
-    "consist of",
-    "The team __________ __________ experts from different fields.",
-    "該團隊由來自不同領域的專家組成。",
-    [
-      "experts",
-      "different",
-      "fields"
-    ]
-  ],
-  [
-    "consistent",
-    "Her performance has been __________ throughout the year.",
-    "她的表現在整個年度都是一致的。",
-    [
-      "performance",
-      "throughout"
-    ]
-  ],
-  [
-    "consistency",
-    "There's a lack of __________ in his arguments.",
-    "他的論點缺乏一致性。",
-    [
-      "there's",
-      "arguments"
-    ]
-  ],
-  [
-    "constitution",
-    "The country's __________ guarantees freedom of speech.",
-    "該國的憲法保障言論自由。",
-    [
-      "country's",
-      "guarantees",
-      "freedom"
-    ]
-  ],
-  [
-    "constitutional",
-    "This law may be a __________ violation.",
-    "這項法律可能違反憲法。",
-    [
-      "violation"
-    ]
-  ],
-  [
-    "context",
-    "In this __________, the word has a different meaning.",
-    "在這個上下文中，這個詞有不同的意思。",
-    [
-      "different",
-      "meaning"
-    ]
-  ],
-  [
-    "contextual",
-    "__________ information is essential for understanding the statement.",
-    "與上下文相關的資訊對於理解聲明至關重要。",
-    [
-      "information",
-      "essential",
-      "understanding"
-    ]
-  ],
-  [
-    "contract__3",
-    "They signed a __________ for the sale of the house.",
-    "他們簽了一個出售房子的合同。",
-    [
-      "signed",
-      "house"
-    ]
-  ],
-  [
-    "create",
-    "Artists __________ works that reflect their emotions and ideas.",
-    "藝術家創建反映他們的情感和想法的作品。",
-    [
-      "artists",
-      "works",
-      "reflect"
-    ]
-  ],
-  [
-    "creation",
-    "The sculpture is this world-renowned artist's latest __________.",
-    "這座雕塑是這位世界知名藝術家的最新創作。",
-    [
-      "sculpture",
-      "world-renowned",
-      "artist's"
-    ]
-  ],
-  [
-    "creature",
-    "The forest is home to many unique __________.",
-    "森林是許多獨特生物的家。",
-    [
-      "forest",
-      "unique"
-    ]
-  ],
-  [
-    "creative",
-    "She's a very __________ designer with innovative concepts.",
-    "她是一個非常有創造力的設計師，有很創新的概念。",
-    [
-      "she's",
-      "designer",
-      "innovative"
-    ]
-  ],
-  [
-    "creativity",
-    "Innovation requires __________.",
-    "創新需要創造力。",
-    [
-      "innovation",
-      "requires"
-    ]
-  ],
-  [
-    "data",
-    "The __________ collected will be used for further research.",
-    "收集的資料將用於進一步的研究。",
-    [
-      "collected",
-      "further",
-      "research"
-    ]
-  ],
-  [
-    "define",
-    "How do you __________ success?",
-    "你如何定義成功？",
-    [
-      "success"
-    ]
-  ],
-  [
-    "definition",
-    "The dictionary provides a clear __________ of each word.",
-    "字典為每個詞提供了清晰的定義。",
-    [
-      "dictionary",
-      "provides",
-      "clear"
-    ]
-  ],
-  [
-    "derive fromoriginate from",
-    "The word \"piano\" __________ from the Italian language.",
-    "“鋼琴”一詞來源於義大利語。",
-    [
-      "piano",
-      "italian",
-      "language"
-    ]
-  ],
-  [
-    "be derived from",
-    "This oil __________ plants.",
-    "這種油是從植物中提取的。",
-    [
-      "plants"
-    ]
-  ],
-  [
-    "distribute",
-    "The organization will __________ food to those in need.",
-    "該組織將向有需要的人分發食物。",
-    [
-      "organization"
-    ]
-  ],
-  [
-    "distribution",
-    "The __________ of resources is a critical issue.",
-    "資源的分配是一個關鍵問題。",
-    [
-      "resources",
-      "critical",
-      "issue"
-    ]
-  ],
-  [
-    "economy",
-    "The global __________ has been affected by the pandemic.",
-    "全球經濟受到了大流行的影響。",
-    [
-      "global",
-      "affected",
-      "pandemic"
-    ]
-  ],
-  [
-    "economic",
-    "The __________ situation in the country is improving.",
-    "該國的經濟形勢正在改善。",
-    [
-      "situation",
-      "country",
-      "improving"
-    ]
-  ],
-  [
-    "economical",
-    "It's more __________ to buy groceries in bulk.",
-    "批量購買雜貨更為省錢。",
-    [
-      "groceries"
-    ]
-  ],
-  [
-    "economics",
-    "He's studying __________ at the university.",
-    "他在大學學習經濟學。",
-    [
-      "studying",
-      "university"
-    ]
-  ],
-  [
-    "environment",
-    "Protecting the __________ should be a global priority.",
-    "保護環境應該是全球的優先事項。",
-    [
-      "protecting",
-      "global",
-      "priority"
-    ]
-  ],
-  [
-    "establish",
-    "They hope to __________ a new school in the area.",
-    "他們希望在該地區建立一所新學校。",
-    [
-      "school"
-    ]
-  ],
-  [
-    "established",
-    "The museum is an __________ institution in the city.",
-    "該博物館是城市的一個知名的機構。",
-    [
-      "museum",
-      "institution"
-    ]
-  ],
-  [
-    "establishment",
-    "The __________ of new parks benefits the community.",
-    "新公園的建立對社區有益。",
-    [
-      "parks",
-      "benefits",
-      "community"
-    ]
-  ],
-  [
-    "estimate (v)",
-    "We need to __________ the cost of the project.",
-    "我們需要估計專案的成本。",
-    [
-      "project"
-    ]
-  ],
-  [
-    "estimated (adj.)",
-    "The __________ arrival time is 5 pm.",
-    "估計的到達時間是下午5點。",
-    [
-      "arrival"
-    ]
-  ],
-  [
-    "it is estimated that",
-    "__________ over 1,000 people attended the event.",
-    "據估計有超過1000人參加了這個活動。",
-    [
-      "people",
-      "attended",
-      "event"
-    ]
-  ],
-  [
-    "evidence",
-    "The detective searched for __________ at the crime scene.",
-    "偵探在犯罪現場尋找證據。",
-    [
-      "detective",
-      "searched",
-      "crime"
-    ]
-  ],
-  [
-    "evident",
-    "It was __________ that she was tired after the trip.",
-    "她旅行後很累是明顯的",
-    [
-      "tired"
-    ]
-  ],
-  [
-    "export",
-    "The country plans to __________ more agricultural products.",
-    "該國計畫出口更多的農產品。",
-    [
-      "country",
-      "plans",
-      "agricultural"
-    ]
-  ],
-  [
-    "exported",
-    "The __________ goods reached their destination safely.",
-    "出口的貨物安全到達目的地。",
-    [
-      "goods",
-      "reached",
-      "destination"
-    ]
-  ],
-  [
-    "import",
-    "They __________ electronics from several Asian countries.",
-    "他們從幾個亞洲國家進口電子產品。",
-    [
-      "electronics",
-      "several",
-      "asian"
-    ]
-  ],
-  [
-    "imported",
-    "She loves drinking __________ wines from Europe.",
-    "她喜歡喝從歐洲進口的葡萄酒。",
-    [
-      "loves",
-      "drinking",
-      "wines"
-    ]
-  ],
-  [
-    "factor",
-    "There are several __________ that contributed to the success.",
-    "有幾個因素促成了這次的成功。",
-    [
-      "there",
-      "several",
-      "contributed"
-    ]
-  ],
-  [
-    "finance",
-    "He works in the field of __________.",
-    "他在財務領域工作。",
-    [
-      "works",
-      "field"
-    ]
-  ],
-  [
-    "financial",
-    "The company faced __________ difficulties.",
-    "該公司面臨財務困難。",
-    [
-      "company",
-      "faced",
-      "difficulties"
-    ]
-  ],
-  [
-    "formula",
-    "The scientist is working on a new chemical __________.",
-    "科學家正在研究新的化學公式。",
-    [
-      "scientist",
-      "working",
-      "chemical"
-    ]
-  ],
-  [
-    "function",
-    "The __________ of the heart is to pump blood.",
-    "心臟的功能是泵血。",
-    [
-      "heart",
-      "blood"
-    ]
-  ],
-  [
-    "functional",
-    "This tool is both decorative and __________.",
-    "這個工具既有裝飾性又有功能性。",
-    [
-      "decorative"
-    ]
-  ],
-  [
-    "identify",
-    "She was able to __________ the thief from a lineup.",
-    "她能夠從一群人中識別出小偷。",
-    [
-      "thief",
-      "lineup"
-    ]
-  ],
-  [
-    "identified",
-    "The __________ suspect was taken into custody.",
-    "被識別的嫌疑犯被拘留。",
-    [
-      "suspect",
-      "taken",
-      "custody"
-    ]
-  ],
-  [
-    "identity",
-    "He struggles with his cultural __________.",
-    "他為自己的文化身份感到困惑。",
-    [
-      "struggles",
-      "cultural"
-    ]
-  ],
-  [
-    "identification",
-    "Please show your __________ at the checkpoint.",
-    "請在檢查點出示您的身份證明。",
-    [
-      "please",
-      "checkpoint"
-    ]
-  ],
-  [
-    "income",
-    "His annual __________ has increased this year.",
-    "他今年的年收入增加了。",
-    [
-      "annual",
-      "increased"
-    ]
-  ],
-  [
-    "indicate",
-    "The signs __________ the way to the emergency exit.",
-    "標誌指示通往緊急出口的路。",
-    [
-      "signs",
-      "emergency"
-    ]
-  ],
-  [
-    "indication",
-    "The forecast gives an __________ of rain tomorrow.",
-    "天氣預報顯示明天有雨的跡象。",
-    [
-      "forecast",
-      "gives",
-      "tomorrow"
-    ]
-  ],
-  [
-    "individual (n)",
-    "Each __________ has their own set of beliefs.",
-    "每個個體都有自己的信仰體系。",
-    [
-      "beliefs"
-    ]
-  ],
-  [
-    "individual (adj)",
-    "They addressed __________ concerns during the meeting.",
-    "他們在會議上解決了個別的關注點。",
-    [
-      "addressed",
-      "concerns",
-      "meeting"
-    ]
-  ],
-  [
-    "interpret",
-    "The role of the interpreter is to __________ the speaker's words.",
-    "口譯員的角色是解釋說話者的話。",
-    [
-      "interpreter",
-      "speaker's",
-      "words"
-    ]
-  ],
-  [
-    "interpret__2",
-    "She tried to __________ the poem for the class.",
-    "她試著為全班詮釋這首詩。",
-    [
-      "tried",
-      "class"
-    ]
-  ],
-  [
-    "interpretation",
-    "She did the __________ during the meeting.",
-    "她在會議中進行了口譯",
-    [
-      "meeting"
-    ]
-  ],
-  [
-    "interpretation__2",
-    "His __________ of the painting was quite original.",
-    "他對這幅畫的解釋非常獨特。",
-    [
-      "painting",
-      "quite",
-      "original"
-    ]
-  ],
-  [
-    "involve",
-    "The project __________ a lot of time and resources.",
-    "該專案涉及大量時間和資源。",
-    [
-      "project",
-      "resources"
-    ]
-  ],
-  [
-    "be involved in",
-    "She is __________ various charitable activities.",
-    "她參與了各種慈善活動。",
-    [
-      "various",
-      "charitable",
-      "activities"
-    ]
-  ],
-  [
-    "issue (v)",
-    "They plan to __________ a new edition of the book.",
-    "他們計畫發行這本書的新版本。",
-    [
-      "edition"
-    ]
-  ],
-  [
-    "issue (n)",
-    "The main __________ discussed was the budget.",
-    "討論的主要問題是預算。",
-    [
-      "discussed",
-      "budget"
-    ]
-  ],
-  [
-    "labor (n)",
-    "Manual __________ is highly valued in some professions.",
-    "在某些職業中，手工勞動被高度重視。",
-    [
-      "manual",
-      "highly",
-      "valued"
-    ]
-  ],
-  [
-    "laborer",
-    "The __________ worked long hours under the sun.",
-    "勞工在太陽下工作了很長時間。",
-    [
-      "worked",
-      "hours"
-    ]
-  ],
-  [
-    "legal",
-    "It's not __________ to park here. It's prohibited.",
-    "在這裡停車是不合法的。這是禁止的",
-    [
-      "prohibited"
-    ]
-  ],
-  [
-    "illegal",
-    "Selling counterfeit goods is __________. People  with violation of the regulation will be sentenced to 3 years of jail",
-    "出售假冒商品是非法的。觸犯該法規的人會被判三年徒刑",
-    [
-      "selling",
-      "counterfeit",
-      "goods"
-    ]
-  ],
-  [
-    "legislation",
-    "The new __________ aims to protect the environment by illegalizing proaching endangered species.",
-    "新的立法旨在保護環境，藉由使盜獵瀕臨物種非法化。",
-    [
-      "protect",
-      "environment",
-      "illegalizing"
-    ]
-  ],
-  [
-    "legislator",
-    "The __________ proposed a bill to support local businesses.",
-    "立法者提出了一項支持本地企業的法案。",
-    [
-      "proposed",
-      "support",
-      "local"
-    ]
-  ],
-  [
-    "major (adj)",
-    "The museum underwent a __________ renovation.",
-    "博物館經歷了一次主要的翻新。",
-    [
-      "museum",
-      "underwent",
-      "renovation"
-    ]
-  ],
-  [
-    "major in",
-    "She decided to __________ biology.",
-    "她決定主修生物學。",
-    [
-      "decided",
-      "biology"
-    ]
-  ],
-  [
-    "method",
-    "They adopted a new __________ to solve the problem.",
-    "他們採用了一種新方法來解決這個問題。",
-    [
-      "adopted",
-      "solve",
-      "problem"
-    ]
-  ],
-  [
-    "occur",
-    "Accidents can __________ if precautions are not taken.",
-    "如果不採取預防措施，可能會發生事故。",
-    [
-      "accidents",
-      "precautions",
-      "taken"
-    ]
-  ],
-  [
-    "occurrence",
-    "The sudden __________ left everyone in shock.",
-    "突然的事件讓每個人都震驚。",
-    [
-      "sudden",
-      "everyone",
-      "shock"
-    ]
-  ],
-  [
-    "percent",
-    "Only ten __________ of the applicants passed the exam.",
-    "只有十分之一的申請人通過了考試。",
-    [
-      "applicants",
-      "passed"
-    ]
-  ],
-  [
-    "percentage",
-    "A large __________ of the budget is allocated for research.",
-    "大部分預算分配給了研究。",
-    [
-      "large",
-      "budget",
-      "allocated"
-    ]
-  ],
-  [
-    "period (n)",
-    "The Renaissance was a significant __________ in European history.",
-    "文藝復興是歐洲歷史上的一個重要時期。",
-    [
-      "renaissance",
-      "significant",
-      "european"
-    ]
-  ],
-  [
-    "policy",
-    "The company's new __________ allows remote work.",
-    "公司的新政策允許遠端工作。",
-    [
-      "company's",
-      "allows",
-      "remote"
-    ]
-  ],
-  [
-    "principle",
-    "He lives by the __________ of honesty.",
-    "他按照誠實的原則生活。",
-    [
-      "lives",
-      "honesty"
-    ]
-  ],
-  [
-    "procedure",
-    "The medical __________ is complex.",
-    "醫療程式很複雜。",
-    [
-      "medical",
-      "complex"
-    ]
-  ],
-  [
-    "process",
-    "The __________ of making wine is intricate.",
-    "製作葡萄酒的過程很複雜。",
-    [
-      "making",
-      "intricate"
-    ]
-  ],
-  [
-    "require",
-    "This task will __________ your full attention.",
-    "這項任務需要你的全部注意力。",
-    [
-      "attention"
-    ]
-  ],
-  [
-    "required",
-    "All the __________ documents have been submitted.",
-    "所有所需的檔都已提交。",
-    [
-      "documents",
-      "submitted"
-    ]
-  ],
-  [
-    "requirement",
-    "One of the job __________ is proficiency in English.",
-    "工作要求之一是精通英語。",
-    [
-      "proficiency",
-      "english"
-    ]
-  ],
-  [
-    "research (v)",
-    "She decided to __________ the topic thoroughly.",
-    "她決定徹底研究這個話題。",
-    [
-      "decided",
-      "topic",
-      "thoroughly"
-    ]
-  ],
-  [
-    "research (n)",
-    "His __________ on the subject won an award.",
-    "他對該主題的研究獲得了獎項。",
-    [
-      "subject",
-      "award"
-    ]
-  ],
-  [
-    "researcher",
-    "The __________ spent years in the Amazon studying plant life.",
-    "研究員在亞馬遜研究植物生活多年。",
-    [
-      "spent",
-      "years",
-      "amazon"
-    ]
-  ],
-  [
-    "make a response to n",
-    "The president __________ a __________ __________ the recent allegations.",
-    "總統對最近的指控做出了回應。",
-    [
-      "president",
-      "recent",
-      "allegations"
-    ]
-  ],
-  [
-    "in response to",
-    "__________ __________ __________ the crisis, the government took immediate action.",
-    "作為對危機的回應，政府採取了立即行動。",
-    [
-      "crisis",
-      "government",
-      "immediate"
-    ]
-  ],
-  [
-    "respond to",
-    "How did she __________ __________ your question?",
-    "她如何回應你的問題？",
-    [
-      "question"
-    ]
-  ],
-  [
-    "play a significant role",
-    "Proper nutrition __________ a __________ __________ in an athlete's performance.",
-    "適當的營養在運動員的表現中發揮重要作用。",
-    [
-      "proper",
-      "nutrition",
-      "athlete's"
-    ]
-  ],
-  [
-    "section (n)",
-    "Please read this __________ of the report for more details.",
-    "請閱讀報告的這一部分以獲取更多詳細資訊。",
-    [
-      "please",
-      "report",
-      "details"
-    ]
-  ],
-  [
-    "sector",
-    "The tech __________ has seen rapid growth this year.",
-    "今年，技術部門經歷了快速增長。",
-    [
-      "rapid",
-      "growth"
-    ]
-  ],
-  [
-    "significant",
-    "There has been a __________ increase in sales.",
-    "銷售額有了顯著增長。",
-    [
-      "there",
-      "increase",
-      "sales"
-    ]
-  ],
-  [
-    "significance",
-    "The __________ of this discovery cannot be understated.",
-    "這一發現的重要性不可低估。",
-    [
-      "discovery",
-      "cannot",
-      "understated"
-    ]
-  ],
-  [
-    "be similar to",
-    "Her style is __________ __________ that of a famous painter.",
-    "她的風格與著名畫家相似。",
-    [
-      "style",
-      "famous",
-      "painter"
-    ]
-  ],
-  [
-    "similarly",
-    "He's an expert in mathematics, and __________, she excels in physics.",
-    "他是數學專家，同樣地，她擅長物理。",
-    [
-      "expert",
-      "mathematics",
-      "excels"
-    ]
-  ],
-  [
-    "source",
-    "The river is the main __________ of water for the town.",
-    "河流是小鎮的主要水源。",
-    [
-      "river",
-      "water"
-    ]
-  ],
-  [
-    "resource",
-    "The country has abundant natural __________.",
-    "該國擁有豐富的自然資源。",
-    [
-      "country",
-      "abundant",
-      "natural"
-    ]
-  ],
-  [
-    "specific",
-    "Can you give a more __________ example?",
-    "你能給一個更具體的例子嗎？",
-    [
-      "example"
-    ]
-  ],
-  [
-    "specifically",
-    "He asked __________ for a chocolate cake.",
-    "他具體要求一個巧克力蛋糕。",
-    [
-      "asked",
-      "chocolate"
-    ]
-  ],
-  [
-    "specify",
-    "Please __________ the number of items you want.",
-    "請指定您想要的物品數量。",
-    [
-      "please",
-      "number",
-      "items"
-    ]
-  ],
-  [
-    "structure",
-    "The __________ of the building is sound.",
-    "建築的結構是穩固的。",
-    [
-      "building",
-      "sound"
-    ]
-  ],
-  [
-    "structural",
-    "There are some __________ issues with the bridge.",
-    "這座橋有一些結構問題。",
-    [
-      "there",
-      "issues",
-      "bridge"
-    ]
-  ],
-  [
-    "structured",
-    "The course is well-__________.",
-    "課程結構良好。",
-    [
-      "course",
-      "well-"
-    ]
-  ],
-  [
-    "theory",
-    "The scientist proposed a new __________ on the origin of the universe.",
-    "科學家提出了一個關於宇宙起源的新理論。",
-    [
-      "scientist",
-      "proposed",
-      "origin"
-    ]
-  ],
-  [
-    "theoretical",
-    "His approach is more __________ than practical.",
-    "他的方法更加理論化，而不是實際的。",
-    [
-      "approach",
-      "practical"
-    ]
-  ],
-  [
-    "vary",
-    "Prices can __________ depending on the season.",
-    "價格可能會根據季節變化。",
-    [
-      "prices",
-      "depending",
-      "season"
-    ]
-  ],
-  [
-    "various",
-    "The exhibition showcased __________ types of artwork.",
-    "展覽展示了各種各樣的藝術品。",
-    [
-      "exhibition",
-      "showcased",
-      "types"
-    ]
-  ],
-  [
-    "varied",
-    "The menu was __________ and offered something for everyone.",
-    "菜單多種多樣，適合每個人。",
-    [
-      "offered",
-      "something",
-      "everyone"
-    ]
-  ],
-  [
-    "a variety of",
-    "The shop sells __________ __________ __________ products.",
-    "商店出售各種各樣的產品。",
-    [
-      "sells",
-      "products"
-    ]
-  ],
-  [
-    "variable (n)",
-    "There are too many __________ to predict the outcome accurately.",
-    "有太多的變數無法準確預測結果。",
-    [
-      "there",
-      "predict",
-      "outcome"
-    ]
-  ],
-  [
-    "intricate",
-    "The artist drew an __________ design on the paper.",
-    "那位藝術家在紙上畫出錯綜複雜的圖案。",
-    [
-      "artist",
-      "design",
-      "paper"
-    ]
-  ],
-  [
-    "proficient",
-    "She is __________ in both English and Japanese.",
-    "她在英語和日語方面都很熟練。",
-    [
-      "english",
-      "japanese"
-    ]
-  ],
-  [
-    "proficiency",
-    "He showed his __________ in playing the piano.",
-    "他展現了他在彈鋼琴方面的熟練程度。",
-    [
-      "showed",
-      "playing",
-      "piano"
-    ]
-  ],
-  [
-    "occur__2",
-    "Many accidents __________ on this road.",
-    "在這條路上發生了許多事故。",
-    [
-      "accidents"
-    ]
-  ],
-  [
-    "occurrence__2",
-    "The __________ of the storm surprised everyone.",
-    "這場暴風雨的發生讓大家都很驚訝。",
-    [
-      "storm",
-      "surprised",
-      "everyone"
-    ]
-  ],
-  [
-    "counterfeit",
-    "The police found many __________ bills in the shop.",
-    "警方在商店裡發現了許多偽造的鈔票。",
-    [
-      "police",
-      "found",
-      "bills"
-    ]
-  ]
+ [
+  "analyze",
+  "After examining the data, he needs to __________ the results for trends.",
+  "在檢查資料後，他需要分析趨勢結果。",
+  []
+ ],
+ [
+  "analysis",
+  "His __________ of the novel was insightful and thorough.",
+  "他對小說的分析既有洞見又全面。",
+  []
+ ],
+ [
+  "analytical",
+  "She has an __________ mind, always breaking problems down.",
+  "她有分析的頭腦，總是分解問題。",
+  []
+ ],
+ [
+  "approach (v) a taslmission",
+  "As the deadline neared, he began to __________ with more urgency.",
+  "隨著截止日期的臨近，他開始更緊迫地處理這項任務。",
+  []
+ ],
+ [
+  "approach (n)",
+  "The new __________ to teaching has received mixed feedback.",
+  "新的教學方法收到了不同的回饋。",
+  []
+ ],
+ [
+  "contract",
+  "After lengthy negotiations, the two companies finally signed a __________.",
+  "經過冗長的談判，這兩家公司終於簽署了一份合約。",
+  []
+ ],
+ [
+  "contract__2",
+  "The artist will __________ with a new gallery for her upcoming exhibition.",
+  "藝術家將與一家新畫廊簽訂合約，為她即將到來的展覽做準備。",
+  []
+ ],
+ [
+  "area",
+  "The __________ around the river is known for its rich biodiversity.",
+  "河流周圍的區域以其豐富的生物多樣性而著稱。",
+  []
+ ],
+ [
+  "assess",
+  "It's important to __________ the risks before making a decision.",
+  "在做決定之前，評估風險非常重要。",
+  []
+ ],
+ [
+  "assessment",
+  "The teacher's __________ of the student's work was fair.",
+  "老師對學生的工作的評估是公正的。",
+  []
+ ],
+ [
+  "assume",
+  "We cannot __________ that everyone agrees with this perspective that gender is binary.",
+  "我們不能假設每個人都同意性別二元論這種觀點。",
+  []
+ ],
+ [
+  "assumption",
+  "Under the __________ of constant growth in AI, the company invested heavily in data mining and statistic analysis.",
+  "在AI持續增長的假設下，公司大舉投資在數據挖掘與數據分析。",
+  []
+ ],
+ [
+  "authorize",
+  "Only the director can __________ such a large expenditure.",
+  "只有總監可以授權這麼大的開支。",
+  []
+ ],
+ [
+  "authorized",
+  "This is an __________ biography, written with the subject's input.",
+  "這是一部已授權的傳記，是在當事人的參與下寫的。",
+  []
+ ],
+ [
+  "unauthorized",
+  "__________ access to the building is strictly prohibited.",
+  "嚴禁未經授權進入該建築。",
+  []
+ ],
+ [
+  "authority",
+  "She's an __________ on medieval history.",
+  "她是中世紀歷史的權威。",
+  []
+ ],
+ [
+  "the authorities",
+  "__________ have issued a warning about the storm.",
+  "當局已就暴風雨發出警告。",
+  []
+ ],
+ [
+  "available",
+  "Are there any tickets __________ for the concert?",
+  "音樂會還有票嗎？",
+  []
+ ],
+ [
+  "benefit (v) from",
+  "Many students __________ extra tutoring.",
+  "許多學生從額外的輔導中受益。",
+  []
+ ],
+ [
+  "benefit",
+  "The extra tutoring __________ many students who struggle to learn a foreign language.",
+  "額外的輔導造福許多在學習外語方面遇到困難的學生。",
+  []
+ ],
+ [
+  "benefit (n)",
+  "The __________ of exercising regularly are numerous.",
+  "定期鍛煉的好處很多。",
+  []
+ ],
+ [
+  "beneficial",
+  "It's __________ to take breaks when studying for long periods.",
+  "長時間學習時，休息是有益的。",
+  []
+ ],
+ [
+  "concept",
+  "The __________ of freedom varies from culture to culture.",
+  "自由的概念因文化而異。",
+  []
+ ],
+ [
+  "consist of",
+  "The team __________ experts from different fields.",
+  "該團隊由來自不同領域的專家組成。",
+  []
+ ],
+ [
+  "consistent",
+  "Her performance has been __________ throughout the year.",
+  "她的表現在整個年度都是一致的。",
+  []
+ ],
+ [
+  "consistency",
+  "There's a lack of __________ in his arguments.",
+  "他的論點缺乏一致性。",
+  []
+ ],
+ [
+  "constitution",
+  "The country's __________ guarantees freedom of speech.",
+  "該國的憲法保障言論自由。",
+  []
+ ],
+ [
+  "constitutional",
+  "This law may be a __________ violation.",
+  "這項法律可能違反憲法。",
+  []
+ ],
+ [
+  "context",
+  "In this __________, the word has a different meaning.",
+  "在這個上下文中，這個詞有不同的意思。",
+  []
+ ],
+ [
+  "contextual",
+  "__________ information is essential for understanding the statement.",
+  "與上下文相關的資訊對於理解聲明至關重要。",
+  []
+ ],
+ [
+  "contract__3",
+  "They signed a __________ for the sale of the house.",
+  "他們簽了一個出售房子的合同。",
+  []
+ ],
+ [
+  "create",
+  "Artists __________ works that reflect their emotions and ideas.",
+  "藝術家創建反映他們的情感和想法的作品。",
+  []
+ ],
+ [
+  "creation",
+  "The sculpture is this world-renowned artist's latest __________.",
+  "這座雕塑是這位世界知名藝術家的最新創作。",
+  []
+ ],
+ [
+  "creature",
+  "The forest is home to many unique __________.",
+  "森林是許多獨特生物的家。",
+  []
+ ],
+ [
+  "creative",
+  "She's a very __________ designer with innovative concepts.",
+  "她是一個非常有創造力的設計師，有很創新的概念。",
+  []
+ ],
+ [
+  "creativity",
+  "Innovation in art and design requires __________ and imagination.",
+  "藝術與設計的創新需要創造力與想像力。",
+  []
+ ],
+ [
+  "data",
+  "The __________ collected will be used for further research.",
+  "收集的資料將用於進一步的研究。",
+  []
+ ],
+ [
+  "define",
+  "How do you __________ success?",
+  "你如何定義成功？",
+  []
+ ],
+ [
+  "definition",
+  "The dictionary provides a clear __________ of each word.",
+  "字典為每個詞提供了清晰的定義。",
+  []
+ ],
+ [
+  "derive fromoriginate from",
+  "The word \"piano\" __________ the Italian language.",
+  "“鋼琴”一詞來源於義大利語。",
+  []
+ ],
+ [
+  "be derived from",
+  "This cooking oil __________ plants such as olives and sunflowers.",
+  "這種食用油萃取自橄欖和葵花等植物。",
+  []
+ ],
+ [
+  "distribute",
+  "The organization will __________ food to those in need.",
+  "該組織將向有需要的人分發食物。",
+  []
+ ],
+ [
+  "distribution",
+  "The __________ of resources is a critical issue.",
+  "資源的分配是一個關鍵問題。",
+  []
+ ],
+ [
+  "economy",
+  "The global __________ has been affected by the pandemic.",
+  "全球經濟受到了大流行的影響。",
+  []
+ ],
+ [
+  "economic",
+  "The __________ situation in the country is improving.",
+  "該國的經濟形勢正在改善。",
+  []
+ ],
+ [
+  "economical",
+  "It's more __________ to buy groceries in bulk.",
+  "批量購買雜貨更為省錢。",
+  []
+ ],
+ [
+  "economics",
+  "He's studying __________ at the university.",
+  "他在大學學習經濟學。",
+  []
+ ],
+ [
+  "environment",
+  "Protecting the __________ should be a global priority.",
+  "保護環境應該是全球的優先事項。",
+  []
+ ],
+ [
+  "establish",
+  "They hope to __________ a new school in the area.",
+  "他們希望在該地區建立一所新學校。",
+  []
+ ],
+ [
+  "established",
+  "The museum is an __________ institution in the city.",
+  "該博物館是城市的一個知名的機構。",
+  []
+ ],
+ [
+  "establishment",
+  "The __________ of new parks benefits the community.",
+  "新公園的建立對社區有益。",
+  []
+ ],
+ [
+  "estimate (v)",
+  "We need to __________ the cost of the project.",
+  "我們需要估計專案的成本。",
+  []
+ ],
+ [
+  "estimated (adj.)",
+  "The __________ arrival time is 5 pm.",
+  "估計的到達時間是下午5點。",
+  []
+ ],
+ [
+  "it is estimated that",
+  "__________ over 1,000 people attended the event.",
+  "據估計有超過1000人參加了這個活動。",
+  []
+ ],
+ [
+  "evidence",
+  "The detective searched for __________ at the crime scene.",
+  "偵探在犯罪現場尋找證據。",
+  []
+ ],
+ [
+  "evident",
+  "It was __________ that she was tired after the trip.",
+  "她旅行後很累是明顯的",
+  []
+ ],
+ [
+  "export",
+  "The country plans to __________ more agricultural products.",
+  "該國計畫出口更多的農產品。",
+  []
+ ],
+ [
+  "exported",
+  "The __________ goods reached their destination safely.",
+  "出口的貨物安全到達目的地。",
+  []
+ ],
+ [
+  "import",
+  "They __________ electronics from several Asian countries.",
+  "他們從幾個亞洲國家進口電子產品。",
+  []
+ ],
+ [
+  "imported",
+  "She loves drinking __________ wines from Europe.",
+  "她喜歡喝從歐洲進口的葡萄酒。",
+  []
+ ],
+ [
+  "factor",
+  "There are several __________ that contributed to the success.",
+  "有幾個因素促成了這次的成功。",
+  []
+ ],
+ [
+  "finance",
+  "He works in the field of __________.",
+  "他在財務領域工作。",
+  []
+ ],
+ [
+  "financial",
+  "The company faced __________ difficulties.",
+  "該公司面臨財務困難。",
+  []
+ ],
+ [
+  "formula",
+  "The scientist is working on a new chemical __________.",
+  "科學家正在研究新的化學公式。",
+  []
+ ],
+ [
+  "function",
+  "The __________ of the heart is to pump blood.",
+  "心臟的功能是泵血。",
+  []
+ ],
+ [
+  "functional",
+  "This tool is both decorative and __________.",
+  "這個工具既有裝飾性又有功能性。",
+  []
+ ],
+ [
+  "identify",
+  "She was able to __________ the thief from a lineup.",
+  "她能夠從一群人中識別出小偷。",
+  []
+ ],
+ [
+  "identified",
+  "The __________ suspect was taken into custody.",
+  "被識別的嫌疑犯被拘留。",
+  []
+ ],
+ [
+  "identity",
+  "He struggles with his cultural __________.",
+  "他為自己的文化身份感到困惑。",
+  []
+ ],
+ [
+  "identification",
+  "Please show your __________ at the checkpoint.",
+  "請在檢查點出示您的身份證明。",
+  []
+ ],
+ [
+  "income",
+  "His annual __________ has increased this year.",
+  "他今年的年收入增加了。",
+  []
+ ],
+ [
+  "indicate",
+  "The signs __________ the way to the emergency exit.",
+  "標誌指示通往緊急出口的路。",
+  []
+ ],
+ [
+  "indication",
+  "The forecast gives an __________ of rain tomorrow.",
+  "天氣預報顯示明天有雨的跡象。",
+  []
+ ],
+ [
+  "individual (n)",
+  "Each __________ has their own set of beliefs.",
+  "每個個體都有自己的信仰體系。",
+  []
+ ],
+ [
+  "individual (adj)",
+  "They addressed __________ concerns during the meeting.",
+  "他們在會議上解決了個別的關注點。",
+  []
+ ],
+ [
+  "interpret",
+  "Her job at the UN is to __________ the speakers' words into French at once.",
+  "她在聯合國的工作是把發言者的話立即口譯成法文。",
+  []
+ ],
+ [
+  "interpret__2",
+  "She tried to __________ the poem for the class.",
+  "她試著為全班詮釋這首詩。",
+  []
+ ],
+ [
+  "interpretation",
+  "She did the __________ at the meeting, turning the manager's English into Chinese.",
+  "會議中她負責口譯，把經理說的英文轉成中文。",
+  []
+ ],
+ [
+  "interpretation__2",
+  "His __________ of the painting was quite original.",
+  "他對這幅畫的解釋非常獨特。",
+  []
+ ],
+ [
+  "involve",
+  "The project __________ a lot of time and resources.",
+  "該專案涉及大量時間和資源。",
+  []
+ ],
+ [
+  "be involved in",
+  "She is __________ various charitable activities.",
+  "她參與了各種慈善活動。",
+  []
+ ],
+ [
+  "issue (v)",
+  "They plan to __________ a new edition of the book.",
+  "他們計畫發行這本書的新版本。",
+  []
+ ],
+ [
+  "issue (n)",
+  "The main __________ discussed was the budget.",
+  "討論的主要問題是預算。",
+  []
+ ],
+ [
+  "labor (n)",
+  "Manual __________ is highly valued in some professions.",
+  "在某些職業中，手工勞動被高度重視。",
+  []
+ ],
+ [
+  "laborer",
+  "The __________ worked long hours under the sun.",
+  "勞工在太陽下工作了很長時間。",
+  []
+ ],
+ [
+  "legal",
+  "It's not __________ to park here. It's prohibited.",
+  "在這裡停車是不合法的。這是禁止的",
+  []
+ ],
+ [
+  "illegal",
+  "Selling counterfeit goods is __________. People who violate the regulation will be sentenced to up to 3 years in jail.",
+  "販售仿冒品是非法的。違反規定的人最高將被判處三年徒刑。",
+  []
+ ],
+ [
+  "legislation",
+  "The new __________ aims to protect the environment by making the poaching of endangered species illegal.",
+  "新立法旨在將盜獵瀕危物種定為非法，以保護環境。",
+  []
+ ],
+ [
+  "legislator",
+  "The __________ proposed a bill to support local businesses.",
+  "立法者提出了一項支持本地企業的法案。",
+  []
+ ],
+ [
+  "major (adj)",
+  "The museum underwent a __________ renovation.",
+  "博物館經歷了一次主要的翻新。",
+  []
+ ],
+ [
+  "major in",
+  "She decided to __________ biology.",
+  "她決定主修生物學。",
+  []
+ ],
+ [
+  "method",
+  "They adopted a new __________ to solve the problem.",
+  "他們採用了一種新方法來解決這個問題。",
+  []
+ ],
+ [
+  "occur",
+  "Accidents can __________ if precautions are not taken.",
+  "如果不採取預防措施，可能會發生事故。",
+  []
+ ],
+ [
+  "occurrence",
+  "The sudden __________ of the earthquake left everyone in shock.",
+  "地震的突然發生讓每個人都震驚不已。",
+  []
+ ],
+ [
+  "percent",
+  "Only ten __________ of the applicants passed the exam.",
+  "只有十分之一的申請人通過了考試。",
+  []
+ ],
+ [
+  "percentage",
+  "A large __________ of the budget is allocated for research.",
+  "大部分預算分配給了研究。",
+  []
+ ],
+ [
+  "period (n)",
+  "The Renaissance was a significant __________ in European history.",
+  "文藝復興是歐洲歷史上的一個重要時期。",
+  []
+ ],
+ [
+  "policy",
+  "The company's new __________ allows remote work.",
+  "公司的新政策允許遠端工作。",
+  []
+ ],
+ [
+  "principle",
+  "He lives by the __________ of honesty.",
+  "他按照誠實的原則生活。",
+  []
+ ],
+ [
+  "procedure",
+  "The medical __________ is complex.",
+  "醫療程式很複雜。",
+  []
+ ],
+ [
+  "process",
+  "The __________ of making wine is intricate.",
+  "製作葡萄酒的過程很複雜。",
+  []
+ ],
+ [
+  "require",
+  "This task will __________ your full attention.",
+  "這項任務需要你的全部注意力。",
+  []
+ ],
+ [
+  "required",
+  "All the __________ documents have been submitted.",
+  "所有所需的檔都已提交。",
+  []
+ ],
+ [
+  "requirement",
+  "One of the job __________ is proficiency in English.",
+  "工作要求之一是精通英語。",
+  []
+ ],
+ [
+  "research (v)",
+  "She decided to __________ the topic thoroughly.",
+  "她決定徹底研究這個話題。",
+  []
+ ],
+ [
+  "research (n)",
+  "His __________ on the subject won an award.",
+  "他對該主題的研究獲得了獎項。",
+  []
+ ],
+ [
+  "researcher",
+  "The __________ spent years in the Amazon studying plant life.",
+  "研究員在亞馬遜研究植物生活多年。",
+  []
+ ],
+ [
+  "make a response to n",
+  "The president __________ the recent allegations at a press conference.",
+  "總統在記者會上對近日的指控做出回應。",
+  []
+ ],
+ [
+  "in response to",
+  "__________ the crisis, the government took immediate action.",
+  "作為對危機的回應，政府採取了立即行動。",
+  []
+ ],
+ [
+  "respond to",
+  "How did she __________ your question?",
+  "她如何回應你的問題？",
+  []
+ ],
+ [
+  "play a significant role",
+  "Proper nutrition __________ in an athlete's performance.",
+  "適當的營養在運動員的表現中發揮重要作用。",
+  []
+ ],
+ [
+  "section (n)",
+  "Please read this __________ of the report for more details.",
+  "請閱讀報告的這一部分以獲取更多詳細資訊。",
+  []
+ ],
+ [
+  "sector",
+  "The tech __________ has seen rapid growth this year.",
+  "今年，技術部門經歷了快速增長。",
+  []
+ ],
+ [
+  "significant",
+  "There has been a __________ increase in sales.",
+  "銷售額有了顯著增長。",
+  []
+ ],
+ [
+  "significance",
+  "The __________ of this discovery cannot be understated.",
+  "這一發現的重要性不可低估。",
+  []
+ ],
+ [
+  "be similar to",
+  "Her style __________ that of a famous painter.",
+  "她的風格與著名畫家相似。",
+  []
+ ],
+ [
+  "similarly",
+  "He's an expert in mathematics, and __________, she excels in physics.",
+  "他是數學專家，同樣地，她擅長物理。",
+  []
+ ],
+ [
+  "source",
+  "The river is the main __________ of water for the town.",
+  "河流是小鎮的主要水源。",
+  []
+ ],
+ [
+  "resource",
+  "The country has abundant natural __________.",
+  "該國擁有豐富的自然資源。",
+  []
+ ],
+ [
+  "specific",
+  "Can you give a more __________ example?",
+  "你能給一個更具體的例子嗎？",
+  []
+ ],
+ [
+  "specifically",
+  "He asked __________ for a chocolate cake.",
+  "他具體要求一個巧克力蛋糕。",
+  []
+ ],
+ [
+  "specify",
+  "Please __________ the number of items you want.",
+  "請指定您想要的物品數量。",
+  []
+ ],
+ [
+  "structure",
+  "The __________ of the building is sound.",
+  "建築的結構是穩固的。",
+  []
+ ],
+ [
+  "structural",
+  "There are some __________ issues with the bridge.",
+  "這座橋有一些結構問題。",
+  []
+ ],
+ [
+  "structured",
+  "The course is well-__________.",
+  "課程結構良好。",
+  []
+ ],
+ [
+  "theory",
+  "The scientist proposed a new __________ on the origin of the universe.",
+  "科學家提出了一個關於宇宙起源的新理論。",
+  []
+ ],
+ [
+  "theoretical",
+  "His approach is more __________ than practical.",
+  "他的方法更加理論化，而不是實際的。",
+  []
+ ],
+ [
+  "vary",
+  "Prices can __________ depending on the season.",
+  "價格可能會根據季節變化。",
+  []
+ ],
+ [
+  "various",
+  "The exhibition showcased __________ types of artwork.",
+  "展覽展示了各種各樣的藝術品。",
+  []
+ ],
+ [
+  "varied",
+  "The menu was __________ and offered something for everyone.",
+  "菜單多種多樣，適合每個人。",
+  []
+ ],
+ [
+  "a variety of",
+  "The shop sells __________ products.",
+  "商店出售各種各樣的產品。",
+  []
+ ],
+ [
+  "variable (n)",
+  "There are too many __________ to predict the outcome accurately.",
+  "有太多的變數無法準確預測結果。",
+  []
+ ],
+ [
+  "intricate",
+  "The artist drew an __________ design on the paper.",
+  "那位藝術家在紙上畫出錯綜複雜的圖案。",
+  []
+ ],
+ [
+  "proficient",
+  "She is __________ in both English and Japanese.",
+  "她在英語和日語方面都很熟練。",
+  []
+ ],
+ [
+  "proficiency",
+  "He showed his __________ in playing the piano.",
+  "他展現了他在彈鋼琴方面的熟練程度。",
+  []
+ ],
+ [
+  "occur__2",
+  "Many accidents __________ on this road.",
+  "在這條路上發生了許多事故。",
+  []
+ ],
+ [
+  "occurrence__2",
+  "The __________ of the storm surprised everyone.",
+  "這場暴風雨的發生讓大家都很驚訝。",
+  []
+ ],
+ [
+  "counterfeit",
+  "The police found many __________ bills in the shop.",
+  "警方在商店裡發現了許多偽造的鈔票。",
+  []
+ ]
 ];
+const FIXED_DISTRACTORS = [["indicate","establish","issue (v)"],["context","finance","procedure"],["legal","various","identified"],["major in","consist of","it is estimated that"],["identification","creature","interpretation"],["indication","research (v)","data"],["establish","occur","analyze"],["definition","authority","source"],["import","require","occur"],["economy","labor (n)","method"],["create","export","occur"],["economics","legislator","process"],["define","distribute","interpret"],["legal","consistent","significant"],["various","estimated (adj.)","identified"],["legislator","laborer","structure"],["benefit","in response to","play a significant role"],["creative","estimated (adj.)","structural"],["consist of","play a significant role","the authorities"],["make a response to n","consist of","be involved in"],["significance","legislator","individual (n)"],["established","exported","proficient"],["researcher","proficiency","sector"],["it is estimated that","play a significant role","be derived from"],["theoretical","economic","beneficial"],["section (n)","identification","variable (n)"],["requirement","distribution","theory"],["illegal","economical","unauthorized"],["distribution","labor (n)","percent"],["economical","major (adj)","unauthorized"],["indication","factor","individual (n)"],["establish","authorize","estimate (v)"],["percentage","source","resource"],["issue (v)","context","creation"],["specific","authorized","theoretical"],["legislation","interpretation","authority"],["creativity","contract","benefit"],["occur","distribute","authorize"],["factor","occurrence","concept"],["in response to","make a response to n","play a significant role"],["a variety of","benefit","make a response to n"],["specify","occur","contract"],["identity","process","economics"],["benefit","individual (n)","structure"],["functional","consistent","structural"],["creative","imported","exported"],["proficiency","area","interpretation"],["creation","proficiency","context"],["vary","occur","indicate"],["legal","available","structured"],["theory","source","concept"],["contract","assume","export"],["counterfeit","evident","imported"],["benefit","benefit (v) from","derive fromoriginate from"],["method","interpretation","labor (n)"],["consistent","available","functional"],["vary","require","occur"],["authorized","significant","structural"],["interpret","indicate","define"],["unauthorized","major (adj)","established"],["percent","assessment","definition"],["contract","section (n)","environment"],["intricate","creative","identified"],["factor","authority","percentage"],["formula","approach (n)","policy"],["major (adj)","significant","financial"],["interpret","occur","assess"],["various","intricate","legal"],["section (n)","contract","proficiency"],["section (n)","contract","creation"],["process","occurrence","percent"],["require","issue (v)","assess"],["authority","requirement","issue (v)"],["environment","consistency","percent"],["economical","unauthorized","required"],["establish","estimate (v)","create"],["identify","issue (v)","establish"],["distribution","variable (n)","individual (n)"],["assumption","legislator","legislation"],["occur","research (v)","export"],["major in","respond to","benefit"],["identify","establish","specify"],["contract","interpretation","source"],["percent","significance","finance"],["proficiency","percentage","policy"],["significant","imported","major (adj)"],["counterfeit","economic","beneficial"],["indication","context","factor"],["indication","assessment","evidence"],["legal","available","financial"],["it is estimated that","be derived from","respond to"],["definition","section (n)","data"],["distribute","indicate","interpret"],["sector","legislation","contract"],["factor","formula","consistency"],["procedure","method","theory"],["formula","process","area"],["research (v)","percent","formula"],["period (n)","section (n)","percentage"],["establishment","requirement","creation"],["individual (n)","creature","legislator"],["issue (v)","distribute","interpret"],["estimated (adj.)","beneficial","analytical"],["analysis","resource","significance"],["vary","establish","occur"],["labor (n)","individual (n)","method"],["occurrence","economics","issue (v)"],["play a significant role","respond to","be involved in"],["it is estimated that","benefit","benefit (v) from"],["in response to","approach (v) a taslmission","be similar to"],["be derived from","benefit","in response to"],["legislation","approach (n)","contract"],["occurrence","constitution","approach (n)"],["unauthorized","authorized","proficient"],["function","requirement","contract"],["approach (v) a taslmission","the authorities","benefit"],["contract","in response to","specify"],["environment","assumption","significance"],["establishment","concept","evidence"],["functional","exported","counterfeit"],["similarly","issue (v)","distribute"],["import","contract","occur"],["distribution","finance","assumption"],["creative","intricate","analytical"],["economic","required","exported"],["economy","significance","identity"],["estimated (adj.)","proficient","unauthorized"],["occur","require","assess"],["contextual","financial","economic"],["analytical","evident","legal"],["it is estimated that","be derived from","be similar to"],["definition","policy","function"],["legal","structured","available"],["structural","individual (n)","evident"],["approach (n)","authority","interpretation"],["identify","assess","estimate (v)"],["consistency","resource","area"],["various","varied","functional"]];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -3591,7 +3112,8 @@ function renderQuestion() {
   document.getElementById("zhHint").textContent = q[2];
 
   // Options: 1 correct + 3 distractors (same POS), shuffled
-  const distractors = getDistractors(key, 3);
+  const qi = QUESTION_POOL.indexOf(q);
+  const distractors = (qi >= 0 && FIXED_DISTRACTORS[qi] && !FIXED_DISTRACTORS[qi].includes(null)) ? FIXED_DISTRACTORS[qi] : getDistractors(key, 3);
   const opts = shuffle([key, ...distractors]);
 
   const grid   = document.getElementById("optionsGrid");
@@ -4035,6 +3557,6 @@ if (document.getElementById("poolCount")) {
   document.getElementById("poolCount").textContent = QUESTION_POOL.length;
 }
 </script>
-<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261109-1"></script>
+<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261209-1"></script>
 <script src="/high-school-blank-translation-quiz/reward-games.js?v=20261129-2" defer></script></body>
 </html>

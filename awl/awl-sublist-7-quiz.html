@@ -866,2659 +866,2083 @@ const UNIT_NAME = "AWL Sublist 7";
 //  pos_category: "adj" | "adv" | "n" | "v" | "phr"
 // ══════════════════════════════════════════════════════
 const DEFS = {
-  "adapt": {
-    "word": "adapt",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to change a book or story into a film or play",
-    "cn": "改編",
-    "ex": "The director decided to adapt the novel into a screenplay for the film."
-  },
-  "adapt to": {
-    "word": "adapt to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to get used to a new situation",
-    "cn": "適應",
-    "ex": "It took him a few months to adapt to the new work environment."
-  },
-  "adapted": {
-    "word": "adapted",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "changed from a book or story into a film or play",
-    "cn": "改編的",
-    "ex": "The adapted version of the play was well-received by the audience."
-  },
-  "adaptation": {
-    "word": "adaptation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a film or play made from a book or story",
-    "cn": "改編",
-    "ex": "The adaptation of the classic novel into a movie was a huge success."
-  },
-  "adult": {
-    "word": "adult",
-    "pos": "n./adj.",
-    "cat": "adj",
-    "en": "a grown-up person",
-    "cn": "成年人/成年的",
-    "ex": "As an adult, it's important to take responsibility for your actions."
-  },
-  "advocate (v)": {
-    "word": "advocate (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to publicly support an idea",
-    "cn": "提倡",
-    "ex": "Many health experts advocate for a balanced diet and regular exercise."
-  },
-  "advocate (n)": {
-    "word": "advocate (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who publicly supports an idea",
-    "cn": "提倡者",
-    "ex": "She has been a longtime advocate of renewable energy solutions."
-  },
-  "aid (n)": {
-    "word": "aid (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "help such as money or food given to people in need",
-    "cn": "援助",
-    "ex": "The country provided humanitarian aid to the regions affected by the natural disaster."
-  },
-  "aid (v)": {
-    "word": "aid (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to help someone",
-    "cn": "援助",
-    "ex": "The funds will aid in the development of the new community center."
-  },
-  "channel (n)": {
-    "word": "channel (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a TV station",
-    "cn": "頻道",
-    "ex": "The news channel provides updates on current events around the world."
-  },
-  "channel (v)": {
-    "word": "channel (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to direct money or energy toward something",
-    "cn": "引導",
-    "ex": "They channel their resources into developing a new product."
-  },
-  "chemical (n)": {
-    "word": "chemical (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a substance used in chemistry",
-    "cn": "化學品",
-    "ex": "The scientist mixed two chemical together to observe the reaction."
-  },
-  "classical (adj)": {
-    "word": "classical (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "traditional and long-lasting in style",
-    "cn": "經典的",
-    "ex": "She enjoys listening to classical music while studying."
-  },
-  "comprehend": {
-    "word": "comprehend",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to understand something",
-    "cn": "理解",
-    "ex": "It's difficult to comprehend the complexity of the issue without adequate background knowledge."
-  },
-  "comprehensive": {
-    "word": "comprehensive",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "including everything; complete",
-    "cn": "全面的",
-    "ex": "The report provides a comprehensive overview of the economic situation."
-  },
-  "comprehension": {
-    "word": "comprehension",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the ability to understand something",
-    "cn": "理解",
-    "ex": "His comprehension of the material was evident through his well-thought-out responses."
-  },
-  "comprise": {
-    "word": "comprise",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to be made up of certain parts",
-    "cn": "包括",
-    "ex": "The committee comprise members from various departments."
-  },
-  "be comprised of": {
-    "word": "be comprised of",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to be made up of certain parts",
-    "cn": "由...組成",
-    "ex": "The team is be experts from different fields."
-  },
-  "confirm": {
-    "word": "confirm",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to say that something is true or certain",
-    "cn": "確認",
-    "ex": "Please confirm your attendance by replying to the invitation."
-  },
-  "confirmed (adj)": {
-    "word": "confirmed (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "checked and made certain",
-    "cn": "確認的",
-    "ex": "The confirmed appointment will take place on Monday at 10 AM."
-  },
-  "confirmation": {
-    "word": "confirmation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a message that makes something certain",
-    "cn": "確認",
-    "ex": "We are waiting for confirmation from the client before proceeding with the project."
-  },
-  "contrary": {
-    "word": "contrary",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "completely different; opposite",
-    "cn": "相反的",
-    "ex": "Her opinion is contrary to mine, yet we work well together."
-  },
-  "on the contrary": {
-    "word": "on the contrary",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "the opposite is true",
-    "cn": "相反",
-    "ex": "I thought he would be upset, but on, he was quite pleased."
-  },
-  "contrary to": {
-    "word": "contrary to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "opposite to; not agreeing with",
-    "cn": "與...相反",
-    "ex": "contrary popular belief, not all spiders are dangerous."
-  },
-  "convert": {
-    "word": "convert",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to change from one form into another",
-    "cn": "轉變",
-    "ex": "They plan to convert the old factory into a modern art gallery."
-  },
-  "converted": {
-    "word": "converted",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "changed into another form",
-    "cn": "被轉變的",
-    "ex": "The converted warehouse now serves as a community center."
-  },
-  "conversion": {
-    "word": "conversion",
-    "pos": "n.",
-    "cat": "n",
-    "en": "changing something into another form",
-    "cn": "轉變",
-    "ex": "The conversion of the building into a school took about a year."
-  },
-  "couple": {
-    "word": "couple",
-    "pos": "n.",
-    "cat": "n",
-    "en": "two people who are married or together",
-    "cn": "夫婦",
-    "ex": "The couple decided to go for a long drive over the weekend."
-  },
-  "a couple of": {
-    "word": "a couple of",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "two or a few",
-    "cn": "一些",
-    "ex": "He brought a friends along to the party."
-  },
-  "decade": {
-    "word": "decade",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a period of ten years",
-    "cn": "十年",
-    "ex": "Over the past decade, the city has seen a dramatic increase in population."
-  },
-  "definite": {
-    "word": "definite",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "certain; sure",
-    "cn": "明確的",
-    "ex": "We need a definite answer by the end of the day to proceed with the plans."
-  },
-  "indefinite": {
-    "word": "indefinite",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "with no fixed end",
-    "cn": "無限的",
-    "ex": "The project has been put on an indefinite hold due to lack of funding."
-  },
-  "deny": {
-    "word": "deny",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to say that something is not true",
-    "cn": "否認",
-    "ex": "The politician had to deny the allegations made against him."
-  },
-  "denial": {
-    "word": "denial",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a statement that something is not true",
-    "cn": "否認",
-    "ex": "His denial of the accusations didn't convince everyone."
-  },
-  "differ from": {
-    "word": "differ from",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to be different from something",
-    "cn": "與...不同",
-    "ex": "The policies of this administration differ those of the previous one."
-  },
-  "differentiate": {
-    "word": "differentiate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to see or show the difference between things",
-    "cn": "區分",
-    "ex": "It's important to differentiate between facts and opinions."
-  },
-  "differentiation": {
-    "word": "differentiation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of showing differences",
-    "cn": "區別",
-    "ex": "The differentiation of tasks within the team led to a more efficient workflow."
-  },
-  "dispose of": {
-    "word": "dispose of",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to get rid of something",
-    "cn": "處理",
-    "ex": "Please dispose your trash properly to maintain cleanliness."
-  },
-  "be disposed to vtend to v": {
-    "word": "be disposed to V=tend to V",
-    "pos": "adj.",
-    "cat": "phr",
-    "en": "to be likely to do something",
-    "cn": "傾向於",
-    "ex": "She is be to agree with the proposal given its benefits."
-  },
-  "disposal": {
-    "word": "disposal",
-    "pos": "n.",
-    "cat": "n",
-    "en": "throwing something away",
-    "cn": "處理掉丟棄",
-    "ex": "The disposal of hazardous waste requires special procedures to ensure safety."
-  },
-  "dynamic (n)": {
-    "word": "dynamic (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the forces that cause change in a situation",
-    "cn": "動態",
-    "ex": "The dynamic of the market changes rapidly, requiring businesses to adapt quickly."
-  },
-  "eliminate": {
-    "word": "eliminate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to remove something completely",
-    "cn": "消除，淘汰",
-    "ex": "They aim to eliminate the barriers preventing access to education."
-  },
-  "eliminated": {
-    "word": "eliminated",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "removed or taken out of a competition",
-    "cn": "被消除的被淘汰的",
-    "ex": "The eliminated risks allowed the project to proceed smoothly."
-  },
-  "elimination": {
-    "word": "elimination",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of removing something",
-    "cn": "消除",
-    "ex": "The elimination of errors in the data set was crucial for accurate analysis."
-  },
-  "empirical": {
-    "word": "empirical",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "based on what you see and test",
-    "cn": "經驗的",
-    "ex": "The scientist used an empirical approach to test the hypothesis."
-  },
-  "equip": {
-    "word": "equip",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give someone the tools they need",
-    "cn": "裝備",
-    "ex": "The organization plans to equip the local schools with new computers."
-  },
-  "be equipped with": {
-    "word": "be equipped with",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to have the tools or things you need",
-    "cn": "配備有",
-    "ex": "The new facility is be modern laboratories and state-of-the-art technology."
-  },
-  "well-equipped": {
-    "word": "well-equipped",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "having all the right tools",
-    "cn": "裝備良好的",
-    "ex": "The well-equipped gym has everything needed for a complete workout."
-  },
-  "equipment": {
-    "word": "equipment",
-    "pos": "n.",
-    "cat": "n",
-    "en": "tools or machines used for a job",
-    "cn": "設備",
-    "ex": "Proper maintenance of equipment is essential for ensuring long-term functionality."
-  },
-  "extract (n)": {
-    "word": "extract (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a substance taken from a plant or food",
-    "cn": "提取物",
-    "ex": "The vanilla extract added a wonderful aroma to the baked goods."
-  },
-  "extract (v)": {
-    "word": "extract (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to take something out",
-    "cn": "提取",
-    "ex": "They managed to extract valuable information from the old documents."
-  },
-  "extracted (adj)": {
-    "word": "extracted (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "taken out of something",
-    "cn": "提取的",
-    "ex": "The extracted data was analyzed to identify patterns."
-  },
-  "file (n)": {
-    "word": "file (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a collection of information on a computer",
-    "cn": "文件",
-    "ex": "Please save the document as a PDF file before emailing it."
-  },
-  "file (v)": {
-    "word": "file (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to officially send a document",
-    "cn": "提交",
-    "ex": "She will file the report by the end of the day."
-  },
-  "finite": {
-    "word": "finite",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "having an end or limit",
-    "cn": "有限的",
-    "ex": "Resources are finite, so we need to use them wisely."
-  },
-  "infinite": {
-    "word": "infinite",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "without end or limit",
-    "cn": "無限的",
-    "ex": "The universe is vast and seemingly infinite."
-  },
-  "infinity": {
-    "word": "infinity",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something without end",
-    "cn": "無限",
-    "ex": "The concept of infinity is difficult to fully grasp."
-  },
-  "found": {
-    "word": "found",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to start a company or organization",
-    "cn": "創立",
-    "ex": "They plan to found a non-profit organization to support education in underprivileged areas."
-  },
-  "be founded": {
-    "word": "be founded",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to be started or created",
-    "cn": "被創立",
-    "ex": "The charity was be in 2005 with the mission of alleviating poverty."
-  },
-  "founder": {
-    "word": "founder",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who starts a company",
-    "cn": "創始人",
-    "ex": "The founder of the company is known for his innovative ideas and charismatic leadership."
-  },
-  "foundation ()": {
-    "word": "foundation (基礎)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the basic part that supports something",
-    "cn": "基礎",
-    "ex": "A strong foundation in mathematics is essential for pursuing a degree in engineering."
-  },
-  "foundation ()__2": {
-    "word": "foundation (基金會)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "an organization that gives money to help others",
-    "cn": "基金會",
-    "ex": "The foundation aims to promote educational initiatives in developing countries."
-  },
-  "globe": {
-    "word": "globe",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the earth",
-    "cn": "地球",
-    "ex": "Climate change is a pressing issue facing the globe."
-  },
-  "global": {
-    "word": "global",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "about the whole world",
-    "cn": "全球的",
-    "ex": "The pandemic has had a global impact on economies worldwide."
-  },
-  "globally": {
-    "word": "globally",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "around the whole world",
-    "cn": "全球地",
-    "ex": "The company is expanding globally to reach new markets."
-  },
-  "grade (v)": {
-    "word": "grade (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give a mark to schoolwork",
-    "cn": "給...打分",
-    "ex": "The teacher took a long time to grade the final exams due to the large number of students."
-  },
-  "grade (n)": {
-    "word": "grade (n)等級",
-    "pos": "n.",
-    "cat": "phr",
-    "en": "a level of quality or difficulty",
-    "cn": "等級",
-    "ex": "The grade of difficulty for this video game increases as you progress through the levels."
-  },
-  "grade (n)__2": {
-    "word": "grade (n)成績",
-    "pos": "n.",
-    "cat": "phr",
-    "en": "a mark for schoolwork",
-    "cn": "成績",
-    "ex": "He was happy with his grade on the midterm exam."
-  },
-  "guarantee (v)": {
-    "word": "guarantee (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to promise something",
-    "cn": "保證",
-    "ex": "We guarantee satisfaction or your money back."
-  },
-  "guarantee (n)": {
-    "word": "guarantee (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a written promise to repair a product",
-    "cn": "保證",
-    "ex": "The product comes with a one-year guarantee for repairs."
-  },
-  "guaranteed (adj)": {
-    "word": "guaranteed (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "certain to happen",
-    "cn": "保證的",
-    "ex": "With the team's strong lineup, victory was almost guaranteed."
-  },
-  "hierarchical": {
-    "word": "hierarchical",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "arranged by rank or level",
-    "cn": "分層的",
-    "ex": "The company has a hierarchical structure with clear lines of authority."
-  },
-  "hierarchy": {
-    "word": "hierarchy",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a system of levels from high to low",
-    "cn": "等級制度",
-    "ex": "Understanding the hierarchy within the organization is crucial for effective communication."
-  },
-  "identical to": {
-    "word": "identical to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "exactly the same as",
-    "cn": "與...相同",
-    "ex": "The results of the experiment were nearly identical those of the previous study."
-  },
-  "ideology": {
-    "word": "ideology",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a set of political beliefs",
-    "cn": "意識形態",
-    "ex": "Different political ideology often lead to heated debates."
-  },
-  "infer": {
-    "word": "infer",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to guess something from what you know",
-    "cn": "推斷",
-    "ex": "From the evidence provided, we can infer that the suspect had a motive."
-  },
-  "inferred (adj)": {
-    "word": "inferred (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "guessed from what you know",
-    "cn": "推斷的",
-    "ex": "The inferred conclusions from the data should be taken with caution."
-  },
-  "innovate": {
-    "word": "innovate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make new ideas or ways of doing things",
-    "cn": "創新",
-    "ex": "Companies that fail to innovate risk falling behind in the competitive market."
-  },
-  "innovative": {
-    "word": "innovative",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "using new ideas",
-    "cn": "創新的",
-    "ex": "Their innovative approach to teaching engages students in active learning."
-  },
-  "innovation": {
-    "word": "innovation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a new idea or way of doing things",
-    "cn": "創新",
-    "ex": "The tech industry is driven by constant innovation and development."
-  },
-  "insert": {
-    "word": "insert",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to put something into something else",
-    "cn": "插入",
-    "ex": "Please insert your credit card into the machine to complete the transaction."
-  },
-  "inserted (adj)": {
-    "word": "inserted (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "put into something else",
-    "cn": "已插入的",
-    "ex": "The inserted chip improved the device's performance significantly."
-  },
-  "insertion": {
-    "word": "insertion",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of putting something into something",
-    "cn": "插入",
-    "ex": "The insertion of the new data skewed the results of the analysis."
-  },
-  "intervene": {
-    "word": "intervene",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to step in to help or stop something",
-    "cn": "介入",
-    "ex": "The government decided to intervene in the market to stabilize prices."
-  },
-  "intervened (adj)": {
-    "word": "intervened (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "done to help or stop a problem",
-    "cn": "介入的",
-    "ex": "The intervened measures helped prevent a larger crisis."
-  },
-  "intervention": {
-    "word": "intervention",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of stepping in to help",
-    "cn": "介入",
-    "ex": "Early intervention is crucial in managing the disease effectively."
-  },
-  "isolate": {
-    "word": "isolate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to keep someone or something apart",
-    "cn": "隔離",
-    "ex": "The researchers aim to isolate the cause of the problem."
-  },
-  "isolated (adj)": {
-    "word": "isolated (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "alone; far from others",
-    "cn": "隔離的",
-    "ex": "The isolated community had its own unique traditions and customs."
-  },
-  "isolation": {
-    "word": "isolation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "being alone or apart",
-    "cn": "隔離",
-    "ex": "The isolation of the virus was a critical step in developing a vaccine."
-  },
-  "medium": {
-    "word": "medium",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a way of sending information",
-    "cn": "媒介",
-    "ex": "The artist chose a unique medium for his sculpture, utilizing recycled materials."
-  },
-  "media": {
-    "word": "media",
-    "pos": "n.",
-    "cat": "n",
-    "en": "TV, radio, newspapers and the internet",
-    "cn": "媒體",
-    "ex": "The media plays a crucial role in shaping public opinion."
-  },
-  "mode": {
-    "word": "mode",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a way of doing something",
-    "cn": "模式",
-    "ex": "Switching the application to dark mode helps reduce eye strain."
-  },
-  "paradigm": {
-    "word": "paradigm",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a model or example of how to think",
-    "cn": "範例",
-    "ex": "The scientist challenged the existing paradigm with her groundbreaking research."
-  },
-  "phenomenon": {
-    "word": "phenomenon",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something that happens and can be seen",
-    "cn": "現象",
-    "ex": "The migration of monarch butterflies is a fascinating natural phenomenon."
-  },
-  "prior to": {
-    "word": "prior to",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "before",
-    "cn": "在...之前",
-    "ex": "You should complete all required training prior starting the job."
-  },
-  "priority": {
-    "word": "priority",
-    "pos": "n.",
-    "cat": "n",
-    "en": "something more important than other things",
-    "cn": "優先權",
-    "ex": "Health and safety are of the highest priority in this facility."
-  },
-  "prioritize": {
-    "word": "prioritize",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to decide what is most important",
-    "cn": "給...擺列優先順序",
-    "ex": "It's important to prioritize tasks based on their urgency and importance."
-  },
-  "prohibit": {
-    "word": "prohibit",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to officially not allow something",
-    "cn": "禁止",
-    "ex": "The law prohibit smoking in public places to protect the health of non-smokers."
-  },
-  "prohibited (adj)": {
-    "word": "prohibited (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not allowed by law or rule",
-    "cn": "被禁止的",
-    "ex": "The possession of prohibited substances can lead to severe legal consequences."
-  },
-  "prohibition": {
-    "word": "prohibition",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a law that stops something",
-    "cn": "禁令",
-    "ex": "The prohibition on alcohol during the 1920s led to the rise of speakeasies."
-  },
-  "publish": {
-    "word": "publish",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to print and sell a book or magazine",
-    "cn": "出版",
-    "ex": "She managed to publish her first book at the age of twenty."
-  },
-  "published (adj)": {
-    "word": "published (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "printed and made public",
-    "cn": "出版的",
-    "ex": "The published works of the author have been translated into multiple languages."
-  },
-  "publisher": {
-    "word": "publisher",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a company that publishes books",
-    "cn": "出版商",
-    "ex": "The publisher decided to print a second edition due to high demand."
-  },
-  "publication": {
-    "word": "publication",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a book or magazine that is published",
-    "cn": "出版物",
-    "ex": "The publication received positive reviews from the critics."
-  },
-  "quote (v)": {
-    "word": "quote (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to repeat someone's exact words",
-    "cn": "引用",
-    "ex": "It's crucial to quote reputable sources in your research paper."
-  },
-  "quote (n)": {
-    "word": "quote (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "someone's exact words repeated",
-    "cn": "引文",
-    "ex": "He started his speech with a quote from Nelson Mandela."
-  },
-  "quotation": {
-    "word": "quotation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "someone's exact words repeated",
-    "cn": "引文",
-    "ex": "The quotation was taken from a speech by Martin Luther King Jr."
-  },
-  "quotation__2": {
-    "word": "quotation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a price given for work",
-    "cn": "報價",
-    "ex": "Please provide a quotation for the services you will be providing."
-  },
-  "release a hostage (v)": {
-    "word": "release a hostage (v) 釋放",
-    "pos": "v.",
-    "cat": "phr",
-    "en": "to set someone free",
-    "cn": "釋放人質",
-    "ex": "The kidnappers agreed to release after the ransom was paid."
-  },
-  "release pressure": {
-    "word": "release pressure",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to let out pressure",
-    "cn": "釋放壓力",
-    "ex": "Regular exercise is a good way to release and manage stress."
-  },
-  "release a song album": {
-    "word": "release a song /album",
-    "pos": "phr.",
-    "cat": "phr",
-    "en": "to make a song or album available",
-    "cn": "發行歌曲/專輯",
-    "ex": "The band is excited to release next month after a year of recording and production."
-  },
-  "released": {
-    "word": "released",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "made available to the public",
-    "cn": "已發行的",
-    "ex": "The released album received critical acclaim and topped the charts."
-  },
-  "release (n)": {
-    "word": "release (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of making something available",
-    "cn": "發行",
-    "ex": "The release of the software update was delayed due to some unexpected bugs."
-  },
-  "reverse (n)": {
-    "word": "reverse (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "going backward",
-    "cn": "反轉",
-    "ex": "Driving in reverse requires careful attention to avoid accidents."
-  },
-  "reverse (v)": {
-    "word": "reverse (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to change something to the opposite",
-    "cn": "反轉",
-    "ex": "It's difficult to reverse the effects of pollution on the environment."
-  },
-  "reversible": {
-    "word": "reversible",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "able to be changed back",
-    "cn": "可逆的",
-    "ex": "The damage to the ecosystem is not reversible without immediate action."
-  },
-  "irreversible": {
-    "word": "irreversible",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not able to be changed back",
-    "cn": "不可逆的",
-    "ex": "The decision could have irreversible consequences, so it should be considered carefully."
-  },
-  "simulate": {
-    "word": "simulate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to copy how something real works",
-    "cn": "模擬",
-    "ex": "Engineers simulate different scenarios to test the resilience of the structure."
-  },
-  "simulated (adj)": {
-    "word": "simulated (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "made to look like the real thing",
-    "cn": "模擬的",
-    "ex": "The simulated environment helps researchers study behavior in controlled settings."
-  },
-  "simulation": {
-    "word": "simulation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a model or copy of a real situation",
-    "cn": "模擬",
-    "ex": "The simulation allowed the team to predict potential outcomes before making a decision."
-  },
-  "sole (adj)": {
-    "word": "sole (adj)",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "only; the only one",
-    "cn": "唯一的",
-    "ex": "She is the sole heir to the family fortune."
-  },
-  "solely": {
-    "word": "solely",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "only",
-    "cn": "唯一地",
-    "ex": "The decision was based solely on the evidence presented."
-  },
-  "somewhat": {
-    "word": "somewhat",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "a little; to some degree",
-    "cn": "有些",
-    "ex": "The results were somewhat surprising given the lack of preparation."
-  },
-  "submit": {
-    "word": "submit",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give something in for a decision",
-    "cn": "提交",
-    "ex": "Please submit your application by the deadline to be considered."
-  },
-  "submitted": {
-    "word": "submitted",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "given in for a decision",
-    "cn": "已提交的",
-    "ex": "The submitted documents are under review by the committee."
-  },
-  "submission": {
-    "word": "submission",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of giving something in",
-    "cn": "提交",
-    "ex": "The deadline for submission of proposals is next Friday."
-  },
-  "success": {
-    "word": "success",
-    "pos": "n.",
-    "cat": "n",
-    "en": "getting what you want",
-    "cn": "成功",
-    "ex": "Hard work and determination are key factors for success."
-  },
-  "succeed ()": {
-    "word": "succeed (成功)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to do what you tried to do",
-    "cn": "成功",
-    "ex": "With enough effort, you can succeed in achieving your goals."
-  },
-  "succeed ()__2": {
-    "word": "succeed (繼承)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to take over a job after someone",
-    "cn": "繼承",
-    "ex": "She will succeed her father as the CEO of the company."
-  },
-  "successive": {
-    "word": "successive",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "following one after another",
-    "cn": "連續的",
-    "ex": "The team secured successive victories in the tournament."
-  },
-  "successful": {
-    "word": "successful",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "having good results",
-    "cn": "成功的",
-    "ex": "The successful entrepreneur shared his journey and experiences in a recent interview."
-  },
-  "survive": {
-    "word": "survive",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to stay alive",
-    "cn": "生存",
-    "ex": "It's remarkable how some plants can survive in extremely harsh climates."
-  },
-  "survival": {
-    "word": "survival",
-    "pos": "n.",
-    "cat": "n",
-    "en": "staying alive",
-    "cn": "生存",
-    "ex": "The survival of the fittest is a concept derived from evolutionary theory."
-  },
-  "survivor": {
-    "word": "survivor",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who stays alive after danger",
-    "cn": "生還者",
-    "ex": "The survivor of the accident were rescued and provided medical attention."
-  },
-  "thesis": {
-    "word": "thesis",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a long piece of writing for a university degree",
-    "cn": "論文",
-    "ex": "She is currently working on her thesis which explores the impacts of social media."
-  },
-  "topic": {
-    "word": "topic",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a subject people talk or write about",
-    "cn": "主題",
-    "ex": "The topic of discussion for today's meeting is improving team collaboration."
-  },
-  "transmit": {
-    "word": "transmit",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to send signals or messages",
-    "cn": "傳送",
-    "ex": "The radio tower is used to transmit signals across long distances."
-  },
-  "transmitted": {
-    "word": "transmitted",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "sent or passed on",
-    "cn": "傳送的",
-    "ex": "The transmitted data enabled researchers to analyze the situation remotely."
-  },
-  "transmission": {
-    "word": "transmission",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of sending signals or messages",
-    "cn": "傳送",
-    "ex": "The transmission of cultural values occurs through various societal institutions."
-  },
-  "ultimate": {
-    "word": "ultimate",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "final; most important",
-    "cn": "最終的",
-    "ex": "The ultimate goal is to achieve a sustainable and inclusive economy."
-  },
-  "ultimately": {
-    "word": "ultimately",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in the end",
-    "cn": "最終",
-    "ex": "ultimately, the decision rests with the board of directors."
-  },
-  "unique": {
-    "word": "unique",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "very special; the only one of its kind",
-    "cn": "獨特的",
-    "ex": "Each person has a unique set of experiences that shape their perspective."
-  },
-  "visible": {
-    "word": "visible",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "able to be seen",
-    "cn": "可見的",
-    "ex": "The stars are not visible during the day due to the brightness of the sun."
-  },
-  "invisible": {
-    "word": "invisible",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not able to be seen",
-    "cn": "看不見的",
-    "ex": "There are many invisible factors that can influence a situation."
-  },
-  "visibility": {
-    "word": "visibility",
-    "pos": "n.",
-    "cat": "n",
-    "en": "how well you can see",
-    "cn": "可見度",
-    "ex": "The fog reduced visibility on the road, making driving hazardous."
-  },
-  "voluntary": {
-    "word": "voluntary",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "done because you want to, not for money",
-    "cn": "自願的",
-    "ex": "She took a voluntary leave of absence to care for her family."
-  },
-  "volunteer (v)": {
-    "word": "volunteer (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to offer to do something without being paid",
-    "cn": "自願",
-    "ex": "Many people volunteer their time and skills to help community projects."
-  },
-  "volunteer (n)": {
-    "word": "volunteer (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person who works without being paid",
-    "cn": "志願者",
-    "ex": "The event was successful thanks to the hard work of volunteer."
-  }
+ "adapt": {
+  "word": "adapt",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to change a book or story into a film or play",
+  "cn": "改編",
+  "ex": "The director decided to adapt the novel into a screenplay for the film."
+ },
+ "adapt to": {
+  "word": "adapt to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to get used to a new situation",
+  "cn": "適應",
+  "ex": "It took him a few months to adapt to the new work environment."
+ },
+ "adapted": {
+  "word": "adapted",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "changed from a book or story into a film or play",
+  "cn": "改編的",
+  "ex": "The adapted version of the play was well-received by the audience."
+ },
+ "adaptation": {
+  "word": "adaptation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a film or play made from a book or story",
+  "cn": "改編",
+  "ex": "The adaptation of the classic novel into a movie was a huge success."
+ },
+ "adult": {
+  "word": "adult",
+  "pos": "n./adj.",
+  "cat": "adj",
+  "en": "a grown-up person",
+  "cn": "成年人/成年的",
+  "ex": "As an adult, it's important to take responsibility for your actions."
+ },
+ "advocate (v)": {
+  "word": "advocate (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to publicly support an idea",
+  "cn": "提倡",
+  "ex": "Many health experts advocate for a balanced diet and regular exercise."
+ },
+ "advocate (n)": {
+  "word": "advocate (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who publicly supports an idea",
+  "cn": "提倡者",
+  "ex": "She has been a longtime advocate of renewable energy solutions."
+ },
+ "aid (n)": {
+  "word": "aid (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "help such as money or food given to people in need",
+  "cn": "援助",
+  "ex": "The country provided humanitarian aid to the regions affected by the natural disaster."
+ },
+ "aid (v)": {
+  "word": "aid (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to help someone",
+  "cn": "援助",
+  "ex": "The funds will aid in the development of the new community center."
+ },
+ "channel (n)": {
+  "word": "channel (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a TV station",
+  "cn": "頻道",
+  "ex": "The news channel provides updates on current events around the world."
+ },
+ "channel (v)": {
+  "word": "channel (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to direct money or energy toward something",
+  "cn": "引導",
+  "ex": "They channel their resources into developing a new product."
+ },
+ "chemical (n)": {
+  "word": "chemical (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a substance used in chemistry",
+  "cn": "化學品",
+  "ex": "The scientist mixed two chemical together to observe the reaction."
+ },
+ "classical (adj)": {
+  "word": "classical (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "traditional and long-lasting in style",
+  "cn": "經典的",
+  "ex": "She enjoys listening to classical music while studying."
+ },
+ "comprehend": {
+  "word": "comprehend",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to understand something",
+  "cn": "理解",
+  "ex": "It's difficult to comprehend the complexity of the issue without adequate background knowledge."
+ },
+ "comprehensive": {
+  "word": "comprehensive",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "including everything; complete",
+  "cn": "全面的",
+  "ex": "The report provides a comprehensive overview of the economic situation."
+ },
+ "comprehension": {
+  "word": "comprehension",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the ability to understand something",
+  "cn": "理解",
+  "ex": "His comprehension of the material was evident through his well-thought-out responses."
+ },
+ "comprise": {
+  "word": "comprise",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to be made up of certain parts",
+  "cn": "包括",
+  "ex": "The committee comprise members from various departments."
+ },
+ "be comprised of": {
+  "word": "be comprised of",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to be made up of certain parts",
+  "cn": "由...組成",
+  "ex": "The team be comprised of experts from different fields."
+ },
+ "confirm": {
+  "word": "confirm",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to say that something is true or certain",
+  "cn": "確認",
+  "ex": "Please confirm your attendance by replying to the invitation."
+ },
+ "confirmed (adj)": {
+  "word": "confirmed (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "checked and made certain",
+  "cn": "確認的",
+  "ex": "The confirmed appointment will take place on Monday at 10 AM."
+ },
+ "confirmation": {
+  "word": "confirmation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a message that makes something certain",
+  "cn": "確認",
+  "ex": "We are waiting for confirmation from the client before proceeding with the project."
+ },
+ "contrary": {
+  "word": "contrary",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "completely different; opposite",
+  "cn": "相反的",
+  "ex": "Her opinion is contrary to mine, yet we work well together."
+ },
+ "on the contrary": {
+  "word": "on the contrary",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "the opposite is true",
+  "cn": "相反",
+  "ex": "I thought he would be upset, but on the contrary, he was quite pleased."
+ },
+ "contrary to": {
+  "word": "contrary to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "opposite to; not agreeing with",
+  "cn": "與...相反",
+  "ex": "contrary to popular belief, not all spiders are dangerous."
+ },
+ "convert": {
+  "word": "convert",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to change from one form into another",
+  "cn": "轉變",
+  "ex": "They plan to convert the old factory into a modern art gallery."
+ },
+ "converted": {
+  "word": "converted",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "changed into another form",
+  "cn": "被轉變的",
+  "ex": "The converted warehouse now serves as a community center."
+ },
+ "conversion": {
+  "word": "conversion",
+  "pos": "n.",
+  "cat": "n",
+  "en": "changing something into another form",
+  "cn": "轉變",
+  "ex": "The conversion of the building into a school took about a year."
+ },
+ "couple": {
+  "word": "couple",
+  "pos": "n.",
+  "cat": "n",
+  "en": "two people who are married or together",
+  "cn": "夫婦",
+  "ex": "The couple decided to go for a long drive over the weekend."
+ },
+ "a couple of": {
+  "word": "a couple of",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "two or a few",
+  "cn": "一些",
+  "ex": "He brought a couple of friends along to the party."
+ },
+ "decade": {
+  "word": "decade",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a period of ten years",
+  "cn": "十年",
+  "ex": "Over the past decade, the city has seen a dramatic increase in population."
+ },
+ "definite": {
+  "word": "definite",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "certain; sure",
+  "cn": "明確的",
+  "ex": "We need a definite answer by the end of the day to proceed with the plans."
+ },
+ "indefinite": {
+  "word": "indefinite",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "with no fixed end",
+  "cn": "無限的",
+  "ex": "The project has been put on an indefinite hold due to lack of funding."
+ },
+ "deny": {
+  "word": "deny",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to say that something is not true",
+  "cn": "否認",
+  "ex": "The politician had to deny the allegations made against him."
+ },
+ "denial": {
+  "word": "denial",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a statement that something is not true",
+  "cn": "否認",
+  "ex": "His denial of the accusations didn't convince everyone."
+ },
+ "differ from": {
+  "word": "differ from",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to be different from something",
+  "cn": "與...不同",
+  "ex": "The policies of this administration differ from those of the previous one."
+ },
+ "differentiate": {
+  "word": "differentiate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to see or show the difference between things",
+  "cn": "區分",
+  "ex": "It's important to differentiate between facts and opinions."
+ },
+ "differentiation": {
+  "word": "differentiation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of showing differences",
+  "cn": "區別",
+  "ex": "The differentiation of tasks within the team led to a more efficient workflow."
+ },
+ "dispose of": {
+  "word": "dispose of",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to get rid of something",
+  "cn": "處理",
+  "ex": "Please dispose of your trash properly to maintain cleanliness."
+ },
+ "be disposed to vtend to v": {
+  "word": "be disposed to V=tend to V",
+  "pos": "adj.",
+  "cat": "phr",
+  "en": "to be likely to do something",
+  "cn": "傾向於",
+  "ex": "She be disposed to V agree with the proposal, given its benefits."
+ },
+ "disposal": {
+  "word": "disposal",
+  "pos": "n.",
+  "cat": "n",
+  "en": "throwing something away",
+  "cn": "處理掉丟棄",
+  "ex": "The disposal of hazardous waste requires special procedures to ensure safety."
+ },
+ "dynamic (n)": {
+  "word": "dynamic (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the forces that cause change in a situation",
+  "cn": "動態",
+  "ex": "The dynamic of the market changes rapidly, requiring businesses to adapt quickly."
+ },
+ "eliminate": {
+  "word": "eliminate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to remove something completely",
+  "cn": "消除，淘汰",
+  "ex": "They aim to eliminate the barriers preventing access to education."
+ },
+ "eliminated": {
+  "word": "eliminated",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "removed or taken out of a competition",
+  "cn": "被消除的被淘汰的",
+  "ex": "The eliminated risks allowed the project to proceed smoothly."
+ },
+ "elimination": {
+  "word": "elimination",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of removing something",
+  "cn": "消除",
+  "ex": "The elimination of errors in the data set was crucial for accurate analysis."
+ },
+ "empirical": {
+  "word": "empirical",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "based on what you see and test",
+  "cn": "經驗的",
+  "ex": "The scientist used an empirical approach to test the hypothesis."
+ },
+ "equip": {
+  "word": "equip",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give someone the tools they need",
+  "cn": "裝備",
+  "ex": "The organization plans to equip the local schools with new computers."
+ },
+ "be equipped with": {
+  "word": "be equipped with",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to have the tools or things you need",
+  "cn": "配備有",
+  "ex": "The new facility be equipped with modern laboratories and state-of-the-art technology."
+ },
+ "well-equipped": {
+  "word": "well-equipped",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "having all the right tools",
+  "cn": "裝備良好的",
+  "ex": "The well-equipped gym has everything needed for a complete workout."
+ },
+ "equipment": {
+  "word": "equipment",
+  "pos": "n.",
+  "cat": "n",
+  "en": "tools or machines used for a job",
+  "cn": "設備",
+  "ex": "Proper maintenance of equipment is essential for ensuring long-term functionality."
+ },
+ "extract (n)": {
+  "word": "extract (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a substance taken from a plant or food",
+  "cn": "提取物",
+  "ex": "The vanilla extract added a wonderful aroma to the baked goods."
+ },
+ "extract (v)": {
+  "word": "extract (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to take something out",
+  "cn": "提取",
+  "ex": "They managed to extract valuable information from the old documents."
+ },
+ "extracted (adj)": {
+  "word": "extracted (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "taken out of something",
+  "cn": "提取的",
+  "ex": "The extracted data was analyzed to identify patterns."
+ },
+ "file (n)": {
+  "word": "file (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a collection of information on a computer",
+  "cn": "文件",
+  "ex": "Please save the document as a PDF file before emailing it."
+ },
+ "file (v)": {
+  "word": "file (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to officially send a document",
+  "cn": "提交",
+  "ex": "She will file the report by the end of the day."
+ },
+ "finite": {
+  "word": "finite",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "having an end or limit",
+  "cn": "有限的",
+  "ex": "Resources are finite, so we need to use them wisely."
+ },
+ "infinite": {
+  "word": "infinite",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "without end or limit",
+  "cn": "無限的",
+  "ex": "The universe is vast and seemingly infinite."
+ },
+ "infinity": {
+  "word": "infinity",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something without end",
+  "cn": "無限",
+  "ex": "The concept of infinity is difficult to fully grasp."
+ },
+ "found": {
+  "word": "found",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to start a company or organization",
+  "cn": "創立",
+  "ex": "They plan to found a non-profit organization to support education in underprivileged areas."
+ },
+ "be founded": {
+  "word": "be founded",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to be started or created",
+  "cn": "被創立",
+  "ex": "The charity be founded in 2005 with the mission of alleviating poverty."
+ },
+ "founder": {
+  "word": "founder",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who starts a company",
+  "cn": "創始人",
+  "ex": "The founder of the company is known for his innovative ideas and charismatic leadership."
+ },
+ "foundation ()": {
+  "word": "foundation (基礎)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the basic part that supports something",
+  "cn": "基礎",
+  "ex": "A strong foundation in mathematics is essential for pursuing a degree in engineering."
+ },
+ "foundation ()__2": {
+  "word": "foundation (基金會)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "an organization that gives money to help others",
+  "cn": "基金會",
+  "ex": "The foundation aims to promote educational initiatives in developing countries."
+ },
+ "globe": {
+  "word": "globe",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the earth",
+  "cn": "地球",
+  "ex": "Climate change is a pressing issue facing the globe."
+ },
+ "global": {
+  "word": "global",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "about the whole world",
+  "cn": "全球的",
+  "ex": "The pandemic has had a global impact on economies worldwide."
+ },
+ "globally": {
+  "word": "globally",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "around the whole world",
+  "cn": "全球地",
+  "ex": "The company is expanding globally to reach new markets."
+ },
+ "grade (v)": {
+  "word": "grade (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give a mark to schoolwork",
+  "cn": "給...打分",
+  "ex": "The teacher took a long time to grade the final exams due to the large number of students."
+ },
+ "grade (n)": {
+  "word": "grade (n)等級",
+  "pos": "n.",
+  "cat": "phr",
+  "en": "a level of quality or difficulty",
+  "cn": "等級",
+  "ex": "The grade of difficulty for this video game increases as you progress through the levels."
+ },
+ "grade (n)__2": {
+  "word": "grade (n)成績",
+  "pos": "n.",
+  "cat": "phr",
+  "en": "a mark for schoolwork",
+  "cn": "成績",
+  "ex": "He was happy with his grade on the midterm exam."
+ },
+ "guarantee (v)": {
+  "word": "guarantee (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to promise something",
+  "cn": "保證",
+  "ex": "We guarantee satisfaction or your money back."
+ },
+ "guarantee (n)": {
+  "word": "guarantee (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a written promise to repair a product",
+  "cn": "保證",
+  "ex": "The product comes with a one-year guarantee for repairs."
+ },
+ "guaranteed (adj)": {
+  "word": "guaranteed (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "certain to happen",
+  "cn": "保證的",
+  "ex": "With the team's strong lineup, victory was almost guaranteed."
+ },
+ "hierarchical": {
+  "word": "hierarchical",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "arranged by rank or level",
+  "cn": "分層的",
+  "ex": "The company has a hierarchical structure with clear lines of authority."
+ },
+ "hierarchy": {
+  "word": "hierarchy",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a system of levels from high to low",
+  "cn": "等級制度",
+  "ex": "Understanding the hierarchy within the organization is crucial for effective communication."
+ },
+ "identical to": {
+  "word": "identical to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "exactly the same as",
+  "cn": "與...相同",
+  "ex": "The results of the experiment were nearly identical to those of the previous study."
+ },
+ "ideology": {
+  "word": "ideology",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a set of political beliefs",
+  "cn": "意識形態",
+  "ex": "Different political ideology often lead to heated debates."
+ },
+ "infer": {
+  "word": "infer",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to guess something from what you know",
+  "cn": "推斷",
+  "ex": "From the evidence provided, we can infer that the suspect had a motive."
+ },
+ "inferred (adj)": {
+  "word": "inferred (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "guessed from what you know",
+  "cn": "推斷的",
+  "ex": "The inferred conclusions from the data should be taken with caution."
+ },
+ "innovate": {
+  "word": "innovate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make new ideas or ways of doing things",
+  "cn": "創新",
+  "ex": "Companies that fail to innovate risk falling behind in the competitive market."
+ },
+ "innovative": {
+  "word": "innovative",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "using new ideas",
+  "cn": "創新的",
+  "ex": "Their innovative approach to teaching engages students in active learning."
+ },
+ "innovation": {
+  "word": "innovation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a new idea or way of doing things",
+  "cn": "創新",
+  "ex": "The tech industry is driven by constant innovation and development."
+ },
+ "insert": {
+  "word": "insert",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to put something into something else",
+  "cn": "插入",
+  "ex": "Please insert your credit card into the machine to complete the transaction."
+ },
+ "inserted (adj)": {
+  "word": "inserted (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "put into something else",
+  "cn": "已插入的",
+  "ex": "The inserted chip improved the device's performance significantly."
+ },
+ "insertion": {
+  "word": "insertion",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of putting something into something",
+  "cn": "插入",
+  "ex": "The insertion of the new data skewed the results of the analysis."
+ },
+ "intervene": {
+  "word": "intervene",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to step in to help or stop something",
+  "cn": "介入",
+  "ex": "The government decided to intervene in the market to stabilize prices."
+ },
+ "intervened (adj)": {
+  "word": "intervened (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "done to help or stop a problem",
+  "cn": "介入的",
+  "ex": "The intervened measures helped prevent a larger crisis."
+ },
+ "intervention": {
+  "word": "intervention",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of stepping in to help",
+  "cn": "介入",
+  "ex": "Early intervention is crucial in managing the disease effectively."
+ },
+ "isolate": {
+  "word": "isolate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to keep someone or something apart",
+  "cn": "隔離",
+  "ex": "The researchers aim to isolate the cause of the problem."
+ },
+ "isolated (adj)": {
+  "word": "isolated (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "alone; far from others",
+  "cn": "隔離的",
+  "ex": "The isolated community had its own unique traditions and customs."
+ },
+ "isolation": {
+  "word": "isolation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "being alone or apart",
+  "cn": "隔離",
+  "ex": "The isolation of the virus was a critical step in developing a vaccine."
+ },
+ "medium": {
+  "word": "medium",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a way of sending information",
+  "cn": "媒介",
+  "ex": "The artist chose a unique medium for his sculpture, utilizing recycled materials."
+ },
+ "media": {
+  "word": "media",
+  "pos": "n.",
+  "cat": "n",
+  "en": "TV, radio, newspapers and the internet",
+  "cn": "媒體",
+  "ex": "The media plays a crucial role in shaping public opinion."
+ },
+ "mode": {
+  "word": "mode",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a way of doing something",
+  "cn": "模式",
+  "ex": "Switching the application to dark mode helps reduce eye strain."
+ },
+ "paradigm": {
+  "word": "paradigm",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a model or example of how to think",
+  "cn": "範例",
+  "ex": "The scientist challenged the existing paradigm with her groundbreaking research."
+ },
+ "phenomenon": {
+  "word": "phenomenon",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something that happens and can be seen",
+  "cn": "現象",
+  "ex": "The migration of monarch butterflies is a fascinating natural phenomenon."
+ },
+ "prior to": {
+  "word": "prior to",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "before",
+  "cn": "在...之前",
+  "ex": "You should complete all required training prior to starting the job."
+ },
+ "priority": {
+  "word": "priority",
+  "pos": "n.",
+  "cat": "n",
+  "en": "something more important than other things",
+  "cn": "優先權",
+  "ex": "Health and safety are of the highest priority in this facility."
+ },
+ "prioritize": {
+  "word": "prioritize",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to decide what is most important",
+  "cn": "給...擺列優先順序",
+  "ex": "It's important to prioritize tasks based on their urgency and importance."
+ },
+ "prohibit": {
+  "word": "prohibit",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to officially not allow something",
+  "cn": "禁止",
+  "ex": "The law prohibit smoking in public places to protect the health of non-smokers."
+ },
+ "prohibited (adj)": {
+  "word": "prohibited (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not allowed by law or rule",
+  "cn": "被禁止的",
+  "ex": "The possession of prohibited substances can lead to severe legal consequences."
+ },
+ "prohibition": {
+  "word": "prohibition",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a law that stops something",
+  "cn": "禁令",
+  "ex": "The prohibition on alcohol during the 1920s led to the rise of speakeasies."
+ },
+ "publish": {
+  "word": "publish",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to print and sell a book or magazine",
+  "cn": "出版",
+  "ex": "She managed to publish her first book at the age of twenty."
+ },
+ "published (adj)": {
+  "word": "published (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "printed and made public",
+  "cn": "出版的",
+  "ex": "The published works of the author have been translated into multiple languages."
+ },
+ "publisher": {
+  "word": "publisher",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a company that publishes books",
+  "cn": "出版商",
+  "ex": "The publisher decided to print a second edition due to high demand."
+ },
+ "publication": {
+  "word": "publication",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a book or magazine that is published",
+  "cn": "出版物",
+  "ex": "The publication received positive reviews from the critics."
+ },
+ "quote (v)": {
+  "word": "quote (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to repeat someone's exact words",
+  "cn": "引用",
+  "ex": "It's crucial to quote reputable sources in your research paper."
+ },
+ "quote (n)": {
+  "word": "quote (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "someone's exact words repeated",
+  "cn": "引文",
+  "ex": "He started his speech with a quote from Nelson Mandela."
+ },
+ "quotation": {
+  "word": "quotation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "someone's exact words repeated",
+  "cn": "引文",
+  "ex": "The quotation was taken from a speech by Martin Luther King Jr."
+ },
+ "quotation__2": {
+  "word": "quotation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a price given for work",
+  "cn": "報價",
+  "ex": "Please provide a quotation for the services you will be providing."
+ },
+ "release a hostage (v)": {
+  "word": "release a hostage (v) 釋放",
+  "pos": "v.",
+  "cat": "phr",
+  "en": "to set someone free",
+  "cn": "釋放人質",
+  "ex": "The kidnappers agreed to release a hostage after the ransom was paid."
+ },
+ "release pressure": {
+  "word": "release pressure",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to let out pressure",
+  "cn": "釋放壓力",
+  "ex": "Regular exercise is a good way to release pressure and manage stress."
+ },
+ "release a song album": {
+  "word": "release a song /album",
+  "pos": "phr.",
+  "cat": "phr",
+  "en": "to make a song or album available",
+  "cn": "發行歌曲/專輯",
+  "ex": "The band is excited to release a song/album next month after a year of recording and production."
+ },
+ "released": {
+  "word": "released",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "made available to the public",
+  "cn": "已發行的",
+  "ex": "The released album received critical acclaim and topped the charts."
+ },
+ "release (n)": {
+  "word": "release (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of making something available",
+  "cn": "發行",
+  "ex": "The release of the software update was delayed due to some unexpected bugs."
+ },
+ "reverse (n)": {
+  "word": "reverse (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "going backward",
+  "cn": "反轉",
+  "ex": "Driving in reverse requires careful attention to avoid accidents."
+ },
+ "reverse (v)": {
+  "word": "reverse (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to change something to the opposite",
+  "cn": "反轉",
+  "ex": "It's difficult to reverse the effects of pollution on the environment."
+ },
+ "reversible": {
+  "word": "reversible",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "able to be changed back",
+  "cn": "可逆的",
+  "ex": "The damage to the ecosystem is not reversible without immediate action."
+ },
+ "irreversible": {
+  "word": "irreversible",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not able to be changed back",
+  "cn": "不可逆的",
+  "ex": "The decision could have irreversible consequences, so it should be considered carefully."
+ },
+ "simulate": {
+  "word": "simulate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to copy how something real works",
+  "cn": "模擬",
+  "ex": "Engineers simulate different scenarios to test the resilience of the structure."
+ },
+ "simulated (adj)": {
+  "word": "simulated (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "made to look like the real thing",
+  "cn": "模擬的",
+  "ex": "The simulated environment helps researchers study behavior in controlled settings."
+ },
+ "simulation": {
+  "word": "simulation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a model or copy of a real situation",
+  "cn": "模擬",
+  "ex": "The simulation allowed the team to predict potential outcomes before making a decision."
+ },
+ "sole (adj)": {
+  "word": "sole (adj)",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "only; the only one",
+  "cn": "唯一的",
+  "ex": "She is the sole heir to the family fortune."
+ },
+ "solely": {
+  "word": "solely",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "only",
+  "cn": "唯一地",
+  "ex": "The decision was based solely on the evidence presented."
+ },
+ "somewhat": {
+  "word": "somewhat",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "a little; to some degree",
+  "cn": "有些",
+  "ex": "The results were somewhat surprising given the lack of preparation."
+ },
+ "submit": {
+  "word": "submit",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give something in for a decision",
+  "cn": "提交",
+  "ex": "Please submit your application by the deadline to be considered."
+ },
+ "submitted": {
+  "word": "submitted",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "given in for a decision",
+  "cn": "已提交的",
+  "ex": "The submitted documents are under review by the committee."
+ },
+ "submission": {
+  "word": "submission",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of giving something in",
+  "cn": "提交",
+  "ex": "The deadline for submission of proposals is next Friday."
+ },
+ "success": {
+  "word": "success",
+  "pos": "n.",
+  "cat": "n",
+  "en": "getting what you want",
+  "cn": "成功",
+  "ex": "Hard work and determination are key factors for success."
+ },
+ "succeed ()": {
+  "word": "succeed (成功)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to do what you tried to do",
+  "cn": "成功",
+  "ex": "With enough effort, you can succeed in achieving your goals."
+ },
+ "succeed ()__2": {
+  "word": "succeed (繼承)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to take over a job after someone",
+  "cn": "繼承",
+  "ex": "She will succeed her father as the CEO of the company."
+ },
+ "successive": {
+  "word": "successive",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "following one after another",
+  "cn": "連續的",
+  "ex": "The team secured successive victories in the tournament."
+ },
+ "successful": {
+  "word": "successful",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "having good results",
+  "cn": "成功的",
+  "ex": "The successful entrepreneur shared his journey and experiences in a recent interview."
+ },
+ "survive": {
+  "word": "survive",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to stay alive",
+  "cn": "生存",
+  "ex": "It's remarkable how some plants can survive in extremely harsh climates."
+ },
+ "survival": {
+  "word": "survival",
+  "pos": "n.",
+  "cat": "n",
+  "en": "staying alive",
+  "cn": "生存",
+  "ex": "The survival of the fittest is a concept derived from evolutionary theory."
+ },
+ "survivor": {
+  "word": "survivor",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who stays alive after danger",
+  "cn": "生還者",
+  "ex": "The survivor of the accident were rescued and provided medical attention."
+ },
+ "thesis": {
+  "word": "thesis",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a long piece of writing for a university degree",
+  "cn": "論文",
+  "ex": "She is currently working on her thesis which explores the impacts of social media."
+ },
+ "topic": {
+  "word": "topic",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a subject people talk or write about",
+  "cn": "主題",
+  "ex": "The topic of discussion for today's meeting is improving team collaboration."
+ },
+ "transmit": {
+  "word": "transmit",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to send signals or messages",
+  "cn": "傳送",
+  "ex": "The radio tower is used to transmit signals across long distances."
+ },
+ "transmitted": {
+  "word": "transmitted",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "sent or passed on",
+  "cn": "傳送的",
+  "ex": "The transmitted data enabled researchers to analyze the situation remotely."
+ },
+ "transmission": {
+  "word": "transmission",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of sending signals or messages",
+  "cn": "傳送",
+  "ex": "The transmission of cultural values occurs through various societal institutions."
+ },
+ "ultimate": {
+  "word": "ultimate",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "final; most important",
+  "cn": "最終的",
+  "ex": "The ultimate goal is to achieve a sustainable and inclusive economy."
+ },
+ "ultimately": {
+  "word": "ultimately",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in the end",
+  "cn": "最終",
+  "ex": "ultimately, the decision rests with the board of directors."
+ },
+ "unique": {
+  "word": "unique",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "very special; the only one of its kind",
+  "cn": "獨特的",
+  "ex": "Each person has a unique set of experiences that shape their perspective."
+ },
+ "visible": {
+  "word": "visible",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "able to be seen",
+  "cn": "可見的",
+  "ex": "The stars are not visible during the day due to the brightness of the sun."
+ },
+ "invisible": {
+  "word": "invisible",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not able to be seen",
+  "cn": "看不見的",
+  "ex": "Success depends on many invisible factors that we cannot see directly."
+ },
+ "visibility": {
+  "word": "visibility",
+  "pos": "n.",
+  "cat": "n",
+  "en": "how well you can see",
+  "cn": "可見度",
+  "ex": "The fog reduced visibility on the road, making driving hazardous."
+ },
+ "voluntary": {
+  "word": "voluntary",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "done because you want to, not for money",
+  "cn": "自願的",
+  "ex": "She took a voluntary leave of absence to care for her family."
+ },
+ "volunteer (v)": {
+  "word": "volunteer (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to offer to do something without being paid",
+  "cn": "自願",
+  "ex": "Many people volunteer their time and skills to help community projects."
+ },
+ "volunteer (n)": {
+  "word": "volunteer (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person who works without being paid",
+  "cn": "志願者",
+  "ex": "The event was successful thanks to the hard work of volunteer."
+ }
 };
 
 const QUESTION_POOL = [
-  [
-    "adapt",
-    "The director decided to __________ the novel into a screenplay for the film.",
-    "導演決定將小說改編成電影劇本。",
-    [
-      "director",
-      "decided",
-      "novel"
-    ]
-  ],
-  [
-    "adapt to",
-    "It took him a few months to __________ to the new work environment.",
-    "他花了幾個月時間適應新的工作環境。",
-    [
-      "months",
-      "environment"
-    ]
-  ],
-  [
-    "adapted",
-    "The __________ version of the play was well-received by the audience.",
-    "觀眾對改編版的戲劇反應熱烈。",
-    [
-      "version",
-      "well-received",
-      "audience"
-    ]
-  ],
-  [
-    "adaptation",
-    "The __________ of the classic novel into a movie was a huge success.",
-    "將經典小說改編成電影是一個巨大的成功。",
-    [
-      "classic",
-      "novel",
-      "movie"
-    ]
-  ],
-  [
-    "adult",
-    "As an __________, it's important to take responsibility for your actions.",
-    "作為一個成年人，對自己的行為負責是很重要的。",
-    [
-      "important",
-      "responsibility",
-      "actions"
-    ]
-  ],
-  [
-    "advocate (v)",
-    "Many health experts __________ for a balanced diet and regular exercise.",
-    "許多健康專家提倡均衡飲食和定期運動。",
-    [
-      "health",
-      "experts",
-      "balanced"
-    ]
-  ],
-  [
-    "advocate (n)",
-    "She has been a longtime __________ of renewable energy solutions.",
-    "她長期以來一直是可再生能源解決方案的提倡者。",
-    [
-      "longtime",
-      "renewable",
-      "energy"
-    ]
-  ],
-  [
-    "aid (n)",
-    "The country provided humanitarian __________ to the regions affected by the natural disaster.",
-    "該國向受自然災害影響的地區提供了人道援助。",
-    [
-      "country",
-      "provided",
-      "humanitarian"
-    ]
-  ],
-  [
-    "aid (v)",
-    "The funds will __________ in the development of the new community center.",
-    "這些資金將援助新社區中心的發展。",
-    [
-      "funds",
-      "development",
-      "community"
-    ]
-  ],
-  [
-    "channel (n)",
-    "The news __________ provides updates on current events around the world.",
-    "新聞頻道提供了世界各地的最新事件更新。",
-    [
-      "provides",
-      "updates",
-      "current"
-    ]
-  ],
-  [
-    "channel (v)",
-    "They __________ their resources into developing a new product.",
-    "他們將資源引導到開發新產品中。",
-    [
-      "resources",
-      "developing",
-      "product"
-    ]
-  ],
-  [
-    "chemical (n)",
-    "The scientist mixed two __________ together to observe the reaction.",
-    "科學家將兩種化學品混合在一起以觀察反應。",
-    [
-      "scientist",
-      "mixed",
-      "together"
-    ]
-  ],
-  [
-    "classical (adj)",
-    "She enjoys listening to __________ music while studying.",
-    "她喜歡在學習時聽經典音樂。",
-    [
-      "enjoys",
-      "listening",
-      "music"
-    ]
-  ],
-  [
-    "comprehend",
-    "It's difficult to __________ the complexity of the issue without adequate background knowledge.",
-    "如果沒有足夠的背景知識，很難理解這個問題的復雜性。",
-    [
-      "difficult",
-      "complexity",
-      "issue"
-    ]
-  ],
-  [
-    "comprehensive",
-    "The report provides a __________ overview of the economic situation.",
-    "該報告提供了經濟形勢的全面概述。",
-    [
-      "report",
-      "provides",
-      "overview"
-    ]
-  ],
-  [
-    "comprehension",
-    "His __________ of the material was evident through his well-thought-out responses.",
-    "他對材料的理解通過他經過深思熟慮的回應表現得淋漓盡致。",
-    [
-      "material",
-      "evident",
-      "well-thought-out"
-    ]
-  ],
-  [
-    "comprise",
-    "The committee __________ members from various departments.",
-    "委員會包括來自各個部門的成員。",
-    [
-      "committee",
-      "members",
-      "various"
-    ]
-  ],
-  [
-    "be comprised of",
-    "The team is __________ experts from different fields.",
-    "該團隊由來自不同領域的專家組成。",
-    [
-      "experts",
-      "different",
-      "fields"
-    ]
-  ],
-  [
-    "confirm",
-    "Please __________ your attendance by replying to the invitation.",
-    "請通過回覆邀請來確認您的出席。",
-    [
-      "please",
-      "attendance",
-      "replying"
-    ]
-  ],
-  [
-    "confirmed (adj)",
-    "The __________ appointment will take place on Monday at 10 AM.",
-    "確認的約會將在星期一上午10點舉行。",
-    [
-      "appointment",
-      "place",
-      "monday"
-    ]
-  ],
-  [
-    "confirmation",
-    "We are waiting for __________ from the client before proceeding with the project.",
-    "我們正在等待客戶的確認，然後再繼續進行該項目。",
-    [
-      "waiting",
-      "client",
-      "proceeding"
-    ]
-  ],
-  [
-    "contrary",
-    "Her opinion is __________ to mine, yet we work well together.",
-    "她的意見與我的相反，但我們合作得很好。",
-    [
-      "opinion",
-      "together"
-    ]
-  ],
-  [
-    "on the contrary",
-    "I thought he would be upset, but __________, he was quite pleased.",
-    "我以為他會生氣，但相反，他非常高興。",
-    [
-      "thought",
-      "upset",
-      "quite"
-    ]
-  ],
-  [
-    "contrary to",
-    "__________ popular belief, not all spiders are dangerous.",
-    "與普遍看法相反，並非所有蜘蛛都是危險的。",
-    [
-      "popular",
-      "belief",
-      "spiders"
-    ]
-  ],
-  [
-    "convert",
-    "They plan to __________ the old factory into a modern art gallery.",
-    "他們計劃將舊工廠轉變為現代藝術畫廊。",
-    [
-      "factory",
-      "modern",
-      "gallery"
-    ]
-  ],
-  [
-    "converted",
-    "The __________ warehouse now serves as a community center.",
-    "被轉變的倉庫現在作為社區中心使用。",
-    [
-      "warehouse",
-      "serves",
-      "community"
-    ]
-  ],
-  [
-    "conversion",
-    "The __________ of the building into a school took about a year.",
-    "將建築物轉變為學校大約花了一年的時間。",
-    [
-      "building",
-      "school"
-    ]
-  ],
-  [
-    "couple",
-    "The __________ decided to go for a long drive over the weekend.",
-    "這對夫婦決定在周末時出去長途驅車。",
-    [
-      "decided",
-      "drive",
-      "weekend"
-    ]
-  ],
-  [
-    "a couple of",
-    "He brought __________ friends along to the party.",
-    "他帶了一對朋友參加聚會。",
-    [
-      "brought",
-      "friends",
-      "along"
-    ]
-  ],
-  [
-    "decade",
-    "Over the past __________, the city has seen a dramatic increase in population.",
-    "在過去的十年中，城市的人口急劇增加。",
-    [
-      "dramatic",
-      "increase",
-      "population"
-    ]
-  ],
-  [
-    "definite",
-    "We need a __________ answer by the end of the day to proceed with the plans.",
-    "我們需要在一天結束時得到明確的答案才能繼續計劃。",
-    [
-      "answer",
-      "proceed",
-      "plans"
-    ]
-  ],
-  [
-    "indefinite",
-    "The project has been put on an __________ hold due to lack of funding.",
-    "由於缺乏資金，該項目已被無限期擱置。",
-    [
-      "project",
-      "funding"
-    ]
-  ],
-  [
-    "deny",
-    "The politician had to __________ the allegations made against him.",
-    "政治人士不得不否認對他提出的指控。",
-    [
-      "politician",
-      "allegations",
-      "against"
-    ]
-  ],
-  [
-    "denial",
-    "His __________ of the accusations didn't convince everyone.",
-    "他對指控的否認並未使每個人信服。",
-    [
-      "accusations",
-      "didn't",
-      "convince"
-    ]
-  ],
-  [
-    "differ from",
-    "The policies of this administration __________ those of the previous one.",
-    "這屆政府的政策與上一屆的政策不同。",
-    [
-      "policies",
-      "administration",
-      "previous"
-    ]
-  ],
-  [
-    "differentiate",
-    "It's important to __________ between facts and opinions.",
-    "區分事實和意見非常重要。",
-    [
-      "important",
-      "between",
-      "facts"
-    ]
-  ],
-  [
-    "differentiation",
-    "The __________ of tasks within the team led to a more efficient workflow.",
-    "團隊內部的任務區別使工作流程更為高效。",
-    [
-      "tasks",
-      "within",
-      "efficient"
-    ]
-  ],
-  [
-    "dispose of",
-    "Please __________ your trash properly to maintain cleanliness.",
-    "請妥善處理您的垃圾以保持清潔。",
-    [
-      "please",
-      "trash",
-      "properly"
-    ]
-  ],
-  [
-    "be disposed to vtend to v",
-    "She is __________ to agree with the proposal given its benefits.",
-    "鑑於其好處，她傾向於同意該提議。",
-    [
-      "agree",
-      "proposal",
-      "given"
-    ]
-  ],
-  [
-    "disposal",
-    "The __________ of hazardous waste requires special procedures to ensure safety.",
-    "危險廢物的處理需要特殊程序以確保安全。",
-    [
-      "hazardous",
-      "waste",
-      "requires"
-    ]
-  ],
-  [
-    "dynamic (n)",
-    "The __________ of the market changes rapidly, requiring businesses to adapt quickly.",
-    "市場的動態變化很快，要求企業迅速適應。",
-    [
-      "market",
-      "changes",
-      "rapidly"
-    ]
-  ],
-  [
-    "eliminate",
-    "They aim to __________ the barriers preventing access to education.",
-    "他們的目標是消除阻止獲取教育的障礙。",
-    [
-      "barriers",
-      "preventing",
-      "access"
-    ]
-  ],
-  [
-    "eliminated",
-    "The __________ risks allowed the project to proceed smoothly.",
-    "被消除的風險使項目得以順利進行。",
-    [
-      "risks",
-      "allowed",
-      "project"
-    ]
-  ],
-  [
-    "elimination",
-    "The __________ of errors in the data set was crucial for accurate analysis.",
-    "數據集中的錯誤消除對於準確分析至關重要。",
-    [
-      "errors",
-      "crucial",
-      "accurate"
-    ]
-  ],
-  [
-    "empirical",
-    "The scientist used an __________ approach to test the hypothesis.",
-    "科學家使用經驗方法測試假設。",
-    [
-      "scientist",
-      "approach",
-      "hypothesis"
-    ]
-  ],
-  [
-    "equip",
-    "The organization plans to __________ the local schools with new computers.",
-    "該組織計劃為當地學校裝備新電腦。",
-    [
-      "organization",
-      "plans",
-      "local"
-    ]
-  ],
-  [
-    "be equipped with",
-    "The new facility is __________ modern laboratories and state-of-the-art technology.",
-    "新設施配備有現代實驗室和最先進的技術。",
-    [
-      "facility",
-      "modern",
-      "laboratories"
-    ]
-  ],
-  [
-    "well-equipped",
-    "The __________ gym has everything needed for a complete workout.",
-    "裝備良好的健身房擁有完成全部運動所需的一切。",
-    [
-      "everything",
-      "needed",
-      "complete"
-    ]
-  ],
-  [
-    "equipment",
-    "Proper maintenance of __________ is essential for ensuring long-term functionality.",
-    "正確維護設備對於確保長期功能至關重要。",
-    [
-      "proper",
-      "maintenance",
-      "essential"
-    ]
-  ],
-  [
-    "extract (n)",
-    "The vanilla __________ added a wonderful aroma to the baked goods.",
-    "香草提取物為烘焙食品增添了美妙的香氣。",
-    [
-      "vanilla",
-      "added",
-      "wonderful"
-    ]
-  ],
-  [
-    "extract (v)",
-    "They managed to __________ valuable information from the old documents.",
-    "他們設法從舊文件中提取有價值的信息。",
-    [
-      "managed",
-      "valuable",
-      "information"
-    ]
-  ],
-  [
-    "extracted (adj)",
-    "The __________ data was analyzed to identify patterns.",
-    "提取的數據被分析以識別模式。",
-    [
-      "analyzed",
-      "identify",
-      "patterns"
-    ]
-  ],
-  [
-    "file (n)",
-    "Please save the document as a PDF __________ before emailing it.",
-    "請在通過電子郵件發送之前將文檔另存為PDF文件。",
-    [
-      "please",
-      "document",
-      "emailing"
-    ]
-  ],
-  [
-    "file (v)",
-    "She will __________ the report by the end of the day.",
-    "她將在一天結束時提交報告。",
-    [
-      "report"
-    ]
-  ],
-  [
-    "finite",
-    "Resources are __________, so we need to use them wisely.",
-    "資源是有限的，所以我們需要明智地使用它們。",
-    [
-      "resources",
-      "wisely"
-    ]
-  ],
-  [
-    "infinite",
-    "The universe is vast and seemingly __________.",
-    "宇宙是廣大且看似無限的。",
-    [
-      "universe",
-      "seemingly"
-    ]
-  ],
-  [
-    "infinity",
-    "The concept of __________ is difficult to fully grasp.",
-    "無限的概念很難完全理解。",
-    [
-      "concept",
-      "difficult",
-      "fully"
-    ]
-  ],
-  [
-    "found",
-    "They plan to __________ a non-profit organization to support education in underprivileged areas.",
-    "他們計劃創立一個非盈利組織以支持貧困地區的教育。",
-    [
-      "non-profit",
-      "organization",
-      "support"
-    ]
-  ],
-  [
-    "be founded",
-    "The charity was __________ in 2005 with the mission of alleviating poverty.",
-    "該慈善機構於2005年成立，旨在減輕貧困。",
-    [
-      "charity",
-      "mission",
-      "alleviating"
-    ]
-  ],
-  [
-    "founder",
-    "The __________ of the company is known for his innovative ideas and charismatic leadership.",
-    "公司的創始人以其創新思想和富有感召力的領導而著稱。",
-    [
-      "company",
-      "known",
-      "innovative"
-    ]
-  ],
-  [
-    "foundation ()",
-    "A strong __________ in mathematics is essential for pursuing a degree in engineering.",
-    "在數學上有堅實的基礎對於攻讀工程學位至關重要。",
-    [
-      "strong",
-      "mathematics",
-      "essential"
-    ]
-  ],
-  [
-    "foundation ()__2",
-    "The __________ aims to promote educational initiatives in developing countries.",
-    "該基金會旨在促進發展中國家的教育倡議。",
-    [
-      "promote",
-      "educational",
-      "initiatives"
-    ]
-  ],
-  [
-    "globe",
-    "Climate change is a pressing issue facing the __________.",
-    "氣候變化是地球面臨的一個迫切問題。",
-    [
-      "climate",
-      "change",
-      "pressing"
-    ]
-  ],
-  [
-    "global",
-    "The pandemic has had a __________ impact on economies worldwide.",
-    "大流行病對全球經濟產生了全球性影響。",
-    [
-      "pandemic",
-      "impact",
-      "economies"
-    ]
-  ],
-  [
-    "globally",
-    "The company is expanding __________ to reach new markets.",
-    "公司正在全球範圍內擴展以開拓新市場。",
-    [
-      "company",
-      "expanding",
-      "reach"
-    ]
-  ],
-  [
-    "grade (v)",
-    "The teacher took a long time to __________ the final exams due to the large number of students.",
-    "由於學生人數眾多，老師花了很長時間給期末考試打分。",
-    [
-      "teacher",
-      "final",
-      "exams"
-    ]
-  ],
-  [
-    "grade (n)",
-    "The __________ of difficulty for this video game increases as you progress through the levels.",
-    "隨著你在關卡中的進步，這款視頻遊戲的難度等級會增加。",
-    [
-      "difficulty",
-      "video",
-      "increases"
-    ]
-  ],
-  [
-    "grade (n)__2",
-    "He was happy with his __________ on the midterm exam.",
-    "他對期中考試的成績感到滿意。",
-    [
-      "happy",
-      "midterm"
-    ]
-  ],
-  [
-    "guarantee (v)",
-    "We __________ satisfaction or your money back.",
-    "我們保證滿意，否則退款。",
-    [
-      "satisfaction",
-      "money"
-    ]
-  ],
-  [
-    "guarantee (n)",
-    "The product comes with a one-year __________ for repairs.",
-    "產品附帶一年的維修保證。",
-    [
-      "product",
-      "comes",
-      "one-year"
-    ]
-  ],
-  [
-    "guaranteed (adj)",
-    "With the team's strong lineup, victory was almost __________.",
-    "有了團隊的強大陣容，勝利幾乎是保證的。",
-    [
-      "team's",
-      "strong",
-      "lineup"
-    ]
-  ],
-  [
-    "hierarchical",
-    "The company has a __________ structure with clear lines of authority.",
-    "公司具有分層結構，權限劃分清晰。",
-    [
-      "company",
-      "structure",
-      "clear"
-    ]
-  ],
-  [
-    "hierarchy",
-    "Understanding the __________ within the organization is crucial for effective communication.",
-    "瞭解組織內的等級制度對於有效溝通至關重要。",
-    [
-      "understanding",
-      "within",
-      "organization"
-    ]
-  ],
-  [
-    "identical to",
-    "The results of the experiment were nearly __________ those of the previous study.",
-    "實驗的結果與先前研究的結果幾乎相同。",
-    [
-      "results",
-      "experiment",
-      "nearly"
-    ]
-  ],
-  [
-    "ideology",
-    "Different political __________ often lead to heated debates.",
-    "不同的政治意識形態經常導致激烈的辯論。",
-    [
-      "different",
-      "political",
-      "often"
-    ]
-  ],
-  [
-    "infer",
-    "From the evidence provided, we can __________ that the suspect had a motive.",
-    "從提供的證據中，我們可以推斷嫌疑人有動機。",
-    [
-      "evidence",
-      "provided",
-      "suspect"
-    ]
-  ],
-  [
-    "inferred (adj)",
-    "The __________ conclusions from the data should be taken with caution.",
-    "應謹慎對待從數據中推斷出的結論。",
-    [
-      "conclusions",
-      "taken",
-      "caution"
-    ]
-  ],
-  [
-    "innovate",
-    "Companies that fail to __________ risk falling behind in the competitive market.",
-    "未能創新的公司有在競爭市場中落後的風險。",
-    [
-      "companies",
-      "falling",
-      "behind"
-    ]
-  ],
-  [
-    "innovative",
-    "Their __________ approach to teaching engages students in active learning.",
-    "他們創新的教學方法讓學生參與積極學習。",
-    [
-      "approach",
-      "teaching",
-      "engages"
-    ]
-  ],
-  [
-    "innovation",
-    "The tech industry is driven by constant __________ and development.",
-    "科技行業受到不斷創新和發展的推動。",
-    [
-      "industry",
-      "driven",
-      "constant"
-    ]
-  ],
-  [
-    "insert",
-    "Please __________ your credit card into the machine to complete the transaction.",
-    "請將您的信用卡插入機器以完成交易。",
-    [
-      "please",
-      "credit",
-      "machine"
-    ]
-  ],
-  [
-    "inserted (adj)",
-    "The __________ chip improved the device's performance significantly.",
-    "已插入的芯片顯著提高了設備的性能。",
-    [
-      "improved",
-      "device's",
-      "performance"
-    ]
-  ],
-  [
-    "insertion",
-    "The __________ of the new data skewed the results of the analysis.",
-    "新數據的插入使分析結果產生偏差。",
-    [
-      "skewed",
-      "results",
-      "analysis"
-    ]
-  ],
-  [
-    "intervene",
-    "The government decided to __________ in the market to stabilize prices.",
-    "政府決定介入市場以穩定價格。",
-    [
-      "government",
-      "decided",
-      "market"
-    ]
-  ],
-  [
-    "intervened (adj)",
-    "The __________ measures helped prevent a larger crisis.",
-    "介入的措施有助於防止更大的危機。",
-    [
-      "measures",
-      "helped",
-      "prevent"
-    ]
-  ],
-  [
-    "intervention",
-    "Early __________ is crucial in managing the disease effectively.",
-    "早期介入對於有效管理疾病至關重要。",
-    [
-      "early",
-      "crucial",
-      "managing"
-    ]
-  ],
-  [
-    "isolate",
-    "The researchers aim to __________ the cause of the problem.",
-    "研究人員的目標是隔離問題的原因。",
-    [
-      "researchers",
-      "cause",
-      "problem"
-    ]
-  ],
-  [
-    "isolated (adj)",
-    "The __________ community had its own unique traditions and customs.",
-    "隔離的社區有自己獨特的傳統和習俗。",
-    [
-      "community",
-      "unique",
-      "traditions"
-    ]
-  ],
-  [
-    "isolation",
-    "The __________ of the virus was a critical step in developing a vaccine.",
-    "病毒的隔離是開發疫苗的關鍵步驟。",
-    [
-      "virus",
-      "critical",
-      "developing"
-    ]
-  ],
-  [
-    "medium",
-    "The artist chose a unique __________ for his sculpture, utilizing recycled materials.",
-    "藝術家為他的雕塑選擇了獨特的媒介，利用了回收材料。",
-    [
-      "artist",
-      "chose",
-      "unique"
-    ]
-  ],
-  [
-    "media",
-    "The __________ plays a crucial role in shaping public opinion.",
-    "媒體在塑造公眾意見中起著至關重要的作用。",
-    [
-      "plays",
-      "crucial",
-      "shaping"
-    ]
-  ],
-  [
-    "mode",
-    "Switching the application to dark __________ helps reduce eye strain.",
-    "將應用程序切換到深色模式有助於減輕眼睛疲勞。",
-    [
-      "switching",
-      "application",
-      "helps"
-    ]
-  ],
-  [
-    "paradigm",
-    "The scientist challenged the existing __________ with her groundbreaking research.",
-    "科學家通過她的開創性研究挑戰了現有的範例。",
-    [
-      "scientist",
-      "challenged",
-      "existing"
-    ]
-  ],
-  [
-    "phenomenon",
-    "The migration of monarch butterflies is a fascinating natural __________.",
-    "帝王蝶的遷徙是一個迷人的自然現象。",
-    [
-      "migration",
-      "monarch",
-      "butterflies"
-    ]
-  ],
-  [
-    "prior to",
-    "You should complete all required training __________ starting the job.",
-    "在開始工作之前，您應完成所有必需的培訓。",
-    [
-      "complete",
-      "required",
-      "training"
-    ]
-  ],
-  [
-    "priority",
-    "Health and safety are of the highest __________ in this facility.",
-    "健康和安全是這個設施的最高優先事項。",
-    [
-      "health",
-      "safety",
-      "highest"
-    ]
-  ],
-  [
-    "prioritize",
-    "It's important to __________ tasks based on their urgency and importance.",
-    "根據任務的緊急性和重要性給它們擺列優先順序非常重要。",
-    [
-      "important",
-      "tasks",
-      "based"
-    ]
-  ],
-  [
-    "prohibit",
-    "The law __________ smoking in public places to protect the health of non-smokers.",
-    "法律禁止在公共場所吸煙以保護非吸煙者的健康。",
-    [
-      "smoking",
-      "public",
-      "places"
-    ]
-  ],
-  [
-    "prohibited (adj)",
-    "The possession of __________ substances can lead to severe legal consequences.",
-    "擁有被禁止的物質可能導致嚴重的法律後果。",
-    [
-      "possession",
-      "substances",
-      "severe"
-    ]
-  ],
-  [
-    "prohibition",
-    "The __________ on alcohol during the 1920s led to the rise of speakeasies.",
-    "20世紀20年代對酒精的禁令導致了私酒店的興起。",
-    [
-      "alcohol",
-      "speakeasies"
-    ]
-  ],
-  [
-    "publish",
-    "She managed to __________ her first book at the age of twenty.",
-    "她在二十歲時成功出版了她的第一本書。",
-    [
-      "managed",
-      "first",
-      "twenty"
-    ]
-  ],
-  [
-    "published (adj)",
-    "The __________ works of the author have been translated into multiple languages.",
-    "作者的出版物已被翻譯成多種語言。",
-    [
-      "works",
-      "author",
-      "translated"
-    ]
-  ],
-  [
-    "publisher",
-    "The __________ decided to print a second edition due to high demand.",
-    "由於需求很高，出版商決定印刷第二版。",
-    [
-      "decided",
-      "print",
-      "second"
-    ]
-  ],
-  [
-    "publication",
-    "The __________ received positive reviews from the critics.",
-    "出版物得到了評論家的好評。",
-    [
-      "received",
-      "positive",
-      "reviews"
-    ]
-  ],
-  [
-    "quote (v)",
-    "It's crucial to __________ reputable sources in your research paper.",
-    "在你的研究論文中引用可靠的來源非常重要。",
-    [
-      "crucial",
-      "reputable",
-      "sources"
-    ]
-  ],
-  [
-    "quote (n)",
-    "He started his speech with a __________ from Nelson Mandela.",
-    "他以納爾遜·曼德拉的引文開始了他的演講。",
-    [
-      "started",
-      "speech",
-      "nelson"
-    ]
-  ],
-  [
-    "quotation",
-    "The __________ was taken from a speech by Martin Luther King Jr.",
-    "引文摘自馬丁·路德·金（Martin Luther King Jr.）的演講。",
-    [
-      "taken",
-      "speech",
-      "martin"
-    ]
-  ],
-  [
-    "quotation__2",
-    "Please provide a __________ for the services you will be providing.",
-    "請為您將提供的服務提供報價。",
-    [
-      "please",
-      "provide",
-      "services"
-    ]
-  ],
-  [
-    "release a hostage (v)",
-    "The kidnappers agreed to __________ after the ransom was paid.",
-    "綁架者在贖金支付後同意釋放人質。",
-    [
-      "kidnappers",
-      "agreed",
-      "ransom"
-    ]
-  ],
-  [
-    "release pressure",
-    "Regular exercise is a good way to __________ and manage stress.",
-    "定期運動是釋放壓力並控制壓力的好方法。",
-    [
-      "regular",
-      "exercise",
-      "manage"
-    ]
-  ],
-  [
-    "release a song album",
-    "The band is excited to __________ next month after a year of recording and production.",
-    "樂隊很高興能在經過一年的錄音和製作後在下個月發行歌曲/專輯。",
-    [
-      "excited",
-      "month",
-      "recording"
-    ]
-  ],
-  [
-    "released",
-    "The __________ album received critical acclaim and topped the charts.",
-    "已發行的專輯受到了好評並登上了排行榜。",
-    [
-      "album",
-      "received",
-      "critical"
-    ]
-  ],
-  [
-    "release (n)",
-    "The __________ of the software update was delayed due to some unexpected bugs.",
-    "由於一些意外的錯誤，軟件更新的發行被延遲了。",
-    [
-      "software",
-      "update",
-      "delayed"
-    ]
-  ],
-  [
-    "reverse (n)",
-    "Driving in __________ requires careful attention to avoid accidents.",
-    "倒車時需要仔細注意以避免事故。",
-    [
-      "driving",
-      "requires",
-      "careful"
-    ]
-  ],
-  [
-    "reverse (v)",
-    "It's difficult to __________ the effects of pollution on the environment.",
-    "很難扭轉污染對環境的影響。",
-    [
-      "difficult",
-      "effects",
-      "pollution"
-    ]
-  ],
-  [
-    "reversible",
-    "The damage to the ecosystem is not __________ without immediate action.",
-    "如果不立即採取行動，生態系統的損害是不可逆的。",
-    [
-      "damage",
-      "ecosystem",
-      "without"
-    ]
-  ],
-  [
-    "irreversible",
-    "The decision could have __________ consequences, so it should be considered carefully.",
-    "這個決定可能會有不可逆的後果，所以應該仔細考慮。",
-    [
-      "decision",
-      "consequences",
-      "considered"
-    ]
-  ],
-  [
-    "simulate",
-    "Engineers __________ different scenarios to test the resilience of the structure.",
-    "工程師模擬不同的情境以測試結構的恢復力。",
-    [
-      "engineers",
-      "different",
-      "scenarios"
-    ]
-  ],
-  [
-    "simulated (adj)",
-    "The __________ environment helps researchers study behavior in controlled settings.",
-    "模擬環境幫助研究人員在受控設置中研究行為。",
-    [
-      "environment",
-      "helps",
-      "researchers"
-    ]
-  ],
-  [
-    "simulation",
-    "The __________ allowed the team to predict potential outcomes before making a decision.",
-    "模擬使團隊能夠在做出決定之前預測可能的結果。",
-    [
-      "allowed",
-      "predict",
-      "potential"
-    ]
-  ],
-  [
-    "sole (adj)",
-    "She is the __________ heir to the family fortune.",
-    "她是家族財富的唯一繼承人。",
-    [
-      "family",
-      "fortune"
-    ]
-  ],
-  [
-    "solely",
-    "The decision was based __________ on the evidence presented.",
-    "這個決定完全基於提供的證據。",
-    [
-      "decision",
-      "based",
-      "evidence"
-    ]
-  ],
-  [
-    "somewhat",
-    "The results were __________ surprising given the lack of preparation.",
-    "鑑於缺乏準備，結果有些令人驚訝。",
-    [
-      "results",
-      "surprising",
-      "given"
-    ]
-  ],
-  [
-    "submit",
-    "Please __________ your application by the deadline to be considered.",
-    "請在截止日期前提交您的申請以供考慮。",
-    [
-      "please",
-      "application",
-      "deadline"
-    ]
-  ],
-  [
-    "submitted",
-    "The __________ documents are under review by the committee.",
-    "委員會正在審查已提交的文件。",
-    [
-      "documents",
-      "review",
-      "committee"
-    ]
-  ],
-  [
-    "submission",
-    "The deadline for __________ of proposals is next Friday.",
-    "提案提交的截止日期是下周五。",
-    [
-      "deadline",
-      "proposals",
-      "friday"
-    ]
-  ],
-  [
-    "success",
-    "Hard work and determination are key factors for __________.",
-    "努力和決心是成功的關鍵因素。",
-    [
-      "determination",
-      "factors"
-    ]
-  ],
-  [
-    "succeed ()",
-    "With enough effort, you can __________ in achieving your goals.",
-    "通過足夠的努力，您可以在實現目標方面取得成功。",
-    [
-      "enough",
-      "effort",
-      "achieving"
-    ]
-  ],
-  [
-    "succeed ()__2",
-    "She will __________ her father as the CEO of the company.",
-    "她將繼承她父親成為公司的首席執行官。",
-    [
-      "father",
-      "company"
-    ]
-  ],
-  [
-    "successive",
-    "The team secured __________ victories in the tournament.",
-    "該隊在比賽中獲得了連續的勝利。",
-    [
-      "secured",
-      "victories",
-      "tournament"
-    ]
-  ],
-  [
-    "successful",
-    "The __________ entrepreneur shared his journey and experiences in a recent interview.",
-    "成功的企業家最近在一次訪談中分享了他的旅程和經歷。",
-    [
-      "entrepreneur",
-      "shared",
-      "journey"
-    ]
-  ],
-  [
-    "survive",
-    "It's remarkable how some plants can __________ in extremely harsh climates.",
-    "有些植物能在極其惡劣的氣候中生存，這真是令人驚奇。",
-    [
-      "remarkable",
-      "plants",
-      "extremely"
-    ]
-  ],
-  [
-    "survival",
-    "The __________ of the fittest is a concept derived from evolutionary theory.",
-    "適者生存是從進化理論中得出的概念。",
-    [
-      "fittest",
-      "concept",
-      "derived"
-    ]
-  ],
-  [
-    "survivor",
-    "The __________ of the accident were rescued and provided medical attention.",
-    "事故的生還者得到了救援並得到了醫療照顧。",
-    [
-      "accident",
-      "rescued",
-      "provided"
-    ]
-  ],
-  [
-    "thesis",
-    "She is currently working on her __________ which explores the impacts of social media.",
-    "她目前正在研究她的論文，探討社交媒體的影響。",
-    [
-      "currently",
-      "working",
-      "which"
-    ]
-  ],
-  [
-    "topic",
-    "The __________ of discussion for today's meeting is improving team collaboration.",
-    "今天會議的討論主題是提高團隊協作。",
-    [
-      "discussion",
-      "today's",
-      "meeting"
-    ]
-  ],
-  [
-    "transmit",
-    "The radio tower is used to __________ signals across long distances.",
-    "廣播塔用於跨長距離傳送信號。",
-    [
-      "radio",
-      "tower",
-      "signals"
-    ]
-  ],
-  [
-    "transmitted",
-    "The __________ data enabled researchers to analyze the situation remotely.",
-    "傳送的數據使研究人員能夠遠程分析情況。",
-    [
-      "enabled",
-      "researchers",
-      "analyze"
-    ]
-  ],
-  [
-    "transmission",
-    "The __________ of cultural values occurs through various societal institutions.",
-    "文化價值的傳送通過各種社會機構進行。",
-    [
-      "cultural",
-      "values",
-      "occurs"
-    ]
-  ],
-  [
-    "ultimate",
-    "The __________ goal is to achieve a sustainable and inclusive economy.",
-    "最終目標是實現可持續和包容的經濟。",
-    [
-      "achieve",
-      "sustainable",
-      "inclusive"
-    ]
-  ],
-  [
-    "ultimately",
-    "__________, the decision rests with the board of directors.",
-    "最終，決定由董事會做出。",
-    [
-      "decision",
-      "rests",
-      "board"
-    ]
-  ],
-  [
-    "unique",
-    "Each person has a __________ set of experiences that shape their perspective.",
-    "每個人都有一套獨特的經歷，塑造了他們的觀點。",
-    [
-      "person",
-      "experiences",
-      "shape"
-    ]
-  ],
-  [
-    "visible",
-    "The stars are not __________ during the day due to the brightness of the sun.",
-    "由於太陽的光亮，白天看不見星星。",
-    [
-      "stars",
-      "brightness"
-    ]
-  ],
-  [
-    "invisible",
-    "There are many __________ factors that can influence a situation.",
-    "有許多看不見的因素可能會影響一個情況。",
-    [
-      "there",
-      "factors",
-      "influence"
-    ]
-  ],
-  [
-    "visibility",
-    "The fog reduced __________ on the road, making driving hazardous.",
-    "霧減少了道路上的能見度，使駕駛變得危險。",
-    [
-      "reduced",
-      "making",
-      "driving"
-    ]
-  ],
-  [
-    "voluntary",
-    "She took a __________ leave of absence to care for her family.",
-    "她自願請假照顧家人。",
-    [
-      "leave",
-      "absence",
-      "family"
-    ]
-  ],
-  [
-    "volunteer (v)",
-    "Many people __________ their time and skills to help community projects.",
-    "許多人自願花時間和技能幫助社區項目。",
-    [
-      "people",
-      "skills",
-      "community"
-    ]
-  ],
-  [
-    "volunteer (n)",
-    "The event was successful thanks to the hard work of __________.",
-    "由於志願者的努力，活動取得了成功。",
-    [
-      "event",
-      "successful",
-      "thanks"
-    ]
-  ]
+ [
+  "adapt",
+  "The director decided to __________ the novel into a screenplay for the film.",
+  "導演決定將小說改編成電影劇本。",
+  []
+ ],
+ [
+  "adapt to",
+  "It took him a few months to __________ the new work environment.",
+  "他花了幾個月時間適應新的工作環境。",
+  []
+ ],
+ [
+  "adapted",
+  "The __________ version of the play was well-received by the audience.",
+  "觀眾對改編版的戲劇反應熱烈。",
+  []
+ ],
+ [
+  "adaptation",
+  "The __________ of the classic novel into a movie was a huge success.",
+  "將經典小說改編成電影是一個巨大的成功。",
+  []
+ ],
+ [
+  "adult",
+  "As an __________, it's important to take responsibility for your actions.",
+  "作為一個成年人，對自己的行為負責是很重要的。",
+  []
+ ],
+ [
+  "advocate (v)",
+  "Many health experts __________ for a balanced diet and regular exercise.",
+  "許多健康專家提倡均衡飲食和定期運動。",
+  []
+ ],
+ [
+  "advocate (n)",
+  "She has been a longtime __________ of renewable energy solutions.",
+  "她長期以來一直是可再生能源解決方案的提倡者。",
+  []
+ ],
+ [
+  "aid (n)",
+  "The country provided humanitarian __________ to the regions affected by the natural disaster.",
+  "該國向受自然災害影響的地區提供了人道援助。",
+  []
+ ],
+ [
+  "aid (v)",
+  "The funds will __________ in the development of the new community center.",
+  "這些資金將援助新社區中心的發展。",
+  []
+ ],
+ [
+  "channel (n)",
+  "The news __________ provides updates on current events around the world.",
+  "新聞頻道提供了世界各地的最新事件更新。",
+  []
+ ],
+ [
+  "channel (v)",
+  "They __________ their resources into developing a new product.",
+  "他們將資源引導到開發新產品中。",
+  []
+ ],
+ [
+  "chemical (n)",
+  "The scientist mixed two __________ together to observe the reaction.",
+  "科學家將兩種化學品混合在一起以觀察反應。",
+  []
+ ],
+ [
+  "classical (adj)",
+  "She enjoys listening to __________ music while studying.",
+  "她喜歡在學習時聽經典音樂。",
+  []
+ ],
+ [
+  "comprehend",
+  "It's difficult to __________ the complexity of the issue without adequate background knowledge.",
+  "如果沒有足夠的背景知識，很難理解這個問題的復雜性。",
+  []
+ ],
+ [
+  "comprehensive",
+  "The report provides a __________ overview of the economic situation.",
+  "該報告提供了經濟形勢的全面概述。",
+  []
+ ],
+ [
+  "comprehension",
+  "His __________ of the material was evident through his well-thought-out responses.",
+  "他對材料的理解通過他經過深思熟慮的回應表現得淋漓盡致。",
+  []
+ ],
+ [
+  "comprise",
+  "The committee __________ members from various departments.",
+  "委員會包括來自各個部門的成員。",
+  []
+ ],
+ [
+  "be comprised of",
+  "The team __________ experts from different fields.",
+  "該團隊由來自不同領域的專家組成。",
+  []
+ ],
+ [
+  "confirm",
+  "Please __________ your attendance by replying to the invitation.",
+  "請通過回覆邀請來確認您的出席。",
+  []
+ ],
+ [
+  "confirmed (adj)",
+  "The __________ appointment will take place on Monday at 10 AM.",
+  "確認的約會將在星期一上午10點舉行。",
+  []
+ ],
+ [
+  "confirmation",
+  "We are waiting for __________ from the client before proceeding with the project.",
+  "我們正在等待客戶的確認，然後再繼續進行該項目。",
+  []
+ ],
+ [
+  "contrary",
+  "Her opinion is __________ to mine, yet we work well together.",
+  "她的意見與我的相反，但我們合作得很好。",
+  []
+ ],
+ [
+  "on the contrary",
+  "I thought he would be upset, but __________, he was quite pleased.",
+  "我以為他會生氣，但相反，他非常高興。",
+  []
+ ],
+ [
+  "contrary to",
+  "__________ popular belief, not all spiders are dangerous.",
+  "與普遍看法相反，並非所有蜘蛛都是危險的。",
+  []
+ ],
+ [
+  "convert",
+  "They plan to __________ the old factory into a modern art gallery.",
+  "他們計劃將舊工廠轉變為現代藝術畫廊。",
+  []
+ ],
+ [
+  "converted",
+  "The __________ warehouse now serves as a community center.",
+  "被轉變的倉庫現在作為社區中心使用。",
+  []
+ ],
+ [
+  "conversion",
+  "The __________ of the building into a school took about a year.",
+  "將建築物轉變為學校大約花了一年的時間。",
+  []
+ ],
+ [
+  "couple",
+  "The __________ decided to go for a long drive over the weekend.",
+  "這對夫婦決定在周末時出去長途驅車。",
+  []
+ ],
+ [
+  "a couple of",
+  "He brought __________ friends along to the party.",
+  "他帶了一對朋友參加聚會。",
+  []
+ ],
+ [
+  "decade",
+  "Over the past __________, the city has seen a dramatic increase in population.",
+  "在過去的十年中，城市的人口急劇增加。",
+  []
+ ],
+ [
+  "definite",
+  "We need a __________ answer by the end of the day to proceed with the plans.",
+  "我們需要在一天結束時得到明確的答案才能繼續計劃。",
+  []
+ ],
+ [
+  "indefinite",
+  "The project has been put on an __________ hold due to lack of funding.",
+  "由於缺乏資金，該項目已被無限期擱置。",
+  []
+ ],
+ [
+  "deny",
+  "The politician had to __________ the allegations made against him.",
+  "政治人士不得不否認對他提出的指控。",
+  []
+ ],
+ [
+  "denial",
+  "His __________ of the accusations didn't convince everyone.",
+  "他對指控的否認並未使每個人信服。",
+  []
+ ],
+ [
+  "differ from",
+  "The policies of this administration __________ those of the previous one.",
+  "這屆政府的政策與上一屆的政策不同。",
+  []
+ ],
+ [
+  "differentiate",
+  "It's important to __________ between facts and opinions.",
+  "區分事實和意見非常重要。",
+  []
+ ],
+ [
+  "differentiation",
+  "The __________ of tasks within the team led to a more efficient workflow.",
+  "團隊內部的任務區別使工作流程更為高效。",
+  []
+ ],
+ [
+  "dispose of",
+  "Please __________ your trash properly to maintain cleanliness.",
+  "請妥善處理您的垃圾以保持清潔。",
+  []
+ ],
+ [
+  "be disposed to vtend to v",
+  "She __________ agree with the proposal, given its benefits.",
+  "鑑於其好處，她傾向於同意該提議。",
+  []
+ ],
+ [
+  "disposal",
+  "The __________ of hazardous waste requires special procedures to ensure safety.",
+  "危險廢物的處理需要特殊程序以確保安全。",
+  []
+ ],
+ [
+  "dynamic (n)",
+  "The __________ of the market changes rapidly, requiring businesses to adapt quickly.",
+  "市場的動態變化很快，要求企業迅速適應。",
+  []
+ ],
+ [
+  "eliminate",
+  "They aim to __________ the barriers preventing access to education.",
+  "他們的目標是消除阻止獲取教育的障礙。",
+  []
+ ],
+ [
+  "eliminated",
+  "The __________ risks allowed the project to proceed smoothly.",
+  "被消除的風險使項目得以順利進行。",
+  []
+ ],
+ [
+  "elimination",
+  "The __________ of errors in the data set was crucial for accurate analysis.",
+  "數據集中的錯誤消除對於準確分析至關重要。",
+  []
+ ],
+ [
+  "empirical",
+  "The scientist used an __________ approach to test the hypothesis.",
+  "科學家使用經驗方法測試假設。",
+  []
+ ],
+ [
+  "equip",
+  "The organization plans to __________ the local schools with new computers.",
+  "該組織計劃為當地學校裝備新電腦。",
+  []
+ ],
+ [
+  "be equipped with",
+  "The new facility __________ modern laboratories and state-of-the-art technology.",
+  "新設施配備有現代實驗室和最先進的技術。",
+  []
+ ],
+ [
+  "well-equipped",
+  "The __________ gym has everything needed for a complete workout.",
+  "裝備良好的健身房擁有完成全部運動所需的一切。",
+  []
+ ],
+ [
+  "equipment",
+  "Proper maintenance of __________ is essential for ensuring long-term functionality.",
+  "正確維護設備對於確保長期功能至關重要。",
+  []
+ ],
+ [
+  "extract (n)",
+  "The vanilla __________ added a wonderful aroma to the baked goods.",
+  "香草提取物為烘焙食品增添了美妙的香氣。",
+  []
+ ],
+ [
+  "extract (v)",
+  "They managed to __________ valuable information from the old documents.",
+  "他們設法從舊文件中提取有價值的信息。",
+  []
+ ],
+ [
+  "extracted (adj)",
+  "The __________ data was analyzed to identify patterns.",
+  "提取的數據被分析以識別模式。",
+  []
+ ],
+ [
+  "file (n)",
+  "Please save the document as a PDF __________ before emailing it.",
+  "請在通過電子郵件發送之前將文檔另存為PDF文件。",
+  []
+ ],
+ [
+  "file (v)",
+  "She will __________ the report by the end of the day.",
+  "她將在一天結束時提交報告。",
+  []
+ ],
+ [
+  "finite",
+  "Resources are __________, so we need to use them wisely.",
+  "資源是有限的，所以我們需要明智地使用它們。",
+  []
+ ],
+ [
+  "infinite",
+  "The universe is vast and seemingly __________.",
+  "宇宙是廣大且看似無限的。",
+  []
+ ],
+ [
+  "infinity",
+  "The concept of __________ is difficult to fully grasp.",
+  "無限的概念很難完全理解。",
+  []
+ ],
+ [
+  "found",
+  "They plan to __________ a non-profit organization to support education in underprivileged areas.",
+  "他們計劃創立一個非盈利組織以支持貧困地區的教育。",
+  []
+ ],
+ [
+  "be founded",
+  "The charity __________ in 2005 with the mission of alleviating poverty.",
+  "該慈善機構於2005年成立，旨在減輕貧困。",
+  []
+ ],
+ [
+  "founder",
+  "The __________ of the company is known for his innovative ideas and charismatic leadership.",
+  "公司的創始人以其創新思想和富有感召力的領導而著稱。",
+  []
+ ],
+ [
+  "foundation ()",
+  "A strong __________ in mathematics is essential for pursuing a degree in engineering.",
+  "在數學上有堅實的基礎對於攻讀工程學位至關重要。",
+  []
+ ],
+ [
+  "foundation ()__2",
+  "The __________ aims to promote educational initiatives in developing countries.",
+  "該基金會旨在促進發展中國家的教育倡議。",
+  []
+ ],
+ [
+  "globe",
+  "Climate change is a pressing issue facing the __________.",
+  "氣候變化是地球面臨的一個迫切問題。",
+  []
+ ],
+ [
+  "global",
+  "The pandemic has had a __________ impact on economies worldwide.",
+  "大流行病對全球經濟產生了全球性影響。",
+  []
+ ],
+ [
+  "globally",
+  "The company is expanding __________ to reach new markets.",
+  "公司正在全球範圍內擴展以開拓新市場。",
+  []
+ ],
+ [
+  "grade (v)",
+  "The teacher took a long time to __________ the final exams due to the large number of students.",
+  "由於學生人數眾多，老師花了很長時間給期末考試打分。",
+  []
+ ],
+ [
+  "grade (n)",
+  "The __________ of difficulty for this video game increases as you progress through the levels.",
+  "隨著你在關卡中的進步，這款視頻遊戲的難度等級會增加。",
+  []
+ ],
+ [
+  "grade (n)__2",
+  "He was happy with his __________ on the midterm exam.",
+  "他對期中考試的成績感到滿意。",
+  []
+ ],
+ [
+  "guarantee (v)",
+  "We __________ satisfaction or your money back.",
+  "我們保證滿意，否則退款。",
+  []
+ ],
+ [
+  "guarantee (n)",
+  "The product comes with a one-year __________ for repairs.",
+  "產品附帶一年的維修保證。",
+  []
+ ],
+ [
+  "guaranteed (adj)",
+  "With the team's strong lineup, victory was almost __________.",
+  "有了團隊的強大陣容，勝利幾乎是保證的。",
+  []
+ ],
+ [
+  "hierarchical",
+  "The company has a __________ structure with clear lines of authority.",
+  "公司具有分層結構，權限劃分清晰。",
+  []
+ ],
+ [
+  "hierarchy",
+  "Understanding the __________ within the organization is crucial for effective communication.",
+  "瞭解組織內的等級制度對於有效溝通至關重要。",
+  []
+ ],
+ [
+  "identical to",
+  "The results of the experiment were nearly __________ those of the previous study.",
+  "實驗的結果與先前研究的結果幾乎相同。",
+  []
+ ],
+ [
+  "ideology",
+  "Different political __________ often lead to heated debates.",
+  "不同的政治意識形態經常導致激烈的辯論。",
+  []
+ ],
+ [
+  "infer",
+  "From the evidence provided, we can __________ that the suspect had a motive.",
+  "從提供的證據中，我們可以推斷嫌疑人有動機。",
+  []
+ ],
+ [
+  "inferred (adj)",
+  "The __________ conclusions from the data should be taken with caution.",
+  "應謹慎對待從數據中推斷出的結論。",
+  []
+ ],
+ [
+  "innovate",
+  "Companies that fail to __________ risk falling behind in the competitive market.",
+  "未能創新的公司有在競爭市場中落後的風險。",
+  []
+ ],
+ [
+  "innovative",
+  "Their __________ approach to teaching engages students in active learning.",
+  "他們創新的教學方法讓學生參與積極學習。",
+  []
+ ],
+ [
+  "innovation",
+  "The tech industry is driven by constant __________ and development.",
+  "科技行業受到不斷創新和發展的推動。",
+  []
+ ],
+ [
+  "insert",
+  "Please __________ your credit card into the machine to complete the transaction.",
+  "請將您的信用卡插入機器以完成交易。",
+  []
+ ],
+ [
+  "inserted (adj)",
+  "The __________ chip improved the device's performance significantly.",
+  "已插入的芯片顯著提高了設備的性能。",
+  []
+ ],
+ [
+  "insertion",
+  "The __________ of the new data skewed the results of the analysis.",
+  "新數據的插入使分析結果產生偏差。",
+  []
+ ],
+ [
+  "intervene",
+  "The government decided to __________ in the market to stabilize prices.",
+  "政府決定介入市場以穩定價格。",
+  []
+ ],
+ [
+  "intervened (adj)",
+  "The __________ measures helped prevent a larger crisis.",
+  "介入的措施有助於防止更大的危機。",
+  []
+ ],
+ [
+  "intervention",
+  "Early __________ is crucial in managing the disease effectively.",
+  "早期介入對於有效管理疾病至關重要。",
+  []
+ ],
+ [
+  "isolate",
+  "The researchers aim to __________ the cause of the problem.",
+  "研究人員的目標是隔離問題的原因。",
+  []
+ ],
+ [
+  "isolated (adj)",
+  "The __________ community had its own unique traditions and customs.",
+  "隔離的社區有自己獨特的傳統和習俗。",
+  []
+ ],
+ [
+  "isolation",
+  "The __________ of the virus was a critical step in developing a vaccine.",
+  "病毒的隔離是開發疫苗的關鍵步驟。",
+  []
+ ],
+ [
+  "medium",
+  "The artist chose a unique __________ for his sculpture, utilizing recycled materials.",
+  "藝術家為他的雕塑選擇了獨特的媒介，利用了回收材料。",
+  []
+ ],
+ [
+  "media",
+  "The __________ plays a crucial role in shaping public opinion.",
+  "媒體在塑造公眾意見中起著至關重要的作用。",
+  []
+ ],
+ [
+  "mode",
+  "Switching the application to dark __________ helps reduce eye strain.",
+  "將應用程序切換到深色模式有助於減輕眼睛疲勞。",
+  []
+ ],
+ [
+  "paradigm",
+  "The scientist challenged the existing __________ with her groundbreaking research.",
+  "科學家通過她的開創性研究挑戰了現有的範例。",
+  []
+ ],
+ [
+  "phenomenon",
+  "The migration of monarch butterflies is a fascinating natural __________.",
+  "帝王蝶的遷徙是一個迷人的自然現象。",
+  []
+ ],
+ [
+  "prior to",
+  "You should complete all required training __________ starting the job.",
+  "在開始工作之前，您應完成所有必需的培訓。",
+  []
+ ],
+ [
+  "priority",
+  "Health and safety are of the highest __________ in this facility.",
+  "健康和安全是這個設施的最高優先事項。",
+  []
+ ],
+ [
+  "prioritize",
+  "It's important to __________ tasks based on their urgency and importance.",
+  "根據任務的緊急性和重要性給它們擺列優先順序非常重要。",
+  []
+ ],
+ [
+  "prohibit",
+  "The law __________ smoking in public places to protect the health of non-smokers.",
+  "法律禁止在公共場所吸煙以保護非吸煙者的健康。",
+  []
+ ],
+ [
+  "prohibited (adj)",
+  "The possession of __________ substances can lead to severe legal consequences.",
+  "擁有被禁止的物質可能導致嚴重的法律後果。",
+  []
+ ],
+ [
+  "prohibition",
+  "The __________ on alcohol during the 1920s led to the rise of speakeasies.",
+  "20世紀20年代對酒精的禁令導致了私酒店的興起。",
+  []
+ ],
+ [
+  "publish",
+  "She managed to __________ her first book at the age of twenty.",
+  "她在二十歲時成功出版了她的第一本書。",
+  []
+ ],
+ [
+  "published (adj)",
+  "The __________ works of the author have been translated into multiple languages.",
+  "作者的出版物已被翻譯成多種語言。",
+  []
+ ],
+ [
+  "publisher",
+  "The __________ decided to print a second edition due to high demand.",
+  "由於需求很高，出版商決定印刷第二版。",
+  []
+ ],
+ [
+  "publication",
+  "The __________ received positive reviews from the critics.",
+  "出版物得到了評論家的好評。",
+  []
+ ],
+ [
+  "quote (v)",
+  "It's crucial to __________ reputable sources in your research paper.",
+  "在你的研究論文中引用可靠的來源非常重要。",
+  []
+ ],
+ [
+  "quote (n)",
+  "He started his speech with a __________ from Nelson Mandela.",
+  "他以納爾遜·曼德拉的引文開始了他的演講。",
+  []
+ ],
+ [
+  "quotation",
+  "The __________ was taken from a speech by Martin Luther King Jr.",
+  "引文摘自馬丁·路德·金（Martin Luther King Jr.）的演講。",
+  []
+ ],
+ [
+  "quotation__2",
+  "Please provide a __________ for the services you will be providing.",
+  "請為您將提供的服務提供報價。",
+  []
+ ],
+ [
+  "release a hostage (v)",
+  "The kidnappers agreed to __________ after the ransom was paid.",
+  "綁架者在贖金支付後同意釋放人質。",
+  []
+ ],
+ [
+  "release pressure",
+  "Regular exercise is a good way to __________ and manage stress.",
+  "定期運動是釋放壓力並控制壓力的好方法。",
+  []
+ ],
+ [
+  "release a song album",
+  "The band is excited to __________ next month after a year of recording and production.",
+  "樂隊很高興能在經過一年的錄音和製作後在下個月發行歌曲/專輯。",
+  []
+ ],
+ [
+  "released",
+  "The __________ album received critical acclaim and topped the charts.",
+  "已發行的專輯受到了好評並登上了排行榜。",
+  []
+ ],
+ [
+  "release (n)",
+  "The __________ of the software update was delayed due to some unexpected bugs.",
+  "由於一些意外的錯誤，軟件更新的發行被延遲了。",
+  []
+ ],
+ [
+  "reverse (n)",
+  "Driving in __________ requires careful attention to avoid accidents.",
+  "倒車時需要仔細注意以避免事故。",
+  []
+ ],
+ [
+  "reverse (v)",
+  "It's difficult to __________ the effects of pollution on the environment.",
+  "很難扭轉污染對環境的影響。",
+  []
+ ],
+ [
+  "reversible",
+  "The damage to the ecosystem is not __________ without immediate action.",
+  "如果不立即採取行動，生態系統的損害是不可逆的。",
+  []
+ ],
+ [
+  "irreversible",
+  "The decision could have __________ consequences, so it should be considered carefully.",
+  "這個決定可能會有不可逆的後果，所以應該仔細考慮。",
+  []
+ ],
+ [
+  "simulate",
+  "Engineers __________ different scenarios to test the resilience of the structure.",
+  "工程師模擬不同的情境以測試結構的恢復力。",
+  []
+ ],
+ [
+  "simulated (adj)",
+  "The __________ environment helps researchers study behavior in controlled settings.",
+  "模擬環境幫助研究人員在受控設置中研究行為。",
+  []
+ ],
+ [
+  "simulation",
+  "The __________ allowed the team to predict potential outcomes before making a decision.",
+  "模擬使團隊能夠在做出決定之前預測可能的結果。",
+  []
+ ],
+ [
+  "sole (adj)",
+  "She is the __________ heir to the family fortune.",
+  "她是家族財富的唯一繼承人。",
+  []
+ ],
+ [
+  "solely",
+  "The decision was based __________ on the evidence presented.",
+  "這個決定完全基於提供的證據。",
+  []
+ ],
+ [
+  "somewhat",
+  "The results were __________ surprising given the lack of preparation.",
+  "鑑於缺乏準備，結果有些令人驚訝。",
+  []
+ ],
+ [
+  "submit",
+  "Please __________ your application by the deadline to be considered.",
+  "請在截止日期前提交您的申請以供考慮。",
+  []
+ ],
+ [
+  "submitted",
+  "The __________ documents are under review by the committee.",
+  "委員會正在審查已提交的文件。",
+  []
+ ],
+ [
+  "submission",
+  "The deadline for __________ of proposals is next Friday.",
+  "提案提交的截止日期是下周五。",
+  []
+ ],
+ [
+  "success",
+  "Hard work and determination are key factors for __________.",
+  "努力和決心是成功的關鍵因素。",
+  []
+ ],
+ [
+  "succeed ()",
+  "With enough effort, you can __________ in achieving your goals.",
+  "通過足夠的努力，您可以在實現目標方面取得成功。",
+  []
+ ],
+ [
+  "succeed ()__2",
+  "She will __________ her father as the CEO of the company.",
+  "她將繼承她父親成為公司的首席執行官。",
+  []
+ ],
+ [
+  "successive",
+  "The team secured __________ victories in the tournament.",
+  "該隊在比賽中獲得了連續的勝利。",
+  []
+ ],
+ [
+  "successful",
+  "The __________ entrepreneur shared his journey and experiences in a recent interview.",
+  "成功的企業家最近在一次訪談中分享了他的旅程和經歷。",
+  []
+ ],
+ [
+  "survive",
+  "It's remarkable how some plants can __________ in extremely harsh climates.",
+  "有些植物能在極其惡劣的氣候中生存，這真是令人驚奇。",
+  []
+ ],
+ [
+  "survival",
+  "The __________ of the fittest is a concept derived from evolutionary theory.",
+  "適者生存是從進化理論中得出的概念。",
+  []
+ ],
+ [
+  "survivor",
+  "The __________ of the accident were rescued and provided medical attention.",
+  "事故的生還者得到了救援並得到了醫療照顧。",
+  []
+ ],
+ [
+  "thesis",
+  "She is currently working on her __________ which explores the impacts of social media.",
+  "她目前正在研究她的論文，探討社交媒體的影響。",
+  []
+ ],
+ [
+  "topic",
+  "The __________ of discussion for today's meeting is improving team collaboration.",
+  "今天會議的討論主題是提高團隊協作。",
+  []
+ ],
+ [
+  "transmit",
+  "The radio tower is used to __________ signals across long distances.",
+  "廣播塔用於跨長距離傳送信號。",
+  []
+ ],
+ [
+  "transmitted",
+  "The __________ data enabled researchers to analyze the situation remotely.",
+  "傳送的數據使研究人員能夠遠程分析情況。",
+  []
+ ],
+ [
+  "transmission",
+  "The __________ of cultural values occurs through various societal institutions.",
+  "文化價值的傳送通過各種社會機構進行。",
+  []
+ ],
+ [
+  "ultimate",
+  "The __________ goal is to achieve a sustainable and inclusive economy.",
+  "最終目標是實現可持續和包容的經濟。",
+  []
+ ],
+ [
+  "ultimately",
+  "__________, the decision rests with the board of directors.",
+  "最終，決定由董事會做出。",
+  []
+ ],
+ [
+  "unique",
+  "Each person has a __________ set of experiences that shape their perspective.",
+  "每個人都有一套獨特的經歷，塑造了他們的觀點。",
+  []
+ ],
+ [
+  "visible",
+  "The stars are not __________ during the day due to the brightness of the sun.",
+  "由於太陽的光亮，白天看不見星星。",
+  []
+ ],
+ [
+  "invisible",
+  "Success depends on many __________ factors that we cannot see directly.",
+  "成功取決於許多我們無法直接看見的無形因素。",
+  []
+ ],
+ [
+  "visibility",
+  "The fog reduced __________ on the road, making driving hazardous.",
+  "霧減少了道路上的能見度，使駕駛變得危險。",
+  []
+ ],
+ [
+  "voluntary",
+  "She took a __________ leave of absence to care for her family.",
+  "她自願請假照顧家人。",
+  []
+ ],
+ [
+  "volunteer (v)",
+  "Many people __________ their time and skills to help community projects.",
+  "許多人自願花時間和技能幫助社區項目。",
+  []
+ ],
+ [
+  "volunteer (n)",
+  "The event was successful thanks to the hard work of __________.",
+  "由於志願者的努力，活動取得了成功。",
+  []
+ ]
 ];
+const FIXED_DISTRACTORS = [["succeed ()","advocate (v)","guarantee (v)"],["prior to","be comprised of","be equipped with"],["contrary","irreversible","definite"],["transmission","priority","reverse (n)"],["well-equipped","voluntary","invisible"],["file (n)","publish","quote (v)"],["submission","prohibition","survival"],["transmission","isolation","adaptation"],["file (n)","prohibit","intervene"],["globe","differentiation","hierarchy"],["volunteer (v)","isolate","advocate (v)"],["release (n)","thesis","submission"],["successive","published (adj)","well-equipped"],["submit","simulate","volunteer (v)"],["voluntary","sole (adj)","well-equipped"],["foundation ()","advocate (v)","quotation"],["submit","adapt","aid (n)"],["prior to","release a song album","release pressure"],["differentiate","reverse (n)","comprehend"],["irreversible","transmitted","ultimate"],["differentiation","media","file (n)"],["innovative","inserted (adj)","adult"],["release a hostage (v)","a couple of","be disposed to vtend to v"],["be disposed to vtend to v","be comprised of","dispose of"],["comprehend","aid (n)","insert"],["irreversible","finite","transmitted"],["intervention","disposal","file (n)"],["chemical (n)","decade","publication"],["release pressure","prior to","be equipped with"],["transmission","foundation ()","channel (n)"],["submitted","contrary","classical (adj)"],["extracted (adj)","empirical","contrary"],["isolate","submit","adapt"],["visibility","publication","decade"],["dispose of","be comprised of","be disposed to vtend to v"],["comprehend","simulate","adapt"],["channel (n)","survivor","comprehension"],["identical to","be disposed to vtend to v","grade (v)"],["release pressure","grade (v)","dispose of"],["reverse (n)","priority","publisher"],["file (n)","simulation","foundation ()"],["equip","guarantee (v)","found"],["empirical","extracted (adj)","published (adj)"],["priority","ideology","denial"],["submitted","infinite","hierarchical"],["simulate","isolate","quote (v)"],["dispose of","identical to","a couple of"],["extracted (adj)","classical (adj)","eliminated"],["visibility","founder","quotation"],["quotation","publication","isolation"],["equip","comprise","deny"],["classical (adj)","contrary","reversible"],["volunteer (v)","insertion","survivor"],["channel (n)","differentiate","succeed ()"],["irreversible","guaranteed (adj)","successive"],["published (adj)","adapted","inferred (adj)"],["conversion","insertion","submission"],["confirm","infer","guarantee (v)"],["release a song album","differ from","contrary to"],["phenomenon","elimination","chemical (n)"],["transmission","insertion","simulation"],["dynamic (n)","channel (n)","adaptation"],["submission","ideology","quotation"],["innovative","classical (adj)","contrary"],["solely","ultimately","somewhat"],["submit","convert","innovate"],["be founded","release pressure","be equipped with"],["identical to","a couple of","dispose of"],["advocate (v)","eliminate","adapt"],["isolation","media","prohibition"],["voluntary","inferred (adj)","inserted (adj)"],["empirical","voluntary","successive"],["submission","topic","insertion"],["grade (v)","prior to","be comprised of"],["innovation","intervention","foundation ()"],["prioritize","survive","guarantee (v)"],["successful","released","invisible"],["extract (n)","prohibit","eliminate"],["reversible","converted","contrary"],["isolation","chemical (n)","aid (n)"],["succeed ()","differentiate","publish"],["eliminated","successful","successive"],["equipment","comprehension","topic"],["isolate","advocate (v)","differentiate"],["indefinite","guaranteed (adj)","irreversible"],["founder","confirmation","medium"],["grade (v)","prohibit","succeed ()"],["ultimate","simulated (adj)","confirmed (adj)"],["disposal","thesis","globe"],["innovation","decade","intervention"],["insertion","isolation","globe"],["publication","advocate (v)","infinity"],["media","file (n)","reverse (n)"],["priority","release (n)","insertion"],["be equipped with","contrary to","be comprised of"],["publication","founder","thesis"],["confirm","publish","insert"],["transmit","insert","adapt"],["successful","simulated (adj)","transmitted"],["insertion","mode","dynamic (n)"],["infer","reverse (n)","prioritize"],["indefinite","prohibited (adj)","guaranteed (adj)"],["quote (v)","topic","disposal"],["media","transmission","differentiation"],["comprise","found","insert"],["intervention","ideology","file (n)"],["reverse (n)","hierarchy","mode"],["denial","priority","infinity"],["be comprised of","grade (v)","contrary to"],["differ from","contrary to","dispose of"],["differ from","be disposed to vtend to v","be equipped with"],["visible","inserted (adj)","definite"],["founder","intervention","confirmation"],["disposal","conversion","quote (v)"],["survive","publish","aid (n)"],["converted","simulated (adj)","published (adj)"],["contrary","converted","finite"],["guarantee (v)","differentiate","succeed ()"],["classical (adj)","submitted","ultimate"],["file (n)","phenomenon","success"],["well-equipped","guaranteed (adj)","published (adj)"],["somewhat","globally","ultimately"],["globally","foundation ()","solely"],["reverse (n)","equip","convert"],["innovative","irreversible","eliminated"],["volunteer (v)","file (n)","medium"],["dynamic (n)","submission","transmission"],["innovate","eliminate","quote (v)"],["simulate","quote (v)","aid (n)"],["prohibited (adj)","definite","eliminated"],["voluntary","successive","hierarchical"],["advocate (v)","eliminate","extract (n)"],["insertion","conversion","mode"],["intervention","thesis","transmission"],["ideology","reverse (n)","channel (n)"],["foundation ()","survival","comprehension"],["survive","deny","differentiate"],["intervened (adj)","prohibited (adj)","definite"],["release (n)","decade","differentiation"],["infinite","adult","successive"],["solely","globally","somewhat"],["extracted (adj)","invisible","sole (adj)"],["released","finite","published (adj)"],["guaranteed (adj)","indefinite","finite"],["ideology","globe","publisher"],["inferred (adj)","extracted (adj)","infinite"],["comprise","innovate","adapt"],["publication","media","topic"]];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -3838,7 +3262,8 @@ function renderQuestion() {
   document.getElementById("zhHint").textContent = q[2];
 
   // Options: 1 correct + 3 distractors (same POS), shuffled
-  const distractors = getDistractors(key, 3);
+  const qi = QUESTION_POOL.indexOf(q);
+  const distractors = (qi >= 0 && FIXED_DISTRACTORS[qi] && !FIXED_DISTRACTORS[qi].includes(null)) ? FIXED_DISTRACTORS[qi] : getDistractors(key, 3);
   const opts = shuffle([key, ...distractors]);
 
   const grid   = document.getElementById("optionsGrid");
@@ -4282,6 +3707,6 @@ if (document.getElementById("poolCount")) {
   document.getElementById("poolCount").textContent = QUESTION_POOL.length;
 }
 </script>
-<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261109-1"></script>
+<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261209-1"></script>
 <script src="/high-school-blank-translation-quiz/reward-games.js?v=20261129-2" defer></script></body>
 </html>

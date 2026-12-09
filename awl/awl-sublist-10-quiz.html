@@ -866,1625 +866,1285 @@ const UNIT_NAME = "AWL Sublist 10";
 //  pos_category: "adj" | "adv" | "n" | "v" | "phr"
 // ══════════════════════════════════════════════════════
 const DEFS = {
-  "adjacent to": {
-    "word": "adjacent to",
-    "pos": "preposition",
-    "cat": "phr",
-    "en": "next to something",
-    "cn": "鄰近的",
-    "ex": "The park adjacent our house is always bustling with activity."
-  },
-  "albeit": {
-    "word": "albeit",
-    "pos": "conjunction",
-    "cat": "conj",
-    "en": "although",
-    "cn": "雖然",
-    "ex": "He agreed to come, albeit reluctantly."
-  },
-  "assemble": {
-    "word": "assemble",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to put the parts of something together",
-    "cn": "組裝",
-    "ex": "They assemble the furniture according to the instructions provided."
-  },
-  "assembly": {
-    "word": "assembly",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a meeting of many people",
-    "cn": "集會",
-    "ex": "The school assembly was scheduled for Friday morning."
-  },
-  "the assembly line": {
-    "word": "the assembly line",
-    "pos": "n. phrase",
-    "cat": "phr",
-    "en": "a line of workers and machines making products",
-    "cn": "生產線",
-    "ex": "The the was automated to increase efficiency."
-  },
-  "collapse (v)": {
-    "word": "collapse (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to fall down suddenly",
-    "cn": "倒塌",
-    "ex": "The building might collapse if the fire continues to spread."
-  },
-  "collapse (n)": {
-    "word": "collapse (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a sudden fall or failure",
-    "cn": "倒塌",
-    "ex": "The collapse of the roof caused panic among the residents."
-  },
-  "league": {
-    "word": "league",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a group of sports teams",
-    "cn": "聯盟",
-    "ex": "The teams were competing for the championship of the league."
-  },
-  "colleague": {
-    "word": "colleague",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a person you work with",
-    "cn": "同事",
-    "ex": "My colleague helped me when I was overwhelmed with work."
-  },
-  "compile": {
-    "word": "compile",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to collect information into a book or list",
-    "cn": "編輯",
-    "ex": "They plan to compile a comprehensive report by the end of the month."
-  },
-  "compiled": {
-    "word": "compiled",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "collected together",
-    "cn": "已編輯的",
-    "ex": "The compiled data was presented in a clear and organized manner."
-  },
-  "compilation": {
-    "word": "compilation",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a collection of things put together",
-    "cn": "編輯",
-    "ex": "The compilation of essays was published to critical acclaim."
-  },
-  "conceive": {
-    "word": "conceive",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to think of a new idea",
-    "cn": "構想",
-    "ex": "She could not conceive of a better way to solve the problem."
-  },
-  "conceived": {
-    "word": "conceived",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "thought of; planned",
-    "cn": "構想的",
-    "ex": "It was a newly conceived idea that had a lot of potentials."
-  },
-  "convince": {
-    "word": "convince",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make someone believe something",
-    "cn": "使確信",
-    "ex": "It took a while to convince him that the plan would work."
-  },
-  "convincing": {
-    "word": "convincing",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "making you believe something is true",
-    "cn": "有說服力的",
-    "ex": "Her argument was convincing, swaying the opinions of many."
-  },
-  "unconvincing": {
-    "word": "unconvincing",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not making you believe something",
-    "cn": "不具有說服力的",
-    "ex": "The evidence provided was unconvincing, causing doubt among the jury."
-  },
-  "convinced": {
-    "word": "convinced",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "completely sure",
-    "cn": "確信的",
-    "ex": "She was convinced that she had made the right decision."
-  },
-  "persuade": {
-    "word": "persuade",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make someone agree to do something",
-    "cn": "說服",
-    "ex": "They managed to persuade her to join the team."
-  },
-  "persuasive": {
-    "word": "persuasive",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "able to make people agree",
-    "cn": "有說服力的",
-    "ex": "His persuasive speech motivated many to take action."
-  },
-  "persuasion": {
-    "word": "persuasion",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of making people agree",
-    "cn": "說服",
-    "ex": "Through gentle persuasion, he got everyone to agree."
-  },
-  "depress": {
-    "word": "depress",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make someone feel sad",
-    "cn": "使沮喪",
-    "ex": "The bad news began to depress her."
-  },
-  "depressed": {
-    "word": "depressed",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "very sad and without hope",
-    "cn": "沮喪的",
-    "ex": "He felt depressed after hearing about the accident."
-  },
-  "depressing": {
-    "word": "depressing",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "making you feel sad",
-    "cn": "令人沮喪的",
-    "ex": "The gloomy weather made the day feel depressing."
-  },
-  "depression": {
-    "word": "depression",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a mental illness that makes people very sad",
-    "cn": "抑鬱症",
-    "ex": "She sought professional help to deal with her depression."
-  },
-  "encourage": {
-    "word": "encourage",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to give someone hope and support",
-    "cn": "鼓勵",
-    "ex": "They encourage each other to keep pursuing their dreams."
-  },
-  "encountered": {
-    "word": "encountered",
-    "pos": "v.",
-    "cat": "v",
-    "en": "met something difficult or unexpected",
-    "cn": "遇到",
-    "ex": "They encountered some challenges along the way."
-  },
-  "encouraging": {
-    "word": "encouraging",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "giving hope and support",
-    "cn": "鼓勵的",
-    "ex": "The positive feedback was very encouraging to the team."
-  },
-  "encouragement": {
-    "word": "encouragement",
-    "pos": "n.",
-    "cat": "n",
-    "en": "words or actions that give hope",
-    "cn": "鼓勵",
-    "ex": "With a little encouragement, he felt ready to try again."
-  },
-  "discourage from": {
-    "word": "discourage from",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to make someone not want to do something",
-    "cn": "使氣餒",
-    "ex": "His failure did not discourage him from trying again."
-  },
-  "discouraged": {
-    "word": "discouraged",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "having lost hope",
-    "cn": "氣餒的",
-    "ex": "She felt discouraged after the rejection but decided to keep applying."
-  },
-  "discouraging": {
-    "word": "discouraging",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "making you lose hope",
-    "cn": "令人氣餒的",
-    "ex": "The news was discouraging, but they remained hopeful."
-  },
-  "discouragement": {
-    "word": "discouragement",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a feeling of having lost hope",
-    "cn": "氣餒",
-    "ex": "Despite the discouragement, they were determined to continue working hard."
-  },
-  "enormous": {
-    "word": "enormous",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "extremely large",
-    "cn": "巨大的",
-    "ex": "The project required an enormous amount of time and resources."
-  },
-  "enormously": {
-    "word": "enormously",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "extremely; very much",
-    "cn": "非常",
-    "ex": "The new policy benefited the community enormously."
-  },
-  "tremendous": {
-    "word": "tremendous",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "very great or large",
-    "cn": "巨大的",
-    "ex": "The storm caused tremendous damage to the coastal areas."
-  },
-  "forthcoming": {
-    "word": "forthcoming",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "going to happen soon",
-    "cn": "即將到來的",
-    "ex": "They are preparing for the forthcoming event with great enthusiasm."
-  },
-  "incline": {
-    "word": "incline",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to tend to think or act in a certain way",
-    "cn": "傾向於",
-    "ex": "I incline to agree with his assessment of the situation."
-  },
-  "be inclined to": {
-    "word": "be inclined to",
-    "pos": "phr",
-    "cat": "phr",
-    "en": "to be likely to do something",
-    "cn": "傾向於",
-    "ex": "She was be accept the offer after considering all factors."
-  },
-  "inclination": {
-    "word": "inclination",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a feeling that makes you want to do something",
-    "cn": "傾向",
-    "ex": "His inclination towards music was evident from a young age."
-  },
-  "decline (v)": {
-    "word": "decline (v)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to politely say no",
-    "cn": "拒絕",
-    "ex": "She had to decline the invitation due to prior commitments."
-  },
-  "decline (n)": {
-    "word": "decline (n)",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a fall in amount or quality",
-    "cn": "下降",
-    "ex": "There has been a significant decline in sales this quarter."
-  },
-  "recline": {
-    "word": "recline",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to lean or lie back",
-    "cn": "斜靠",
-    "ex": "He chose to recline his seat and rest for a while."
-  },
-  "reclining seat": {
-    "word": "reclining seat",
-    "pos": "n. phrase",
-    "cat": "phr",
-    "en": "a seat that can lean back",
-    "cn": "可倒背的座椅",
-    "ex": "The airplane was equipped with reclining for a more comfortable journey."
-  },
-  "integrity": {
-    "word": "integrity",
-    "pos": "n.",
-    "cat": "n",
-    "en": "being honest and having strong moral rules",
-    "cn": "正直",
-    "ex": "His integrity was admired by everyone who knew him."
-  },
-  "integrate": {
-    "word": "integrate",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to combine things to work together",
-    "cn": "整合",
-    "ex": "They aim to integrate the new members into the team smoothly."
-  },
-  "integrated": {
-    "word": "integrated",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "combined into one system",
-    "cn": "整合的",
-    "ex": "The program provided an integrated approach to learning."
-  },
-  "integration": {
-    "word": "integration",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the act of combining things together",
-    "cn": "整合",
-    "ex": "The integration of different systems required careful planning."
-  },
-  "intrinsic": {
-    "word": "intrinsic",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "belonging naturally to something",
-    "cn": "固有的",
-    "ex": "The intrinsic value of the artwork is immeasurable."
-  },
-  "extrinsic": {
-    "word": "extrinsic",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "coming from outside",
-    "cn": "外在的",
-    "ex": "Her motivation to study was extrinsic, driven by the promise of a scholarship."
-  },
-  "invoke": {
-    "word": "invoke",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to bring a feeling or idea to mind",
-    "cn": "喚起",
-    "ex": "The speaker's words managed to invoke strong emotions in the audience."
-  },
-  "invoked": {
-    "word": "invoked",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "called up or brought to mind",
-    "cn": "已喚起的",
-    "ex": "The ancient ritual invoked the spirits of the ancestors."
-  },
-  "provoke": {
-    "word": "provoke",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to cause a strong feeling or reaction",
-    "cn": "激起",
-    "ex": "His actions managed to provoke a heated argument."
-  },
-  "provocative": {
-    "word": "provocative",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "meant to make people angry",
-    "cn": "挑釁的",
-    "ex": "Her provocative comments upset many people in the room."
-  },
-  "impose a levy on": {
-    "word": "impose a levy on",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to make people pay a tax on something",
-    "cn": "徵收稅款於",
-    "ex": "The government decided to impose luxury cars to generate revenue."
-  },
-  "likewise": {
-    "word": "likewise",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in the same way",
-    "cn": "同樣地",
-    "ex": "He believes in hard work, and likewise, his team members share the same philosophy."
-  },
-  "similarly": {
-    "word": "similarly",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in the same way",
-    "cn": "同樣地",
-    "ex": "The two projects are similarly challenging and require dedication."
-  },
-  "in the similar manner": {
-    "word": "in the similar manner",
-    "pos": "phrase",
-    "cat": "phr",
-    "en": "in a similar way",
-    "cn": "以相似的方式",
-    "ex": "Both artists approach their work in, focusing on intricate details."
-  },
-  "nonetheless": {
-    "word": "nonetheless",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "however; even so",
-    "cn": "儘管如此",
-    "ex": "It was a challenging journey; nonetheless, they reached their destination."
-  },
-  "nevertheless": {
-    "word": "nevertheless",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "however; even so",
-    "cn": "然而",
-    "ex": "The weather was harsh; nevertheless, they decided to continue the hike."
-  },
-  "notwithstanding": {
-    "word": "notwithstanding",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in spite of",
-    "cn": "雖然",
-    "ex": "notwithstanding the obstacles, they achieved their goals."
-  },
-  "odd": {
-    "word": "odd",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "strange or unusual",
-    "cn": "奇怪的",
-    "ex": "His odd behavior raised eyebrows among his colleagues."
-  },
-  "odds": {
-    "word": "odds",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the chance that something will happen",
-    "cn": "機會",
-    "ex": "Despite the odds, they managed to win the game."
-  },
-  "be at odds": {
-    "word": "be at odds",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to disagree with someone",
-    "cn": "不和",
-    "ex": "They often be with each other about trivial matters."
-  },
-  "ongoing": {
-    "word": "ongoing",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "continuing; still happening",
-    "cn": "持續的",
-    "ex": "The project is ongoing and requires constant attention."
-  },
-  "panel": {
-    "word": "panel",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a group of experts who discuss something",
-    "cn": "專家小組",
-    "ex": "The panel of experts discussed the latest research findings."
-  },
-  "panel discussion": {
-    "word": "panel discussion",
-    "pos": "n. phrase",
-    "cat": "phr",
-    "en": "a public talk by a group of experts",
-    "cn": "座談會",
-    "ex": "The panel was insightful, covering various aspects of the topic."
-  },
-  "persist in": {
-    "word": "persist in",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to keep doing something even when it is hard",
-    "cn": "堅持",
-    "ex": "She decided to persist her efforts despite the challenges."
-  },
-  "persistent": {
-    "word": "persistent",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "continuing for a long time; not giving up",
-    "cn": "堅持的",
-    "ex": "His persistent pursuit of knowledge led to remarkable achievements."
-  },
-  "persistence": {
-    "word": "persistence",
-    "pos": "n.",
-    "cat": "n",
-    "en": "the quality of not giving up",
-    "cn": "堅持",
-    "ex": "His persistence paid off when he finally achieved his long-term goal."
-  },
-  "insist on": {
-    "word": "insist on",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to say firmly that something must happen",
-    "cn": "堅持",
-    "ex": "She would always insist quality in her work, no matter the circumstances."
-  },
-  "insist that": {
-    "word": "insist that",
-    "pos": "v. phrase",
-    "cat": "phr",
-    "en": "to say firmly that something is true",
-    "cn": "堅持",
-    "ex": "He insist it was essential to follow safety protocols."
-  },
-  "insistent": {
-    "word": "insistent",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not taking no for an answer",
-    "cn": "堅持的",
-    "ex": "His insistent demands for improvement led to positive changes."
-  },
-  "pose a threatrisk to": {
-    "word": "pose a threat/risk to",
-    "pos": "phrase",
-    "cat": "phr",
-    "en": "to be dangerous to something",
-    "cn": "對...構成威脅/風險",
-    "ex": "The cyberattack could pose the security of sensitive data."
-  },
-  "posed": {
-    "word": "posed",
-    "pos": "v.",
-    "cat": "v",
-    "en": "asked a question; caused a problem",
-    "cn": "提出",
-    "ex": "The question he posed challenged the conventional wisdom."
-  },
-  "reluctance": {
-    "word": "reluctance",
-    "pos": "n.",
-    "cat": "n",
-    "en": "not wanting to do something",
-    "cn": "不情願",
-    "ex": "His reluctance to participate in the project was evident."
-  },
-  "reluctant": {
-    "word": "reluctant",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not wanting to do something",
-    "cn": "不情願的",
-    "ex": "She was reluctant to accept the responsibility but eventually agreed."
-  },
-  "reluctantly": {
-    "word": "reluctantly",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "in a way that shows you don't want to",
-    "cn": "不情願地",
-    "ex": "He reluctantly agreed to attend the event, even though he had reservations."
-  },
-  "so called": {
-    "word": "so called",
-    "pos": "adj.",
-    "cat": "phr",
-    "en": "named this way, often wrongly",
-    "cn": "所謂的",
-    "ex": "The so \"experts\" turned out to have limited knowledge."
-  },
-  "straightforward": {
-    "word": "straightforward",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "simple and easy to understand",
-    "cn": "直接的",
-    "ex": "Her straightforward approach to problem-solving was highly effective."
-  },
-  "undergo": {
-    "word": "undergo",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to experience a change or difficulty",
-    "cn": "經歷",
-    "ex": "She had to undergo a challenging training program before joining the team."
-  },
-  "undergoing": {
-    "word": "undergoing",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "in the process of experiencing something",
-    "cn": "正在經歷",
-    "ex": "The company is currently undergoing significant changes in its structure."
-  },
-  "undertake (do)": {
-    "word": "undertake (do)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to agree to do a job",
-    "cn": "承諾",
-    "ex": "He decided to undertake the responsibility of leading the project."
-  },
-  "undertake (promise)": {
-    "word": "undertake (promise)",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to promise to do something",
-    "cn": "承諾",
-    "ex": "She undertake to support the charitable cause with a significant donation."
-  },
-  "undertaking": {
-    "word": "undertaking",
-    "pos": "n.",
-    "cat": "n",
-    "en": "a big job or project",
-    "cn": "事業",
-    "ex": "Starting a new business is a significant undertaking that requires careful planning."
-  },
-  "undermine": {
-    "word": "undermine",
-    "pos": "v.",
-    "cat": "v",
-    "en": "to make something weaker over time",
-    "cn": "破壞",
-    "ex": "His actions could undermine the trust and unity within the team."
-  },
-  "underrated": {
-    "word": "underrated",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "not valued as much as it should be",
-    "cn": "低估的",
-    "ex": "She believed that the artist was underrated and deserved more recognition."
-  },
-  "underlying": {
-    "word": "underlying",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "real but not easy to see",
-    "cn": "潛在的",
-    "ex": "There are underlying issues that need to be addressed to resolve the conflict."
-  },
-  "underprivileged": {
-    "word": "underprivileged",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "poor; not having the same chances as others",
-    "cn": "弱勢的",
-    "ex": "The organization focuses on providing support to underprivileged children in the community."
-  },
-  "underestimated": {
-    "word": "underestimated",
-    "pos": "adj.",
-    "cat": "adj",
-    "en": "thought to be less than it really is",
-    "cn": "被低估的",
-    "ex": "Her skills were often underestimated, but she proved her capabilities."
-  },
-  "whereby": {
-    "word": "whereby",
-    "pos": "adv.",
-    "cat": "adv",
-    "en": "by which; through which",
-    "cn": "藉由",
-    "ex": "They devised a plan whereby they could achieve their goals more effectively."
-  }
+ "adjacent to": {
+  "word": "adjacent to",
+  "pos": "preposition",
+  "cat": "phr",
+  "en": "next to something",
+  "cn": "鄰近的",
+  "ex": "The park adjacent to our house is always bustling with activity."
+ },
+ "albeit": {
+  "word": "albeit",
+  "pos": "conjunction",
+  "cat": "conj",
+  "en": "although",
+  "cn": "雖然",
+  "ex": "He agreed to come, albeit reluctantly."
+ },
+ "assemble": {
+  "word": "assemble",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to put the parts of something together",
+  "cn": "組裝",
+  "ex": "They assemble the furniture according to the instructions provided."
+ },
+ "assembly": {
+  "word": "assembly",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a meeting of many people",
+  "cn": "集會",
+  "ex": "The school assembly was scheduled for Friday morning."
+ },
+ "the assembly line": {
+  "word": "the assembly line",
+  "pos": "n. phrase",
+  "cat": "phr",
+  "en": "a line of workers and machines making products",
+  "cn": "生產線",
+  "ex": "the assembly line in the factory was automated to increase efficiency."
+ },
+ "collapse (v)": {
+  "word": "collapse (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to fall down suddenly",
+  "cn": "倒塌",
+  "ex": "The building might collapse if the fire continues to spread."
+ },
+ "collapse (n)": {
+  "word": "collapse (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a sudden fall or failure",
+  "cn": "倒塌",
+  "ex": "The collapse of the roof caused panic among the residents."
+ },
+ "league": {
+  "word": "league",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a group of sports teams",
+  "cn": "聯盟",
+  "ex": "The teams were competing for the championship of the league."
+ },
+ "colleague": {
+  "word": "colleague",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a person you work with",
+  "cn": "同事",
+  "ex": "My colleague helped me when I was overwhelmed with work."
+ },
+ "compile": {
+  "word": "compile",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to collect information into a book or list",
+  "cn": "編輯",
+  "ex": "They plan to compile a comprehensive report by the end of the month."
+ },
+ "compiled": {
+  "word": "compiled",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "collected together",
+  "cn": "已編輯的",
+  "ex": "The compiled data was presented in a clear and organized manner."
+ },
+ "compilation": {
+  "word": "compilation",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a collection of things put together",
+  "cn": "編輯",
+  "ex": "The compilation of essays was published to critical acclaim."
+ },
+ "conceive": {
+  "word": "conceive",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to think of a new idea",
+  "cn": "構想",
+  "ex": "She could not conceive of a better way to solve the problem."
+ },
+ "conceived": {
+  "word": "conceived",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "thought of; planned",
+  "cn": "構想的",
+  "ex": "It was a newly conceived idea that had a lot of potentials."
+ },
+ "convince": {
+  "word": "convince",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make someone believe something",
+  "cn": "使確信",
+  "ex": "It took a while to convince him that the plan would work."
+ },
+ "convincing": {
+  "word": "convincing",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "making you believe something is true",
+  "cn": "有說服力的",
+  "ex": "Her argument was convincing, swaying the opinions of many."
+ },
+ "unconvincing": {
+  "word": "unconvincing",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not making you believe something",
+  "cn": "不具有說服力的",
+  "ex": "The evidence provided was unconvincing, causing doubt among the jury."
+ },
+ "convinced": {
+  "word": "convinced",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "completely sure",
+  "cn": "確信的",
+  "ex": "She was convinced that she had made the right decision."
+ },
+ "persuade": {
+  "word": "persuade",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make someone agree to do something",
+  "cn": "說服",
+  "ex": "They managed to persuade her to join the team."
+ },
+ "persuasive": {
+  "word": "persuasive",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "able to make people agree",
+  "cn": "有說服力的",
+  "ex": "His persuasive speech motivated many to take action."
+ },
+ "persuasion": {
+  "word": "persuasion",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of making people agree",
+  "cn": "說服",
+  "ex": "Through gentle persuasion, he got everyone to agree."
+ },
+ "depress": {
+  "word": "depress",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make someone feel sad",
+  "cn": "使沮喪",
+  "ex": "The bad news began to depress her."
+ },
+ "depressed": {
+  "word": "depressed",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "very sad and without hope",
+  "cn": "沮喪的",
+  "ex": "He felt depressed after hearing about the accident."
+ },
+ "depressing": {
+  "word": "depressing",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "making you feel sad",
+  "cn": "令人沮喪的",
+  "ex": "The gloomy weather made the day feel depressing."
+ },
+ "depression": {
+  "word": "depression",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a mental illness that makes people very sad",
+  "cn": "抑鬱症",
+  "ex": "She sought professional help to deal with her depression."
+ },
+ "encourage": {
+  "word": "encourage",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to give someone hope and support",
+  "cn": "鼓勵",
+  "ex": "They encourage each other to keep pursuing their dreams."
+ },
+ "encountered": {
+  "word": "encountered",
+  "pos": "v.",
+  "cat": "v",
+  "en": "met something difficult or unexpected",
+  "cn": "遇到",
+  "ex": "They encountered some challenges along the way."
+ },
+ "encouraging": {
+  "word": "encouraging",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "giving hope and support",
+  "cn": "鼓勵的",
+  "ex": "The positive feedback was very encouraging to the team."
+ },
+ "encouragement": {
+  "word": "encouragement",
+  "pos": "n.",
+  "cat": "n",
+  "en": "words or actions that give hope",
+  "cn": "鼓勵",
+  "ex": "With a little encouragement, he felt ready to try again."
+ },
+ "discourage from": {
+  "word": "discourage from",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to make someone not want to do something",
+  "cn": "使氣餒",
+  "ex": "His failure did not discourage from trying again."
+ },
+ "discouraged": {
+  "word": "discouraged",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "having lost hope",
+  "cn": "氣餒的",
+  "ex": "She felt discouraged after the rejection but decided to keep applying."
+ },
+ "discouraging": {
+  "word": "discouraging",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "making you lose hope",
+  "cn": "令人氣餒的",
+  "ex": "The news was discouraging, but they remained hopeful."
+ },
+ "discouragement": {
+  "word": "discouragement",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a feeling of having lost hope",
+  "cn": "氣餒",
+  "ex": "Despite the discouragement, they were determined to continue working hard."
+ },
+ "enormous": {
+  "word": "enormous",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "extremely large",
+  "cn": "巨大的",
+  "ex": "The project required an enormous amount of time and resources."
+ },
+ "enormously": {
+  "word": "enormously",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "extremely; very much",
+  "cn": "非常",
+  "ex": "The new policy benefited the community enormously."
+ },
+ "tremendous": {
+  "word": "tremendous",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "very great or large",
+  "cn": "巨大的",
+  "ex": "The storm caused tremendous damage to the coastal areas."
+ },
+ "forthcoming": {
+  "word": "forthcoming",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "going to happen soon",
+  "cn": "即將到來的",
+  "ex": "They are preparing for the forthcoming event with great enthusiasm."
+ },
+ "incline": {
+  "word": "incline",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to tend to think or act in a certain way",
+  "cn": "傾向於",
+  "ex": "I incline to agree with his assessment of the situation."
+ },
+ "be inclined to": {
+  "word": "be inclined to",
+  "pos": "phr",
+  "cat": "phr",
+  "en": "to be likely to do something",
+  "cn": "傾向於",
+  "ex": "She be inclined to accept the offer after considering all factors."
+ },
+ "inclination": {
+  "word": "inclination",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a feeling that makes you want to do something",
+  "cn": "傾向",
+  "ex": "His inclination towards music was evident from a young age."
+ },
+ "decline (v)": {
+  "word": "decline (v)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to politely say no",
+  "cn": "拒絕",
+  "ex": "She had to decline the invitation due to prior commitments."
+ },
+ "decline (n)": {
+  "word": "decline (n)",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a fall in amount or quality",
+  "cn": "下降",
+  "ex": "There has been a significant decline in sales this quarter."
+ },
+ "recline": {
+  "word": "recline",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to lean or lie back",
+  "cn": "斜靠",
+  "ex": "He chose to recline his seat and rest for a while."
+ },
+ "reclining seat": {
+  "word": "reclining seat",
+  "pos": "n. phrase",
+  "cat": "phr",
+  "en": "a seat that can lean back",
+  "cn": "可倒背的座椅",
+  "ex": "The airplane was equipped with reclining seat for a more comfortable journey."
+ },
+ "integrity": {
+  "word": "integrity",
+  "pos": "n.",
+  "cat": "n",
+  "en": "being honest and having strong moral rules",
+  "cn": "正直",
+  "ex": "His integrity was admired by everyone who knew him."
+ },
+ "integrate": {
+  "word": "integrate",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to combine things to work together",
+  "cn": "整合",
+  "ex": "They aim to integrate the new members into the team smoothly."
+ },
+ "integrated": {
+  "word": "integrated",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "combined into one system",
+  "cn": "整合的",
+  "ex": "The program provided an integrated approach to learning."
+ },
+ "integration": {
+  "word": "integration",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the act of combining things together",
+  "cn": "整合",
+  "ex": "The integration of different systems required careful planning."
+ },
+ "intrinsic": {
+  "word": "intrinsic",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "belonging naturally to something",
+  "cn": "固有的",
+  "ex": "The intrinsic value of the artwork is immeasurable."
+ },
+ "extrinsic": {
+  "word": "extrinsic",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "coming from outside",
+  "cn": "外在的",
+  "ex": "Her motivation to study was extrinsic, driven by the promise of a scholarship."
+ },
+ "invoke": {
+  "word": "invoke",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to bring a feeling or idea to mind",
+  "cn": "喚起",
+  "ex": "The speaker's words managed to invoke strong emotions in the audience."
+ },
+ "invoked": {
+  "word": "invoked",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "called up or brought to mind",
+  "cn": "已喚起的",
+  "ex": "The ancient ritual invoked the spirits of the ancestors."
+ },
+ "provoke": {
+  "word": "provoke",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to cause a strong feeling or reaction",
+  "cn": "激起",
+  "ex": "His actions managed to provoke a heated argument."
+ },
+ "provocative": {
+  "word": "provocative",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "meant to make people angry",
+  "cn": "挑釁的",
+  "ex": "Her provocative comments upset many people in the room."
+ },
+ "impose a levy on": {
+  "word": "impose a levy on",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to make people pay a tax on something",
+  "cn": "徵收稅款於",
+  "ex": "The government decided to impose a levy on luxury cars to generate revenue."
+ },
+ "likewise": {
+  "word": "likewise",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in the same way",
+  "cn": "同樣地",
+  "ex": "He believes in hard work, and likewise, his team members share the same philosophy."
+ },
+ "similarly": {
+  "word": "similarly",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in the same way",
+  "cn": "同樣地",
+  "ex": "The two projects are similarly challenging and require dedication."
+ },
+ "in the similar manner": {
+  "word": "in the similar manner",
+  "pos": "phrase",
+  "cat": "phr",
+  "en": "in a similar way",
+  "cn": "以相似的方式",
+  "ex": "Both artists approach their work in the similar manner, focusing on intricate details."
+ },
+ "nonetheless": {
+  "word": "nonetheless",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "however; even so",
+  "cn": "儘管如此",
+  "ex": "It was a challenging journey; nonetheless, they reached their destination."
+ },
+ "nevertheless": {
+  "word": "nevertheless",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "however; even so",
+  "cn": "然而",
+  "ex": "The weather was harsh; nevertheless, they decided to continue the hike."
+ },
+ "notwithstanding": {
+  "word": "notwithstanding",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in spite of",
+  "cn": "雖然",
+  "ex": "notwithstanding the obstacles, they achieved their goals."
+ },
+ "odd": {
+  "word": "odd",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "strange or unusual",
+  "cn": "奇怪的",
+  "ex": "His odd behavior raised eyebrows among his colleagues."
+ },
+ "odds": {
+  "word": "odds",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the chance that something will happen",
+  "cn": "機會",
+  "ex": "Despite the odds, they managed to win the game."
+ },
+ "be at odds": {
+  "word": "be at odds",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to disagree with someone",
+  "cn": "不和",
+  "ex": "They often be at odds with each other about trivial matters."
+ },
+ "ongoing": {
+  "word": "ongoing",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "continuing; still happening",
+  "cn": "持續的",
+  "ex": "The project is ongoing and requires constant attention."
+ },
+ "panel": {
+  "word": "panel",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a group of experts who discuss something",
+  "cn": "專家小組",
+  "ex": "The panel of experts discussed the latest research findings."
+ },
+ "panel discussion": {
+  "word": "panel discussion",
+  "pos": "n. phrase",
+  "cat": "phr",
+  "en": "a public talk by a group of experts",
+  "cn": "座談會",
+  "ex": "The panel discussion was insightful, covering various aspects of the topic."
+ },
+ "persist in": {
+  "word": "persist in",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to keep doing something even when it is hard",
+  "cn": "堅持",
+  "ex": "She decided to persist in her efforts despite the challenges."
+ },
+ "persistent": {
+  "word": "persistent",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "continuing for a long time; not giving up",
+  "cn": "堅持的",
+  "ex": "His persistent pursuit of knowledge led to remarkable achievements."
+ },
+ "persistence": {
+  "word": "persistence",
+  "pos": "n.",
+  "cat": "n",
+  "en": "the quality of not giving up",
+  "cn": "堅持",
+  "ex": "His persistence paid off when he finally achieved his long-term goal."
+ },
+ "insist on": {
+  "word": "insist on",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to say firmly that something must happen",
+  "cn": "堅持",
+  "ex": "She would always insist on quality in her work, no matter the circumstances."
+ },
+ "insist that": {
+  "word": "insist that",
+  "pos": "v. phrase",
+  "cat": "phr",
+  "en": "to say firmly that something is true",
+  "cn": "堅持",
+  "ex": "He insist that it was essential to follow safety protocols."
+ },
+ "insistent": {
+  "word": "insistent",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not taking no for an answer",
+  "cn": "堅持的",
+  "ex": "His insistent demands for improvement led to positive changes."
+ },
+ "pose a threatrisk to": {
+  "word": "pose a threat/risk to",
+  "pos": "phrase",
+  "cat": "phr",
+  "en": "to be dangerous to something",
+  "cn": "對...構成威脅/風險",
+  "ex": "The cyberattack could pose a threat/risk to the security of sensitive data."
+ },
+ "posed": {
+  "word": "posed",
+  "pos": "v.",
+  "cat": "v",
+  "en": "asked a question; caused a problem",
+  "cn": "提出",
+  "ex": "The question he posed challenged the conventional wisdom."
+ },
+ "reluctance": {
+  "word": "reluctance",
+  "pos": "n.",
+  "cat": "n",
+  "en": "not wanting to do something",
+  "cn": "不情願",
+  "ex": "His reluctance to participate in the project was evident."
+ },
+ "reluctant": {
+  "word": "reluctant",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not wanting to do something",
+  "cn": "不情願的",
+  "ex": "She was reluctant to accept the responsibility but eventually agreed."
+ },
+ "reluctantly": {
+  "word": "reluctantly",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "in a way that shows you don't want to",
+  "cn": "不情願地",
+  "ex": "He reluctantly agreed to attend the event, even though he had reservations."
+ },
+ "so called": {
+  "word": "so called",
+  "pos": "adj.",
+  "cat": "phr",
+  "en": "named this way, often wrongly",
+  "cn": "所謂的",
+  "ex": "The so called \"experts\" turned out to have limited knowledge."
+ },
+ "straightforward": {
+  "word": "straightforward",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "simple and easy to understand",
+  "cn": "直接的",
+  "ex": "Her straightforward approach to problem-solving was highly effective."
+ },
+ "undergo": {
+  "word": "undergo",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to experience a change or difficulty",
+  "cn": "經歷",
+  "ex": "She had to undergo a challenging training program before joining the team."
+ },
+ "undergoing": {
+  "word": "undergoing",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "in the process of experiencing something",
+  "cn": "正在經歷",
+  "ex": "The company is currently undergoing significant changes in its structure."
+ },
+ "undertake (do)": {
+  "word": "undertake (do)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to agree to do a job",
+  "cn": "承諾",
+  "ex": "He decided to undertake the responsibility of leading the project."
+ },
+ "undertake (promise)": {
+  "word": "undertake (promise)",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to promise to do something",
+  "cn": "承諾",
+  "ex": "She undertake to support the charitable cause with a significant donation."
+ },
+ "undertaking": {
+  "word": "undertaking",
+  "pos": "n.",
+  "cat": "n",
+  "en": "a big job or project",
+  "cn": "事業",
+  "ex": "Starting a new business is a significant undertaking that requires careful planning."
+ },
+ "undermine": {
+  "word": "undermine",
+  "pos": "v.",
+  "cat": "v",
+  "en": "to make something weaker over time",
+  "cn": "破壞",
+  "ex": "His actions could undermine the trust and unity within the team."
+ },
+ "underrated": {
+  "word": "underrated",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "not valued as much as it should be",
+  "cn": "低估的",
+  "ex": "She believed that the artist was underrated and deserved more recognition."
+ },
+ "underlying": {
+  "word": "underlying",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "real but not easy to see",
+  "cn": "潛在的",
+  "ex": "There are underlying issues that need to be addressed to resolve the conflict."
+ },
+ "underprivileged": {
+  "word": "underprivileged",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "poor; not having the same chances as others",
+  "cn": "弱勢的",
+  "ex": "The organization focuses on providing support to underprivileged children in the community."
+ },
+ "underestimated": {
+  "word": "underestimated",
+  "pos": "adj.",
+  "cat": "adj",
+  "en": "thought to be less than it really is",
+  "cn": "被低估的",
+  "ex": "Her skills were often underestimated, but she proved her capabilities."
+ },
+ "whereby": {
+  "word": "whereby",
+  "pos": "adv.",
+  "cat": "adv",
+  "en": "by which; through which",
+  "cn": "藉由",
+  "ex": "They devised a plan whereby they could achieve their goals more effectively."
+ }
 };
 
 const QUESTION_POOL = [
-  [
-    "adjacent to",
-    "The park __________ our house is always bustling with activity.",
-    "我們家附近的公園總是熙來攘往。",
-    [
-      "house",
-      "always",
-      "bustling"
-    ]
-  ],
-  [
-    "albeit",
-    "He agreed to come, __________ reluctantly.",
-    "他同意來了，雖然有些不情願。",
-    [
-      "agreed",
-      "reluctantly"
-    ]
-  ],
-  [
-    "assemble",
-    "They __________ the furniture according to the instructions provided.",
-    "他們根據提供的說明組裝家具。",
-    [
-      "furniture",
-      "according",
-      "instructions"
-    ]
-  ],
-  [
-    "assembly",
-    "The school __________ was scheduled for Friday morning.",
-    "學校集會定於星期五早上。",
-    [
-      "school",
-      "scheduled",
-      "friday"
-    ]
-  ],
-  [
-    "the assembly line",
-    "The __________ was automated to increase efficiency.",
-    "生產線是自動化的，以提高效率。",
-    [
-      "automated",
-      "increase",
-      "efficiency"
-    ]
-  ],
-  [
-    "collapse (v)",
-    "The building might __________ if the fire continues to spread.",
-    "如果火勢繼續蔓延，建築物可能會倒塌。",
-    [
-      "building",
-      "continues",
-      "spread"
-    ]
-  ],
-  [
-    "collapse (n)",
-    "The __________ of the roof caused panic among the residents.",
-    "屋頂的倒塌使居民恐慌。",
-    [
-      "caused",
-      "panic",
-      "among"
-    ]
-  ],
-  [
-    "league",
-    "The teams were competing for the championship of the __________.",
-    "這些隊伍正在爭奪聯盟冠軍。",
-    [
-      "teams",
-      "competing",
-      "championship"
-    ]
-  ],
-  [
-    "colleague",
-    "My __________ helped me when I was overwhelmed with work.",
-    "我淹沒在工作中時，我的同事幫助了我。",
-    [
-      "helped",
-      "overwhelmed"
-    ]
-  ],
-  [
-    "compile",
-    "They plan to __________ a comprehensive report by the end of the month.",
-    "他們計劃在月底前編輯一份全面的報告。",
-    [
-      "comprehensive",
-      "report",
-      "month"
-    ]
-  ],
-  [
-    "compiled",
-    "The __________ data was presented in a clear and organized manner.",
-    "已編輯的數據以清晰有條理的方式呈現。",
-    [
-      "presented",
-      "clear",
-      "organized"
-    ]
-  ],
-  [
-    "compilation",
-    "The __________ of essays was published to critical acclaim.",
-    "這本文章的編輯得到了好評。",
-    [
-      "essays",
-      "published",
-      "critical"
-    ]
-  ],
-  [
-    "conceive",
-    "She could not __________ of a better way to solve the problem.",
-    "她想不出更好的方法來解決這個問題。",
-    [
-      "better",
-      "solve",
-      "problem"
-    ]
-  ],
-  [
-    "conceived",
-    "It was a newly __________ idea that had a lot of potentials.",
-    "這是一個具有很多潛力的新構想。",
-    [
-      "newly",
-      "potentials"
-    ]
-  ],
-  [
-    "convince",
-    "It took a while to __________ him that the plan would work.",
-    "花了一些時間使他相信計劃會奏效。",
-    []
-  ],
-  [
-    "convincing",
-    "Her argument was __________, swaying the opinions of many.",
-    "她的論點令人信服，影響了很多人的看法。",
-    [
-      "argument",
-      "swaying",
-      "opinions"
-    ]
-  ],
-  [
-    "unconvincing",
-    "The evidence provided was __________, causing doubt among the jury.",
-    "提供的證據不具說服力，使陪審團產生懷疑。",
-    [
-      "evidence",
-      "provided",
-      "causing"
-    ]
-  ],
-  [
-    "convinced",
-    "She was __________ that she had made the right decision.",
-    "她確信她做出了正確的決定。",
-    [
-      "right",
-      "decision"
-    ]
-  ],
-  [
-    "persuade",
-    "They managed to __________ her to join the team.",
-    "他們成功地說服她加入了團隊",
-    [
-      "managed"
-    ]
-  ],
-  [
-    "persuasive",
-    "His __________ speech motivated many to take action.",
-    "他有說服力的演講激勵了許多人採取行動。",
-    [
-      "speech",
-      "motivated",
-      "action"
-    ]
-  ],
-  [
-    "persuasion",
-    "Through gentle __________, he got everyone to agree.",
-    "通過溫和的說服，他讓每個人都同意了。",
-    [
-      "gentle",
-      "everyone",
-      "agree"
-    ]
-  ],
-  [
-    "depress",
-    "The bad news began to __________ her.",
-    "壞消息開始使她感到沮喪。",
-    [
-      "began"
-    ]
-  ],
-  [
-    "depressed",
-    "He felt __________ after hearing about the accident.",
-    "聽到事故的消息後，他感到很沮喪。",
-    [
-      "hearing",
-      "accident"
-    ]
-  ],
-  [
-    "depressing",
-    "The gloomy weather made the day feel __________.",
-    "陰沉的天氣使得一天感覺很沮喪。",
-    [
-      "gloomy",
-      "weather"
-    ]
-  ],
-  [
-    "depression",
-    "She sought professional help to deal with her __________.",
-    "她尋求專業幫助以應對她的抑鬱症。",
-    [
-      "sought",
-      "professional"
-    ]
-  ],
-  [
-    "encourage",
-    "They __________ each other to keep pursuing their dreams.",
-    "他們互相鼓勵，繼續追求自己的夢想。",
-    [
-      "other",
-      "pursuing",
-      "dreams"
-    ]
-  ],
-  [
-    "encountered",
-    "They __________ some challenges along the way.",
-    "他們在路上遇到了一些挑戰。",
-    [
-      "challenges",
-      "along"
-    ]
-  ],
-  [
-    "encouraging",
-    "The positive feedback was very __________ to the team.",
-    "積極的反饋對團隊來說非常鼓舞。",
-    [
-      "positive",
-      "feedback"
-    ]
-  ],
-  [
-    "encouragement",
-    "With a little __________, he felt ready to try again.",
-    "在一些鼓勵的支持下，他覺得準備好再次嘗試。",
-    [
-      "little",
-      "ready",
-      "again"
-    ]
-  ],
-  [
-    "discourage from",
-    "His failure did not __________ him from trying again.",
-    "他的失敗並未使他氣餒，不再嘗試。",
-    [
-      "failure",
-      "trying",
-      "again"
-    ]
-  ],
-  [
-    "discouraged",
-    "She felt __________ after the rejection but decided to keep applying.",
-    "面對拒絕，她感到很氣餒，但決定繼續申請。",
-    [
-      "rejection",
-      "decided",
-      "applying"
-    ]
-  ],
-  [
-    "discouraging",
-    "The news was __________, but they remained hopeful.",
-    "這消息令人氣餒，但他們仍保持希望。",
-    [
-      "remained",
-      "hopeful"
-    ]
-  ],
-  [
-    "discouragement",
-    "Despite the __________, they were determined to continue working hard.",
-    "儘管感到氣餒，他們仍決定繼續努力工作。",
-    [
-      "despite",
-      "determined",
-      "continue"
-    ]
-  ],
-  [
-    "enormous",
-    "The project required an __________ amount of time and resources.",
-    "該項目需要大量的時間和資源。",
-    [
-      "project",
-      "required",
-      "amount"
-    ]
-  ],
-  [
-    "enormously",
-    "The new policy benefited the community __________.",
-    "新政策對社區的好處非常大。",
-    [
-      "policy",
-      "benefited",
-      "community"
-    ]
-  ],
-  [
-    "tremendous",
-    "The storm caused __________ damage to the coastal areas.",
-    "暴風雨對沿海地區造成了巨大的損害。",
-    [
-      "storm",
-      "caused",
-      "damage"
-    ]
-  ],
-  [
-    "forthcoming",
-    "They are preparing for the __________ event with great enthusiasm.",
-    "他們正急切地準備即將到來的事件。",
-    [
-      "preparing",
-      "event",
-      "great"
-    ]
-  ],
-  [
-    "incline",
-    "I __________ to agree with his assessment of the situation.",
-    "我傾向於同意他對情況的評估。",
-    [
-      "agree",
-      "assessment",
-      "situation"
-    ]
-  ],
-  [
-    "be inclined to",
-    "She was __________ accept the offer after considering all factors.",
-    "考慮了所有因素後，她傾向於接受這個提議。",
-    [
-      "accept",
-      "offer",
-      "considering"
-    ]
-  ],
-  [
-    "inclination",
-    "His __________ towards music was evident from a young age.",
-    "他從小就對音樂有明顯的傾向。",
-    [
-      "towards",
-      "music",
-      "evident"
-    ]
-  ],
-  [
-    "decline (v)",
-    "She had to __________ the invitation due to prior commitments.",
-    "由於先前的承諾，她不得不拒絕了邀請。",
-    [
-      "invitation",
-      "prior",
-      "commitments"
-    ]
-  ],
-  [
-    "decline (n)",
-    "There has been a significant __________ in sales this quarter.",
-    "這個季度的銷售顯著下降。",
-    [
-      "there",
-      "significant",
-      "sales"
-    ]
-  ],
-  [
-    "recline",
-    "He chose to __________ his seat and rest for a while.",
-    "他選擇斜靠座椅休息一會兒。",
-    [
-      "chose"
-    ]
-  ],
-  [
-    "reclining seat",
-    "The airplane was equipped with __________ for a more comfortable journey.",
-    "飛機配備了可倒背的座椅，以便旅途更舒適。",
-    [
-      "airplane",
-      "equipped",
-      "comfortable"
-    ]
-  ],
-  [
-    "integrity",
-    "His __________ was admired by everyone who knew him.",
-    "每個認識他的人都欣賞他的正直。",
-    [
-      "admired",
-      "everyone"
-    ]
-  ],
-  [
-    "integrate",
-    "They aim to __________ the new members into the team smoothly.",
-    "他們的目標是平滑地將新成員整合到團隊中。",
-    [
-      "members",
-      "smoothly"
-    ]
-  ],
-  [
-    "integrated",
-    "The program provided an __________ approach to learning.",
-    "該計劃提供了一個整合的學習方法。",
-    [
-      "program",
-      "provided",
-      "approach"
-    ]
-  ],
-  [
-    "integration",
-    "The __________ of different systems required careful planning.",
-    "不同系統的整合需要仔細的規劃。",
-    [
-      "different",
-      "systems",
-      "required"
-    ]
-  ],
-  [
-    "intrinsic",
-    "The __________ value of the artwork is immeasurable.",
-    "藝術品的固有價值無法衡量。",
-    [
-      "value",
-      "artwork",
-      "immeasurable"
-    ]
-  ],
-  [
-    "extrinsic",
-    "Her motivation to study was __________, driven by the promise of a scholarship.",
-    "她學習的動力是外在的，是為了獲得獎學金的承諾。",
-    [
-      "motivation",
-      "study",
-      "driven"
-    ]
-  ],
-  [
-    "invoke",
-    "The speaker's words managed to __________ strong emotions in the audience.",
-    "演講者的話成功地喚起了觀眾的強烈情感。",
-    [
-      "speaker's",
-      "words",
-      "managed"
-    ]
-  ],
-  [
-    "invoked",
-    "The ancient ritual __________ the spirits of the ancestors.",
-    "這個古老的儀式已經喚起了祖先的靈魂。",
-    [
-      "ancient",
-      "ritual",
-      "spirits"
-    ]
-  ],
-  [
-    "provoke",
-    "His actions managed to __________ a heated argument.",
-    "他的行為成功地激起了一場激烈的爭論。",
-    [
-      "actions",
-      "managed",
-      "heated"
-    ]
-  ],
-  [
-    "provocative",
-    "Her __________ comments upset many people in the room.",
-    "她挑釁的言論讓房間裡的很多人感到不滿。",
-    [
-      "comments",
-      "upset",
-      "people"
-    ]
-  ],
-  [
-    "impose a levy on",
-    "The government decided to __________ luxury cars to generate revenue.",
-    "政府決定對奢侈汽車徵收稅款以產生收入。",
-    [
-      "government",
-      "decided",
-      "luxury"
-    ]
-  ],
-  [
-    "likewise",
-    "He believes in hard work, and __________, his team members share the same philosophy.",
-    "他相信努力工作，同樣地，他的團隊成員也有相同的理念。",
-    [
-      "believes",
-      "members",
-      "share"
-    ]
-  ],
-  [
-    "similarly",
-    "The two projects are __________ challenging and require dedication.",
-    "這兩個項目同樣具有挑戰性，需要奉獻精神。",
-    [
-      "projects",
-      "challenging",
-      "require"
-    ]
-  ],
-  [
-    "in the similar manner",
-    "Both artists approach their work __________, focusing on intricate details.",
-    "兩位藝術家都以相似的方式處理他們的作品，注重細節。",
-    [
-      "artists",
-      "approach",
-      "focusing"
-    ]
-  ],
-  [
-    "nonetheless",
-    "It was a challenging journey; __________, they reached their destination.",
-    "這是一段具有挑戰性的旅程；儘管如此，他們抵達了目的地。",
-    [
-      "challenging",
-      "journey",
-      "reached"
-    ]
-  ],
-  [
-    "nevertheless",
-    "The weather was harsh; __________, they decided to continue the hike.",
-    "天氣很惡劣；然而，他們決定繼續徒步旅行。",
-    [
-      "weather",
-      "harsh",
-      "decided"
-    ]
-  ],
-  [
-    "notwithstanding",
-    "__________ the obstacles, they achieved their goals.",
-    "雖然存在障礙，他們實現了自己的目標。",
-    [
-      "obstacles",
-      "achieved",
-      "goals"
-    ]
-  ],
-  [
-    "odd",
-    "His __________ behavior raised eyebrows among his colleagues.",
-    "他奇怪的行為在同事中引起了疑問。",
-    [
-      "behavior",
-      "raised",
-      "eyebrows"
-    ]
-  ],
-  [
-    "odds",
-    "Despite the __________, they managed to win the game.",
-    "儘管機會渺茫，他們還是贏得了比賽。",
-    [
-      "despite",
-      "managed"
-    ]
-  ],
-  [
-    "be at odds",
-    "They often __________ with each other about trivial matters.",
-    "他們經常因小事而不和。",
-    [
-      "often",
-      "other",
-      "trivial"
-    ]
-  ],
-  [
-    "ongoing",
-    "The project is __________ and requires constant attention.",
-    "這個項目正在持續進行，需要不斷的關注。",
-    [
-      "project",
-      "requires",
-      "constant"
-    ]
-  ],
-  [
-    "panel",
-    "The __________ of experts discussed the latest research findings.",
-    "專家小組討論了最新的研究發現。",
-    [
-      "experts",
-      "discussed",
-      "latest"
-    ]
-  ],
-  [
-    "panel discussion",
-    "The __________ was insightful, covering various aspects of the topic.",
-    "座談會非常有見地，涵蓋了該主題的各個方面。",
-    [
-      "insightful",
-      "covering",
-      "various"
-    ]
-  ],
-  [
-    "persist in",
-    "She decided to __________ her efforts despite the challenges.",
-    "儘管面臨挑戰，她決定堅持自己的努力。",
-    [
-      "decided",
-      "efforts",
-      "despite"
-    ]
-  ],
-  [
-    "persistent",
-    "His __________ pursuit of knowledge led to remarkable achievements.",
-    "他對知識的堅持追求帶來了卓越的成就。",
-    [
-      "pursuit",
-      "knowledge",
-      "remarkable"
-    ]
-  ],
-  [
-    "persistence",
-    "His __________ paid off when he finally achieved his long-term goal.",
-    "他的堅持最終在實現他的長期目標時取得了成果。",
-    [
-      "finally",
-      "achieved",
-      "long-term"
-    ]
-  ],
-  [
-    "insist on",
-    "She would always __________ quality in her work, no matter the circumstances.",
-    "無論情況如何，她總是堅持工作質量。",
-    [
-      "always",
-      "quality",
-      "matter"
-    ]
-  ],
-  [
-    "insist that",
-    "He __________ it was essential to follow safety protocols.",
-    "他堅持遵守安全規程是必要的。",
-    [
-      "essential",
-      "follow",
-      "safety"
-    ]
-  ],
-  [
-    "insistent",
-    "His __________ demands for improvement led to positive changes.",
-    "他對改進的堅持要求帶來了積極的變化。",
-    [
-      "demands",
-      "improvement",
-      "positive"
-    ]
-  ],
-  [
-    "pose a threatrisk to",
-    "The cyberattack could __________ the security of sensitive data.",
-    "網絡攻擊可能對敏感數據的安全構成威脅。",
-    [
-      "cyberattack",
-      "security",
-      "sensitive"
-    ]
-  ],
-  [
-    "posed",
-    "The question he __________ challenged the conventional wisdom.",
-    "他提出的問題挑戰了傳統智慧。",
-    [
-      "question",
-      "challenged",
-      "conventional"
-    ]
-  ],
-  [
-    "reluctance",
-    "His __________ to participate in the project was evident.",
-    "他參加該項目的不情願顯而易見。",
-    [
-      "participate",
-      "project",
-      "evident"
-    ]
-  ],
-  [
-    "reluctant",
-    "She was __________ to accept the responsibility but eventually agreed.",
-    "她不情願承擔責任，但最終同意了。",
-    [
-      "accept",
-      "responsibility",
-      "eventually"
-    ]
-  ],
-  [
-    "reluctantly",
-    "He __________ agreed to attend the event, even though he had reservations.",
-    "他不情願地同意參加該活動，儘管心存疑慮。",
-    [
-      "agreed",
-      "attend",
-      "event"
-    ]
-  ],
-  [
-    "so called",
-    "The __________ \"experts\" turned out to have limited knowledge.",
-    "所謂的“專家”事實上知識有限。",
-    [
-      "experts",
-      "turned",
-      "limited"
-    ]
-  ],
-  [
-    "straightforward",
-    "Her __________ approach to problem-solving was highly effective.",
-    "她對解決問題的直接方法非常有效。",
-    [
-      "approach",
-      "problem-solving",
-      "highly"
-    ]
-  ],
-  [
-    "undergo",
-    "She had to __________ a challenging training program before joining the team.",
-    "在加入團隊之前，她必須經歷一個具有挑戰性的培訓課程。",
-    [
-      "challenging",
-      "training",
-      "program"
-    ]
-  ],
-  [
-    "undergoing",
-    "The company is currently __________ significant changes in its structure.",
-    "公司目前正在經歷結構方面的重大變化。",
-    [
-      "company",
-      "currently",
-      "significant"
-    ]
-  ],
-  [
-    "undertake (do)",
-    "He decided to __________ the responsibility of leading the project.",
-    "他決定承擔領導該項目的責任。",
-    [
-      "decided",
-      "responsibility",
-      "leading"
-    ]
-  ],
-  [
-    "undertake (promise)",
-    "She __________ to support the charitable cause with a significant donation.",
-    "她承諾捐贈大筆資金支持慈善事業。",
-    [
-      "support",
-      "charitable",
-      "cause"
-    ]
-  ],
-  [
-    "undertaking",
-    "Starting a new business is a significant __________ that requires careful planning.",
-    "開展新業務是一個需要仔細規劃的重要事業。",
-    [
-      "starting",
-      "business",
-      "significant"
-    ]
-  ],
-  [
-    "undermine",
-    "His actions could __________ the trust and unity within the team.",
-    "他的行為可能會破壞團隊內的信任和團結。",
-    [
-      "actions",
-      "trust",
-      "unity"
-    ]
-  ],
-  [
-    "underrated",
-    "She believed that the artist was __________ and deserved more recognition.",
-    "她認為這位藝術家被低估了，應該得到更多的認可。",
-    [
-      "believed",
-      "artist",
-      "deserved"
-    ]
-  ],
-  [
-    "underlying",
-    "There are __________ issues that need to be addressed to resolve the conflict.",
-    "存在著需要解決的潛在問題，以解決這個衝突。",
-    [
-      "there",
-      "issues",
-      "addressed"
-    ]
-  ],
-  [
-    "underprivileged",
-    "The organization focuses on providing support to __________ children in the community.",
-    "該組織專注於為社區中的弱勢兒童提供支持。",
-    [
-      "organization",
-      "focuses",
-      "providing"
-    ]
-  ],
-  [
-    "underestimated",
-    "Her skills were often __________, but she proved her capabilities.",
-    "她的技能經常被低估，但她證明了自己的能力。",
-    [
-      "skills",
-      "often",
-      "proved"
-    ]
-  ],
-  [
-    "whereby",
-    "They devised a plan __________ they could achieve their goals more effectively.",
-    "他們制定了一個計劃，藉由這個計劃他們可以更有效地實現自己的目標。",
-    [
-      "devised",
-      "achieve",
-      "goals"
-    ]
-  ]
+ [
+  "adjacent to",
+  "The park __________ our house is always bustling with activity.",
+  "我們家附近的公園總是熙來攘往。",
+  []
+ ],
+ [
+  "albeit",
+  "He agreed to come, __________ reluctantly.",
+  "他同意來了，雖然有些不情願。",
+  []
+ ],
+ [
+  "assemble",
+  "They __________ the furniture according to the instructions provided.",
+  "他們根據提供的說明組裝家具。",
+  []
+ ],
+ [
+  "assembly",
+  "The school __________ was scheduled for Friday morning.",
+  "學校集會定於星期五早上。",
+  []
+ ],
+ [
+  "the assembly line",
+  "__________ in the factory was automated to increase efficiency.",
+  "生產線是自動化的，以提高效率。",
+  []
+ ],
+ [
+  "collapse (v)",
+  "The building might __________ if the fire continues to spread.",
+  "如果火勢繼續蔓延，建築物可能會倒塌。",
+  []
+ ],
+ [
+  "collapse (n)",
+  "The __________ of the roof caused panic among the residents.",
+  "屋頂的倒塌使居民恐慌。",
+  []
+ ],
+ [
+  "league",
+  "The teams were competing for the championship of the __________.",
+  "這些隊伍正在爭奪聯盟冠軍。",
+  []
+ ],
+ [
+  "colleague",
+  "My __________ helped me when I was overwhelmed with work.",
+  "我淹沒在工作中時，我的同事幫助了我。",
+  []
+ ],
+ [
+  "compile",
+  "They plan to __________ a comprehensive report by the end of the month.",
+  "他們計劃在月底前編輯一份全面的報告。",
+  []
+ ],
+ [
+  "compiled",
+  "The __________ data was presented in a clear and organized manner.",
+  "已編輯的數據以清晰有條理的方式呈現。",
+  []
+ ],
+ [
+  "compilation",
+  "The __________ of essays was published to critical acclaim.",
+  "這本文章的編輯得到了好評。",
+  []
+ ],
+ [
+  "conceive",
+  "She could not __________ of a better way to solve the problem.",
+  "她想不出更好的方法來解決這個問題。",
+  []
+ ],
+ [
+  "conceived",
+  "It was a newly __________ idea that had a lot of potentials.",
+  "這是一個具有很多潛力的新構想。",
+  []
+ ],
+ [
+  "convince",
+  "It took a while to __________ him that the plan would work.",
+  "花了一些時間使他相信計劃會奏效。",
+  []
+ ],
+ [
+  "convincing",
+  "Her argument was __________, swaying the opinions of many.",
+  "她的論點令人信服，影響了很多人的看法。",
+  []
+ ],
+ [
+  "unconvincing",
+  "The evidence provided was __________, causing doubt among the jury.",
+  "提供的證據不具說服力，使陪審團產生懷疑。",
+  []
+ ],
+ [
+  "convinced",
+  "She was __________ that she had made the right decision.",
+  "她確信她做出了正確的決定。",
+  []
+ ],
+ [
+  "persuade",
+  "They managed to __________ her to join the team.",
+  "他們成功地說服她加入了團隊",
+  []
+ ],
+ [
+  "persuasive",
+  "His __________ speech motivated many to take action.",
+  "他有說服力的演講激勵了許多人採取行動。",
+  []
+ ],
+ [
+  "persuasion",
+  "Through gentle __________, he got everyone to agree.",
+  "通過溫和的說服，他讓每個人都同意了。",
+  []
+ ],
+ [
+  "depress",
+  "The bad news began to __________ her.",
+  "壞消息開始使她感到沮喪。",
+  []
+ ],
+ [
+  "depressed",
+  "He felt __________ after hearing about the accident.",
+  "聽到事故的消息後，他感到很沮喪。",
+  []
+ ],
+ [
+  "depressing",
+  "The gloomy weather made the day feel __________.",
+  "陰沉的天氣使得一天感覺很沮喪。",
+  []
+ ],
+ [
+  "depression",
+  "She sought professional help to deal with her __________.",
+  "她尋求專業幫助以應對她的抑鬱症。",
+  []
+ ],
+ [
+  "encourage",
+  "They __________ each other to keep pursuing their dreams.",
+  "他們互相鼓勵，繼續追求自己的夢想。",
+  []
+ ],
+ [
+  "encountered",
+  "They __________ some challenges along the way.",
+  "他們在路上遇到了一些挑戰。",
+  []
+ ],
+ [
+  "encouraging",
+  "The positive feedback was very __________ to the team.",
+  "積極的反饋對團隊來說非常鼓舞。",
+  []
+ ],
+ [
+  "encouragement",
+  "With a little __________, he felt ready to try again.",
+  "在一些鼓勵的支持下，他覺得準備好再次嘗試。",
+  []
+ ],
+ [
+  "discourage from",
+  "His failure did not __________ trying again.",
+  "他的失敗並未使他氣餒，不再嘗試。",
+  []
+ ],
+ [
+  "discouraged",
+  "She felt __________ after the rejection but decided to keep applying.",
+  "面對拒絕，她感到很氣餒，但決定繼續申請。",
+  []
+ ],
+ [
+  "discouraging",
+  "The news was __________, but they remained hopeful.",
+  "這消息令人氣餒，但他們仍保持希望。",
+  []
+ ],
+ [
+  "discouragement",
+  "Despite the __________, they were determined to continue working hard.",
+  "儘管感到氣餒，他們仍決定繼續努力工作。",
+  []
+ ],
+ [
+  "enormous",
+  "The project required an __________ amount of time and resources.",
+  "該項目需要大量的時間和資源。",
+  []
+ ],
+ [
+  "enormously",
+  "The new policy benefited the community __________.",
+  "新政策對社區的好處非常大。",
+  []
+ ],
+ [
+  "tremendous",
+  "The storm caused __________ damage to the coastal areas.",
+  "暴風雨對沿海地區造成了巨大的損害。",
+  []
+ ],
+ [
+  "forthcoming",
+  "They are preparing for the __________ event with great enthusiasm.",
+  "他們正急切地準備即將到來的事件。",
+  []
+ ],
+ [
+  "incline",
+  "I __________ to agree with his assessment of the situation.",
+  "我傾向於同意他對情況的評估。",
+  []
+ ],
+ [
+  "be inclined to",
+  "She __________ accept the offer after considering all factors.",
+  "考慮了所有因素後，她傾向於接受這個提議。",
+  []
+ ],
+ [
+  "inclination",
+  "His __________ towards music was evident from a young age.",
+  "他從小就對音樂有明顯的傾向。",
+  []
+ ],
+ [
+  "decline (v)",
+  "She had to __________ the invitation due to prior commitments.",
+  "由於先前的承諾，她不得不拒絕了邀請。",
+  []
+ ],
+ [
+  "decline (n)",
+  "There has been a significant __________ in sales this quarter.",
+  "這個季度的銷售顯著下降。",
+  []
+ ],
+ [
+  "recline",
+  "He chose to __________ his seat and rest for a while.",
+  "他選擇斜靠座椅休息一會兒。",
+  []
+ ],
+ [
+  "reclining seat",
+  "The airplane was equipped with __________ for a more comfortable journey.",
+  "飛機配備了可倒背的座椅，以便旅途更舒適。",
+  []
+ ],
+ [
+  "integrity",
+  "His __________ was admired by everyone who knew him.",
+  "每個認識他的人都欣賞他的正直。",
+  []
+ ],
+ [
+  "integrate",
+  "They aim to __________ the new members into the team smoothly.",
+  "他們的目標是平滑地將新成員整合到團隊中。",
+  []
+ ],
+ [
+  "integrated",
+  "The program provided an __________ approach to learning.",
+  "該計劃提供了一個整合的學習方法。",
+  []
+ ],
+ [
+  "integration",
+  "The __________ of different systems required careful planning.",
+  "不同系統的整合需要仔細的規劃。",
+  []
+ ],
+ [
+  "intrinsic",
+  "The __________ value of the artwork is immeasurable.",
+  "藝術品的固有價值無法衡量。",
+  []
+ ],
+ [
+  "extrinsic",
+  "Her motivation to study was __________, driven by the promise of a scholarship.",
+  "她學習的動力是外在的，是為了獲得獎學金的承諾。",
+  []
+ ],
+ [
+  "invoke",
+  "The speaker's words managed to __________ strong emotions in the audience.",
+  "演講者的話成功地喚起了觀眾的強烈情感。",
+  []
+ ],
+ [
+  "invoked",
+  "The ancient ritual __________ the spirits of the ancestors.",
+  "這個古老的儀式已經喚起了祖先的靈魂。",
+  []
+ ],
+ [
+  "provoke",
+  "His actions managed to __________ a heated argument.",
+  "他的行為成功地激起了一場激烈的爭論。",
+  []
+ ],
+ [
+  "provocative",
+  "Her __________ comments upset many people in the room.",
+  "她挑釁的言論讓房間裡的很多人感到不滿。",
+  []
+ ],
+ [
+  "impose a levy on",
+  "The government decided to __________ luxury cars to generate revenue.",
+  "政府決定對奢侈汽車徵收稅款以產生收入。",
+  []
+ ],
+ [
+  "likewise",
+  "He believes in hard work, and __________, his team members share the same philosophy.",
+  "他相信努力工作，同樣地，他的團隊成員也有相同的理念。",
+  []
+ ],
+ [
+  "similarly",
+  "The two projects are __________ challenging and require dedication.",
+  "這兩個項目同樣具有挑戰性，需要奉獻精神。",
+  []
+ ],
+ [
+  "in the similar manner",
+  "Both artists approach their work __________, focusing on intricate details.",
+  "兩位藝術家都以相似的方式處理他們的作品，注重細節。",
+  []
+ ],
+ [
+  "nonetheless",
+  "It was a challenging journey; __________, they reached their destination.",
+  "這是一段具有挑戰性的旅程；儘管如此，他們抵達了目的地。",
+  []
+ ],
+ [
+  "nevertheless",
+  "The weather was harsh; __________, they decided to continue the hike.",
+  "天氣很惡劣；然而，他們決定繼續徒步旅行。",
+  []
+ ],
+ [
+  "notwithstanding",
+  "__________ the obstacles, they achieved their goals.",
+  "雖然存在障礙，他們實現了自己的目標。",
+  []
+ ],
+ [
+  "odd",
+  "His __________ behavior raised eyebrows among his colleagues.",
+  "他奇怪的行為在同事中引起了疑問。",
+  []
+ ],
+ [
+  "odds",
+  "Despite the __________, they managed to win the game.",
+  "儘管機會渺茫，他們還是贏得了比賽。",
+  []
+ ],
+ [
+  "be at odds",
+  "They often __________ with each other about trivial matters.",
+  "他們經常因小事而不和。",
+  []
+ ],
+ [
+  "ongoing",
+  "The project is __________ and requires constant attention.",
+  "這個項目正在持續進行，需要不斷的關注。",
+  []
+ ],
+ [
+  "panel",
+  "The __________ of experts discussed the latest research findings.",
+  "專家小組討論了最新的研究發現。",
+  []
+ ],
+ [
+  "panel discussion",
+  "The __________ was insightful, covering various aspects of the topic.",
+  "座談會非常有見地，涵蓋了該主題的各個方面。",
+  []
+ ],
+ [
+  "persist in",
+  "She decided to __________ her efforts despite the challenges.",
+  "儘管面臨挑戰，她決定堅持自己的努力。",
+  []
+ ],
+ [
+  "persistent",
+  "His __________ pursuit of knowledge led to remarkable achievements.",
+  "他對知識的堅持追求帶來了卓越的成就。",
+  []
+ ],
+ [
+  "persistence",
+  "His __________ paid off when he finally achieved his long-term goal.",
+  "他的堅持最終在實現他的長期目標時取得了成果。",
+  []
+ ],
+ [
+  "insist on",
+  "She would always __________ quality in her work, no matter the circumstances.",
+  "無論情況如何，她總是堅持工作質量。",
+  []
+ ],
+ [
+  "insist that",
+  "He __________ it was essential to follow safety protocols.",
+  "他堅持遵守安全規程是必要的。",
+  []
+ ],
+ [
+  "insistent",
+  "His __________ demands for improvement led to positive changes.",
+  "他對改進的堅持要求帶來了積極的變化。",
+  []
+ ],
+ [
+  "pose a threatrisk to",
+  "The cyberattack could __________ the security of sensitive data.",
+  "網絡攻擊可能對敏感數據的安全構成威脅。",
+  []
+ ],
+ [
+  "posed",
+  "The question he __________ challenged the conventional wisdom.",
+  "他提出的問題挑戰了傳統智慧。",
+  []
+ ],
+ [
+  "reluctance",
+  "His __________ to participate in the project was evident.",
+  "他參加該項目的不情願顯而易見。",
+  []
+ ],
+ [
+  "reluctant",
+  "She was __________ to accept the responsibility but eventually agreed.",
+  "她不情願承擔責任，但最終同意了。",
+  []
+ ],
+ [
+  "reluctantly",
+  "He __________ agreed to attend the event, even though he had reservations.",
+  "他不情願地同意參加該活動，儘管心存疑慮。",
+  []
+ ],
+ [
+  "so called",
+  "The __________ \"experts\" turned out to have limited knowledge.",
+  "所謂的“專家”事實上知識有限。",
+  []
+ ],
+ [
+  "straightforward",
+  "Her __________ approach to problem-solving was highly effective.",
+  "她對解決問題的直接方法非常有效。",
+  []
+ ],
+ [
+  "undergo",
+  "She had to __________ a challenging training program before joining the team.",
+  "在加入團隊之前，她必須經歷一個具有挑戰性的培訓課程。",
+  []
+ ],
+ [
+  "undergoing",
+  "The company is currently __________ significant changes in its structure.",
+  "公司目前正在經歷結構方面的重大變化。",
+  []
+ ],
+ [
+  "undertake (do)",
+  "He decided to __________ the responsibility of leading the project.",
+  "他決定承擔領導該項目的責任。",
+  []
+ ],
+ [
+  "undertake (promise)",
+  "She __________ to support the charitable cause with a significant donation.",
+  "她承諾捐贈大筆資金支持慈善事業。",
+  []
+ ],
+ [
+  "undertaking",
+  "Starting a new business is a significant __________ that requires careful planning.",
+  "開展新業務是一個需要仔細規劃的重要事業。",
+  []
+ ],
+ [
+  "undermine",
+  "His actions could __________ the trust and unity within the team.",
+  "他的行為可能會破壞團隊內的信任和團結。",
+  []
+ ],
+ [
+  "underrated",
+  "She believed that the artist was __________ and deserved more recognition.",
+  "她認為這位藝術家被低估了，應該得到更多的認可。",
+  []
+ ],
+ [
+  "underlying",
+  "There are __________ issues that need to be addressed to resolve the conflict.",
+  "存在著需要解決的潛在問題，以解決這個衝突。",
+  []
+ ],
+ [
+  "underprivileged",
+  "The organization focuses on providing support to __________ children in the community.",
+  "該組織專注於為社區中的弱勢兒童提供支持。",
+  []
+ ],
+ [
+  "underestimated",
+  "Her skills were often __________, but she proved her capabilities.",
+  "她的技能經常被低估，但她證明了自己的能力。",
+  []
+ ],
+ [
+  "whereby",
+  "They devised a plan __________ they could achieve their goals more effectively.",
+  "他們制定了一個計劃，藉由這個計劃他們可以更有效地實現自己的目標。",
+  []
+ ]
 ];
+const FIXED_DISTRACTORS = [["in the similar manner","be inclined to","insist on"],["compile","undertake (do)","underprivileged"],["incline","invoke","undertake (do)"],["integrity","persistence","undertaking"],["be at odds","impose a levy on","panel discussion"],["encountered","provoke","undertake (do)"],["colleague","odds","reluctance"],["odds","discouragement","integrity"],["assembly","undertaking","integration"],["incline","recline","encountered"],["unconvincing","persistent","underlying"],["assembly","integrity","odds"],["compile","assemble","depress"],["depressing","provocative","convinced"],["posed","provoke","integrate"],["discouraged","underlying","forthcoming"],["depressed","underprivileged","enormous"],["encouraging","tremendous","underprivileged"],["undertake (do)","assemble","posed"],["extrinsic","conceived","ongoing"],["depression","league","panel"],["compile","undertake (do)","conceive"],["enormous","tremendous","discouraging"],["extrinsic","tremendous","unconvincing"],["undertaking","colleague","encouragement"],["undertake (do)","assemble","depress"],["compile","integrate","persuade"],["enormous","integrated","convinced"],["discouragement","collapse (v)","odds"],["so called","insist on","panel discussion"],["tremendous","integrated","extrinsic"],["convinced","tremendous","compiled"],["integrity","assembly","persuasion"],["integrated","persistent","underlying"],["whereby","notwithstanding","reluctantly"],["provocative","insistent","depressed"],["convinced","depressed","conceived"],["compile","provoke","encourage"],["pose a threatrisk to","adjacent to","the assembly line"],["integration","discouragement","assembly"],["undermine","assemble","persuade"],["compilation","encouragement","assembly"],["persuade","undergo","encourage"],["discourage from","so called","be at odds"],["reluctance","depression","colleague"],["undertake (do)","posed","compile"],["forthcoming","insistent","persuasive"],["inclination","colleague","panel"],["odd","insistent","discouraged"],["conceived","depressed","discouraged"],["encountered","convince","collapse (v)"],["depressing","unconvincing","underestimated"],["incline","compile","persuade"],["depressed","forthcoming","intrinsic"],["pose a threatrisk to","reclining seat","be inclined to"],["reluctantly","notwithstanding","whereby"],["notwithstanding","reluctantly","whereby"],["pose a threatrisk to","insist that","insist on"],["enormously","similarly","likewise"],["enormously","whereby","likewise"],["reluctantly","nevertheless","similarly"],["underlying","invoked","integrated"],["depression","encouragement","collapse (v)"],["insist on","pose a threatrisk to","panel discussion"],["provocative","extrinsic","depressing"],["depression","league","collapse (v)"],["reclining seat","the assembly line","impose a levy on"],["in the similar manner","so called","impose a levy on"],["underestimated","depressing","integrated"],["discouragement","integration","odds"],["pose a threatrisk to","discourage from","reclining seat"],["panel discussion","in the similar manner","reclining seat"],["undergoing","underprivileged","invoked"],["insist that","impose a levy on","insist on"],["depress","compile","encourage"],["integrity","odds","depression"],["persistent","underprivileged","undergoing"],["enormously","notwithstanding","nevertheless"],["the assembly line","pose a threatrisk to","insist on"],["discouraged","depressing","depressed"],["encourage","depress","incline"],["enormous","conceived","encouraging"],["posed","undergo","conceive"],["persuade","invoke","undergo"],["depression","colleague","league"],["invoke","collapse (v)","conceive"],["extrinsic","conceived","convinced"],["encouraging","discouraged","convincing"],["underlying","convincing","persistent"],["invoked","persistent","tremendous"],["nonetheless","likewise","similarly"]];
 
 function shuffle(arr) {
   const a = [...arr];
@@ -2747,7 +2407,8 @@ function renderQuestion() {
   document.getElementById("zhHint").textContent = q[2];
 
   // Options: 1 correct + 3 distractors (same POS), shuffled
-  const distractors = getDistractors(key, 3);
+  const qi = QUESTION_POOL.indexOf(q);
+  const distractors = (qi >= 0 && FIXED_DISTRACTORS[qi] && !FIXED_DISTRACTORS[qi].includes(null)) ? FIXED_DISTRACTORS[qi] : getDistractors(key, 3);
   const opts = shuffle([key, ...distractors]);
 
   const grid   = document.getElementById("optionsGrid");
@@ -3191,6 +2852,6 @@ if (document.getElementById("poolCount")) {
   document.getElementById("poolCount").textContent = QUESTION_POOL.length;
 }
 </script>
-<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261109-1"></script>
+<script src="../mistake-kit.js?v=20261106-3"></script><script src="awl-mistake-adapter.js?v=20261209-1"></script>
 <script src="/high-school-blank-translation-quiz/reward-games.js?v=20261129-2" defer></script></body>
 </html>
