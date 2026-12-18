@@ -17071,7 +17071,13 @@
         $("quizTitle").textContent = item.sectionTitle; $("quizMeta").textContent = `${$("studentName").value.trim()} | Verb ${item.id}`;
         $("questionCount").textContent = `${state.index + 1}/${state.questions.length}`; $("scoreCount").textContent = `Correct ${state.correct}`;
         $("progressBar").style.width = `${(state.index / state.questions.length) * 100}%`; $("verbTag").textContent = `動詞：${item.base}（${item.zh}）`;
-        $("boxes").innerHTML = item.blanks.map((b, i) => { const p = b.en.split("______"); return `<div class="sentence-box"><button class="say" type="button" data-i="${i}" disabled>🔊 聽</button><div class="sentence-label">${b.label}</div><div class="sentence">${esc(p[0])}<input class="blank" id="in${i}" autocomplete="off" autocapitalize="none" spellcheck="false">${esc(p[1])}</div><p class="zh">${b.zh}</p></div>`; }).join("");
+        const skipP = `<div class="sentence-box" style="opacity:.75"><div class="sentence-label">⑤ 被動語態</div><p class="zh">此動詞沒有被動語態，跳過。</p></div>`;
+        const skipG = `<div class="sentence-box" style="opacity:.75"><div class="sentence-label">⑥ 現在進行式</div><p class="zh">此動詞是狀態動詞，通常不用進行式，跳過。</p></div>`;
+        const boxHtml = item.blanks.map((b, i) => { const p = b.en.split("______"); return `<div class="sentence-box"><button class="say" type="button" data-i="${i}" disabled>🔊 聽</button><div class="sentence-label">${b.label}</div><div class="sentence">${esc(p[0])}<input class="blank" id="in${i}" autocomplete="off" autocapitalize="none" spellcheck="false">${esc(p[1])}</div><p class="zh">${b.zh}</p></div>`; });
+        const outBoxes = []; item.blanks.forEach((b, i) => { if (b.slot === "s6" && item.noPassive) outBoxes.push(skipP); outBoxes.push(boxHtml[i]); });
+        if (item.noPassive && !item.blanks.some(b => b.slot === "s6")) outBoxes.push(skipP);
+        if (item.noProgressive) outBoxes.push(skipG);
+        $("boxes").innerHTML = outBoxes.join("");
         document.querySelectorAll(".say").forEach((b) => b.addEventListener("click", () => speak(filled(Number(b.dataset.i)))));
         document.querySelectorAll("#boxes .blank").forEach((inp) => inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); state.checked ? nextQuestion() : checkAnswer(); } }));
         $("formsLine").textContent = ""; $("feedback").className = "feedback"; $("feedback").textContent = "填完所有空格後按「檢查答案」。"; $("checkBtn").disabled = false; $("nextBtn").disabled = true; $("in0").focus();
