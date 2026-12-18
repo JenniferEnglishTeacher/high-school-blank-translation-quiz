@@ -1,0 +1,3306 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>規則與不規則動詞三態填空表（六種句型）</title>
+    <style>
+      :root { color-scheme: light; --ink:#101935; --muted:#53627a; --line:#dce3f1; --paper:#fff; --soft:#f7f9fd; --brand:#4f46e5; --brand-dark:#3730a3; --brand-soft:#e8eaff; --good:#15805b; --good-soft:#e9f8f1; --bad:#c2413d; --bad-soft:#fff0ef; --shadow:0 18px 42px rgba(22,30,54,.16); }
+      * { box-sizing: border-box; }
+      body { margin:0; min-height:100vh; background:#f2f5f9; color:var(--ink); font-family:"Segoe UI","Noto Sans TC",Arial,sans-serif; }
+      button,input { font:inherit; } button { border:0; cursor:pointer; }
+      .wrap { width:min(1120px,calc(100% - 28px)); margin:0 auto; padding:28px 0 40px; }
+      .hero { padding:28px; border-radius:8px 8px 34px 34px; background:var(--paper); border-bottom:9px solid var(--brand); box-shadow:var(--shadow); text-align:center; }
+      .hero h1 { margin:0 0 10px; color:var(--brand-dark); font-size:clamp(30px,4.8vw,46px); line-height:1.08; letter-spacing:0; }
+      .hero p { width:min(720px,100%); margin:0 auto 24px; color:var(--muted); font-size:16px; line-height:1.55; }
+      .name-box { display:grid; gap:8px; width:min(380px,100%); margin:0 auto; padding:14px; border:1px solid #cfd8ff; border-radius:8px; background:#f7f8ff; }
+      .label { color:var(--brand); font-size:13px; font-weight:800; }
+      .name-box input { width:100%; height:54px; border:0; border-bottom:3px solid #aab2f6; background:#fff; color:var(--ink); font-size:20px; font-weight:800; text-align:center; outline:0; }
+      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:36px; }
+      .section-card { min-height:235px; display:grid; align-content:space-between; gap:18px; padding:28px; border-radius:8px; background:var(--paper); box-shadow:var(--shadow); text-align:left; }
+      .section-card h2 { margin:12px 0 8px; font-size:23px; line-height:1.25; } .section-card p { margin:0; color:var(--muted); line-height:1.5; }
+      .card-icon { width:56px; height:56px; display:grid; place-items:center; border-radius:8px; background:var(--brand-soft); color:var(--brand); font-size:25px; font-weight:900; }
+      .card-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--brand); font-size:14px; font-weight:800; }
+      .quiz-shell { display:none; } .quiz-shell.active { display:grid; gap:20px; }
+      .quiz-top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; padding:18px 20px; border-radius:8px; background:var(--paper); box-shadow:var(--shadow); }
+      .quiz-title { margin:0; font-size:24px; } .quiz-meta { margin:4px 0 0; color:var(--muted); } .score-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+      .pill { min-height:34px; display:inline-flex; align-items:center; border-radius:999px; padding:0 12px; background:var(--brand-soft); color:var(--brand-dark); font-size:14px; font-weight:900; }
+      .progress { height:10px; overflow:hidden; border-radius:999px; background:#dde4f2; } .progress span { display:block; width:0%; height:100%; background:var(--brand); transition:width .25s ease; }
+      .question-card,.result-card { padding:28px; border-radius:8px; background:var(--paper); box-shadow:var(--shadow); }
+      .verb-tag { display:inline-flex; min-height:48px; align-items:center; border:1px solid #cdd5ff; border-radius:8px; padding:0 18px; background:var(--brand-soft); color:var(--brand-dark); font-size:22px; font-weight:900; }
+      .sentence-box { margin-top:20px; padding:20px; border:1px solid var(--line); border-radius:8px; background:var(--soft); }
+      .sentence-label { margin-bottom:10px; color:var(--muted); font-size:14px; font-weight:800; }
+      .sentence { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; color:#07152f; font-size:clamp(24px,3.8vw,34px); line-height:1.45; }
+      .blank { width:150px; min-width:120px; height:48px; border:0; border-bottom:4px solid #aeb6f5; background:#fff; color:var(--ink); padding:0 10px; font-size:24px; font-weight:800; text-align:center; outline:0; }
+      .blank.correct { border-color:var(--good); background:var(--good-soft); } .blank.wrong { border-color:var(--bad); background:var(--bad-soft); }
+      .zh { margin:10px 0 0; color:var(--muted); font-size:16px; }
+      .feedback { min-height:48px; margin-top:18px; padding:14px 16px; border-radius:8px; background:#eef2ff; color:var(--brand-dark); font-weight:800; line-height:1.45; }
+      .feedback.good { background:var(--good-soft); color:var(--good); } .feedback.bad { background:var(--bad-soft); color:var(--bad); }
+      .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:20px; }
+      .btn { min-height:48px; border-radius:8px; padding:0 18px; font-weight:900; } .primary { background:var(--brand); color:#fff; } .primary:hover { background:var(--brand-dark); } .secondary { border:1px solid var(--line); background:#fff; color:var(--ink); } .listen { background:#102238; color:#fff; } .btn:disabled { cursor:not-allowed; opacity:.48; }
+      .result-card { display:none; } .result-card.active { display:block; } .result-score { margin:8px 0 10px; font-size:52px; font-weight:900; color:var(--brand-dark); } .wrong-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .wrong-list span { border-radius:999px; padding:8px 12px; background:var(--bad-soft); color:var(--bad); font-weight:800; } .status { color:var(--muted); line-height:1.5; }
+      @media (max-width:900px) { .grid { grid-template-columns:1fr; } .quiz-top { grid-template-columns:1fr; } .score-row { justify-content:flex-start; } .question-card,.result-card,.hero { padding:20px; } }
+    
+      .sentence-box { position:relative; }
+      .sentence { font-size:clamp(20px,3vw,28px); }
+      .blank { width:170px; font-size:22px; height:44px; }
+      .say { position:absolute; top:14px; right:14px; min-height:34px; padding:0 12px; border-radius:8px; background:#102238; color:#fff; font-size:14px; font-weight:800; }
+      .say:disabled { opacity:.35; cursor:not-allowed; }
+      .forms-line { margin-top:14px; color:var(--muted); font-size:15px; font-weight:700; }
+      .start-row { display:flex; gap:10px; flex-wrap:wrap; }
+      .start-row button { min-height:42px; border-radius:8px; padding:0 14px; font-weight:900; }
+      .start-row .all { background:var(--brand); color:#fff; } .start-row .ten { border:1px solid #cdd5ff; background:var(--brand-soft); color:var(--brand-dark); }
+      .section-card { cursor:default; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section id="home" class="home">
+        <header class="hero">
+          <a href="dashboard.html#grammar" style="display:inline-block;margin-bottom:12px;color:var(--brand);font-weight:800;text-decoration:none">← 回 Grammar 文法區</a>
+          <h1>規則與不規則動詞三態填空表</h1>
+          <p>請輸入姓名，選一個區塊開始。每個動詞有六個句子，依句型填入正確的動詞形式：① I / you / we / they + 原形　② he / she / it + V-s　③ 過去式　④ 現在完成式 p.p.　⑤ 被動語態 p.p.（沒有被動的動詞跳過）　⑥ 現在進行式 V-ing。作答後可以聽美式英文朗讀。</p>
+          <label class="name-box"><span class="label">學生姓名（必填）</span><input id="studentName" autocomplete="name" placeholder="Your name"></label>
+        </header>
+        <div id="sectionGrid" class="grid"></div>
+      </section>
+      <section id="quizShell" class="quiz-shell">
+        <div class="quiz-top"><div><h2 id="quizTitle" class="quiz-title"></h2><p id="quizMeta" class="quiz-meta"></p></div><div class="score-row"><span id="questionCount" class="pill">0/0</span><span id="scoreCount" class="pill">Correct 0</span><button id="backBtn" class="btn secondary" type="button">Sections</button></div></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <article class="question-card">
+          <div id="verbTag" class="verb-tag"></div>
+          <div id="boxes"></div>
+          <div id="formsLine" class="forms-line"></div>
+          <div id="feedback" class="feedback">填完所有空格後按「檢查答案」。</div>
+          <div class="actions"><button id="checkBtn" class="btn primary" type="button">檢查答案</button><button id="nextBtn" class="btn secondary" type="button" disabled>下一題</button></div>
+        </article>
+        <article id="resultCard" class="result-card"><p class="label">Result</p><h2>測驗完成</h2><div id="resultScore" class="result-score"></div><p id="resultDetail" class="status"></p><p class="label">Wrong verbs</p><div id="wrongList" class="wrong-list"></div><div class="actions"><button id="submitBtn" class="btn primary" type="button">送出成績</button><button id="retryBtn" class="btn secondary" type="button">再做一次</button><button id="homeBtn" class="btn secondary" type="button">回到區塊</button></div><p id="submitStatus" class="status"></p></article>
+      </section>
+    </div>
+    <script>
+      const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOPob_ZlNbc2sPNETVklnYGUEaqyTTMl5ylSqYjdjhdFeWxQQ3_tTte2moPdyNCuCinA/exec";
+      const SHEET_ID = "1OBjL_J5zE52ybzCbWwldXDjWyRoTl3gl1JGBzaEVfSk";
+      const QUIZ_DATA = [
+ {
+  "id": 1,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "agree",
+  "past": "agreed",
+  "pp": "agreed",
+  "zh": "同意",
+  "s": "agrees",
+  "ing": "agreeing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": true,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We always ______ on what to eat for lunch.",
+    "zh": "我們午餐吃什麼總是意見一致。",
+    "answer": "agree",
+    "accept": [
+     "agree"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She always ______ with her best friend, so they never fight.",
+    "zh": "她總是和最好的朋友意見一致，所以她們從不吵架。",
+    "answer": "agrees",
+    "accept": [
+     "agrees"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Dad ______ to take us to the beach last Sunday.",
+    "zh": "上星期天爸爸答應帶我們去海邊。",
+    "answer": "agreed",
+    "accept": [
+     "agreed"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "We have finally ______ on a name for our new puppy.",
+    "zh": "我們終於決定好新小狗的名字了。",
+    "answer": "agreed",
+    "accept": [
+     "agreed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "arrive",
+  "past": "arrived",
+  "pp": "arrived",
+  "zh": "抵達",
+  "s": "arrives",
+  "ing": "arriving",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We usually ______ at school at 7:30.",
+    "zh": "我們通常七點半到學校。",
+    "answer": "arrive",
+    "accept": [
+     "arrive"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Our school bus is never on time. It always ______ late on rainy days.",
+    "zh": "我們的校車從不準時，下雨天總是遲到。",
+    "answer": "arrives",
+    "accept": [
+     "arrives"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ in Tainan at noon yesterday.",
+    "zh": "我們昨天中午抵達台南。",
+    "answer": "arrived",
+    "accept": [
+     "arrived"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Your package has just ______. It's on the table.",
+    "zh": "你的包裹剛到，放在桌上。",
+    "answer": "arrived",
+    "accept": [
+     "arrived"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Hurry up! The train is ______ at the platform now.",
+    "zh": "快點！火車現在正要進站。",
+    "answer": "arriving",
+    "accept": [
+     "arriving"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "barbecue",
+  "past": "barbecued",
+  "pp": "barbecued",
+  "zh": "烤肉",
+  "s": "barbecues",
+  "ing": "barbecuing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ by the river every Moon Festival.",
+    "zh": "每年中秋節我們都在河邊烤肉。",
+    "answer": "barbecue",
+    "accept": [
+     "barbecue"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My uncle loves meat. He ______ in his backyard every weekend.",
+    "zh": "我叔叔很愛吃肉，他每個週末都在後院烤肉。",
+    "answer": "barbecues",
+    "accept": [
+     "barbecues"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Our class ______ at the beach last Saturday.",
+    "zh": "我們班上星期六在海邊烤肉。",
+    "answer": "barbecued",
+    "accept": [
+     "barbecued"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "We have ______ at this park many times, and it's always fun.",
+    "zh": "我們在這個公園烤過很多次肉，每次都很好玩。",
+    "answer": "barbecued",
+    "accept": [
+     "barbecued"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "These sausages were ______ by my dad.",
+    "zh": "這些香腸是我爸爸烤的。",
+    "answer": "barbecued",
+    "accept": [
+     "barbecued"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The neighbors are ______ on their roof. It smells so good!",
+    "zh": "鄰居正在屋頂上烤肉，聞起來好香！",
+    "answer": "barbecuing",
+    "accept": [
+     "barbecuing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "believe",
+  "past": "believed",
+  "pp": "believed",
+  "zh": "相信",
+  "s": "believes",
+  "ing": "believing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": true,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ that hard work brings success.",
+    "zh": "我們相信努力會帶來成功。",
+    "answer": "believe",
+    "accept": [
+     "believe"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "He is only five, so he still ______ in Santa Claus.",
+    "zh": "他才五歲，所以還相信有聖誕老公公。",
+    "answer": "believes",
+    "accept": [
+     "believes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Nobody ______ his ghost story.",
+    "zh": "沒有人相信他的鬼故事。",
+    "answer": "believed",
+    "accept": [
+     "believed"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have always ______ in you.",
+    "zh": "我一直都相信你。",
+    "answer": "believed",
+    "accept": [
+     "believed"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The story was ______ by everyone in the village.",
+    "zh": "村裡每個人都相信了那個故事。",
+    "answer": "believed",
+    "accept": [
+     "believed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "cause",
+  "past": "caused",
+  "pp": "caused",
+  "zh": "造成",
+  "s": "causes",
+  "ing": "causing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "Plastic bags are bad for the sea. They ______ a lot of pollution.",
+    "zh": "塑膠袋對海洋不好，它們造成很多污染。",
+    "answer": "cause",
+    "accept": [
+     "cause"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Don't eat too much candy. It ______ bad teeth.",
+    "zh": "別吃太多糖果，它會造成蛀牙。",
+    "answer": "causes",
+    "accept": [
+     "causes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The typhoon ______ a lot of damage last summer.",
+    "zh": "去年夏天的颱風造成很多損害。",
+    "answer": "caused",
+    "accept": [
+     "caused"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "The new road has ______ traffic jams every morning since it opened.",
+    "zh": "新路通車以來，每天早上都造成塞車。",
+    "answer": "caused",
+    "accept": [
+     "caused"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The fire was ______ by a cigarette.",
+    "zh": "這場火是由一根香菸引起的。",
+    "answer": "caused",
+    "accept": [
+     "caused"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Your loud music is ______ problems for the neighbors.",
+    "zh": "你大聲的音樂正在給鄰居造成困擾。",
+    "answer": "causing",
+    "accept": [
+     "causing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "close",
+  "past": "closed",
+  "pp": "closed",
+  "zh": "關",
+  "s": "closes",
+  "ing": "closing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ the windows when it rains.",
+    "zh": "下雨時我們會關窗。",
+    "answer": "close",
+    "accept": [
+     "close"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "The bookstore is open late. It ______ at 10 p.m.",
+    "zh": "那間書店開到很晚，晚上十點才關門。",
+    "answer": "closes",
+    "accept": [
+     "closes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "She ______ the door quietly.",
+    "zh": "她輕輕地關上門。",
+    "answer": "closed",
+    "accept": [
+     "closed"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Oh no! The shop has already ______.",
+    "zh": "糟了，店已經關門了。",
+    "answer": "closed",
+    "accept": [
+     "closed"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The road was ______ because of the landslide.",
+    "zh": "這條路因為坍方被封閉了。",
+    "answer": "closed",
+    "accept": [
+     "closed"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Hurry! The doors are ______.",
+    "zh": "快點！門正在關。",
+    "answer": "closing",
+    "accept": [
+     "closing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "continue",
+  "past": "continued",
+  "pp": "continued",
+  "zh": "繼續",
+  "s": "continues",
+  "ing": "continuing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our lesson after the break.",
+    "zh": "休息後我們繼續上課。",
+    "answer": "continue",
+    "accept": [
+     "continue"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ to practice the piano even on holidays.",
+    "zh": "她連假日也持續練琴。",
+    "answer": "continues",
+    "accept": [
+     "continues"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "They ______ to play after the rain stopped.",
+    "zh": "雨停後他們繼續玩。",
+    "answer": "continued",
+    "accept": [
+     "continued"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Prices have ______ to rise since last year.",
+    "zh": "物價從去年起持續上漲。",
+    "answer": "continued",
+    "accept": [
+     "continued"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The game will be ______ tomorrow.",
+    "zh": "比賽將在明天繼續進行。",
+    "answer": "continued",
+    "accept": [
+     "continued"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The price of eggs is ______ to go up.",
+    "zh": "蛋價持續上漲中。",
+    "answer": "continuing",
+    "accept": [
+     "continuing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "damage",
+  "past": "damaged",
+  "pp": "damaged",
+  "zh": "損壞",
+  "s": "damages",
+  "ing": "damaging",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "Typhoons are dangerous. They ______ houses and trees every year.",
+    "zh": "颱風很危險，每年都會損壞房屋和樹木。",
+    "answer": "damage",
+    "accept": [
+     "damage"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Too much sun is bad for your skin. It ______ your skin.",
+    "zh": "太多陽光對皮膚不好，會傷害皮膚。",
+    "answer": "damages",
+    "accept": [
+     "damages"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The earthquake ______ many old buildings.",
+    "zh": "地震損壞了許多老房子。",
+    "answer": "damaged",
+    "accept": [
+     "damaged"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "The heavy rain has ______ the farmers' crops.",
+    "zh": "大雨已經損壞了農民的作物。",
+    "answer": "damaged",
+    "accept": [
+     "damaged"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "My bike was ______ in the accident.",
+    "zh": "我的腳踏車在車禍中被撞壞了。",
+    "answer": "damaged",
+    "accept": [
+     "damaged"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Stop! You are ______ the wall with that ball.",
+    "zh": "住手！你的球正在弄壞牆壁。",
+    "answer": "damaging",
+    "accept": [
+     "damaging"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "dance",
+  "past": "danced",
+  "pp": "danced",
+  "zh": "跳舞",
+  "s": "dances",
+  "ing": "dancing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ at the school party every year.",
+    "zh": "我們每年都在學校派對上跳舞。",
+    "answer": "dance",
+    "accept": [
+     "dance"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ very well because she takes ballet lessons.",
+    "zh": "她跳舞跳得很好，因為她有上芭蕾課。",
+    "answer": "dances",
+    "accept": [
+     "dances"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ all night at my cousin's wedding.",
+    "zh": "我們在表姊的婚禮上跳了一整晚的舞。",
+    "answer": "danced",
+    "accept": [
+     "danced"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have never ______ in front of so many people before.",
+    "zh": "我以前從沒在這麼多人面前跳過舞。",
+    "answer": "danced",
+    "accept": [
+     "danced"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The tango is ______ by two people.",
+    "zh": "探戈是由兩個人跳的舞。",
+    "answer": "danced",
+    "accept": [
+     "danced"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Look! The kids are ______ to the music.",
+    "zh": "看！孩子們正隨著音樂跳舞。",
+    "answer": "dancing",
+    "accept": [
+     "dancing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "decide",
+  "past": "decided",
+  "pp": "decided",
+  "zh": "決定",
+  "s": "decides",
+  "ing": "deciding",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our class rules together.",
+    "zh": "我們一起決定班規。",
+    "answer": "decide",
+    "accept": [
+     "decide"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She always ______ what we eat for dinner.",
+    "zh": "她總是決定我們晚餐吃什麼。",
+    "answer": "decides",
+    "accept": [
+     "decides"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "He ______ to study abroad.",
+    "zh": "他決定出國念書。",
+    "answer": "decided",
+    "accept": [
+     "decided"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ______ what to order yet?",
+    "zh": "你決定好要點什麼了嗎？",
+    "answer": "decided",
+    "accept": [
+     "decided"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The winner will be ______ by the judges.",
+    "zh": "優勝者將由評審決定。",
+    "answer": "decided",
+    "accept": [
+     "decided"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "They are still ______ where to go for the trip.",
+    "zh": "他們還在決定要去哪裡旅行。",
+    "answer": "deciding",
+    "accept": [
+     "deciding"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "die",
+  "past": "died",
+  "pp": "died",
+  "zh": "死亡",
+  "s": "dies",
+  "ing": "dying",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "Plants need water. They ______ without it.",
+    "zh": "植物需要水，沒有水就會死。",
+    "answer": "die",
+    "accept": [
+     "die"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "This plant is easy to grow. It never ______, even if you forget to water it.",
+    "zh": "這株植物很好養，就算你忘了澆水，它也不會死。",
+    "answer": "dies",
+    "accept": [
+     "dies"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "My grandpa ______ when I was five.",
+    "zh": "我五歲時爺爺過世了。",
+    "answer": "died",
+    "accept": [
+     "died"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Oh no! The flowers have ______ because nobody watered them.",
+    "zh": "糟了！花都死了，因為沒有人澆水。",
+    "answer": "died",
+    "accept": [
+     "died"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The plant is ______. Give it some water!",
+    "zh": "這株植物快死了，給它一點水吧！",
+    "answer": "dying",
+    "accept": [
+     "dying"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "donate",
+  "past": "donated",
+  "pp": "donated",
+  "zh": "捐贈",
+  "s": "donates",
+  "ing": "donating",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ old clothes to the poor every winter.",
+    "zh": "我們每年冬天都捐舊衣服給窮人。",
+    "answer": "donate",
+    "accept": [
+     "donate"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "He ______ blood every three months.",
+    "zh": "他每三個月捐一次血。",
+    "answer": "donates",
+    "accept": [
+     "donates"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The company ______ one million dollars to the hospital.",
+    "zh": "那家公司捐了一百萬元給醫院。",
+    "answer": "donated",
+    "accept": [
+     "donated"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Our class has ______ over 200 books to the library this year.",
+    "zh": "我們班今年已經捐了兩百多本書給圖書館。",
+    "answer": "donated",
+    "accept": [
+     "donated"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "These books were ______ by a kind old man.",
+    "zh": "這些書是一位好心的老先生捐的。",
+    "answer": "donated",
+    "accept": [
+     "donated"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Many people are ______ money to help the flood victims.",
+    "zh": "許多人正在捐錢幫助水災災民。",
+    "answer": "donating",
+    "accept": [
+     "donating"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "excuse",
+  "past": "excused",
+  "pp": "excused",
+  "zh": "原諒；准許不做",
+  "s": "excuses",
+  "ing": "excusing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "They always ______ his mistakes because he is the youngest.",
+    "zh": "因為他年紀最小，他們總是原諒他的錯。",
+    "answer": "excuse",
+    "accept": [
+     "excuse"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My grandma is kind. She always ______ our small mistakes.",
+    "zh": "我奶奶很和善，總是原諒我們的小錯。",
+    "answer": "excuses",
+    "accept": [
+     "excuses"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "She ______ herself and left the meeting early.",
+    "zh": "她說了聲失陪，提早離開會議。",
+    "answer": "excused",
+    "accept": [
+     "excused"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "The coach has ______ Tom from practice this week because he hurt his leg.",
+    "zh": "教練准許湯姆這週不用練習，因為他腿受傷了。",
+    "answer": "excused",
+    "accept": [
+     "excused"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "You are ______ from cleaning today.",
+    "zh": "你今天可以不用打掃。",
+    "answer": "excused",
+    "accept": [
+     "excused"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Our teacher is ______ students with colds from PE class today.",
+    "zh": "老師今天讓感冒的學生不用上體育課。",
+    "answer": "excusing",
+    "accept": [
+     "excusing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "exercise",
+  "past": "exercised",
+  "pp": "exercised",
+  "zh": "運動",
+  "s": "exercises",
+  "ing": "exercising",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ for 30 minutes every morning.",
+    "zh": "我們每天早上運動三十分鐘。",
+    "answer": "exercise",
+    "accept": [
+     "exercise"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My grandpa is 80, but he ______ every day.",
+    "zh": "我爺爺八十歲了，但他每天都運動。",
+    "answer": "exercises",
+    "accept": [
+     "exercises"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ at the gym after school yesterday.",
+    "zh": "我昨天放學後去健身房運動。",
+    "answer": "exercised",
+    "accept": [
+     "exercised"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I haven't ______ since I hurt my knee last month.",
+    "zh": "自從上個月膝蓋受傷，我就沒運動過了。",
+    "answer": "exercised",
+    "accept": [
+     "exercised"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Big dogs need to be ______ every day.",
+    "zh": "大型犬每天都需要被帶出去運動。",
+    "answer": "exercised",
+    "accept": [
+     "exercised"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Dad isn't home. He is ______ in the park.",
+    "zh": "爸爸不在家，他正在公園運動。",
+    "answer": "exercising",
+    "accept": [
+     "exercising"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "experience",
+  "past": "experienced",
+  "pp": "experienced",
+  "zh": "經歷",
+  "s": "experiences",
+  "ing": "experiencing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "In Taiwan, we ______ many typhoons every summer.",
+    "zh": "在台灣，我們每年夏天都會經歷很多颱風。",
+    "answer": "experience",
+    "accept": [
+     "experience"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Taiwan is a small island, but it ______ many earthquakes every year.",
+    "zh": "台灣是個小島，但每年都會經歷很多次地震。",
+    "answer": "experiences",
+    "accept": [
+     "experiences"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "She ______ many new things when she moved to Canada.",
+    "zh": "她搬到加拿大時經歷了許多新事物。",
+    "answer": "experienced",
+    "accept": [
+     "experienced"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have never ______ such a strong earthquake before.",
+    "zh": "我以前從沒經歷過這麼強的地震。",
+    "answer": "experienced",
+    "accept": [
+     "experienced"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Our town is ______ a lot of changes these days.",
+    "zh": "我們的小鎮最近正經歷許多改變。",
+    "answer": "experiencing",
+    "accept": [
+     "experiencing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "graduate",
+  "past": "graduated",
+  "pp": "graduated",
+  "zh": "畢業",
+  "s": "graduates",
+  "ing": "graduating",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "In Taiwan, we ______ from junior high school at about 15.",
+    "zh": "在台灣，我們大約十五歲國中畢業。",
+    "answer": "graduate",
+    "accept": [
+     "graduate"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My sister is in Grade 9, so she ______ next June.",
+    "zh": "我姊姊讀九年級，所以她明年六月畢業。",
+    "answer": "graduates",
+    "accept": [
+     "graduates"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "My dad ______ from college in 1998.",
+    "zh": "我爸爸 1998 年大學畢業。",
+    "answer": "graduated",
+    "accept": [
+     "graduated"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "My brother has just ______ from high school.",
+    "zh": "我哥哥剛從高中畢業。",
+    "answer": "graduated",
+    "accept": [
+     "graduated"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "My cousin is ______ from college this Saturday, and we are all going to the ceremony.",
+    "zh": "我表哥這週六大學畢業，我們全家都要去參加典禮。",
+    "answer": "graduating",
+    "accept": [
+     "graduating"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "hate",
+  "past": "hated",
+  "pp": "hated",
+  "zh": "討厭",
+  "s": "hates",
+  "ing": "hating",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": true,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ getting up early on Mondays.",
+    "zh": "我們討厭星期一早起。",
+    "answer": "hate",
+    "accept": [
+     "hate"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My cat never goes near the pool. It ______ water.",
+    "zh": "我的貓從不靠近泳池，牠討厭水。",
+    "answer": "hates",
+    "accept": [
+     "hates"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ vegetables when I was little.",
+    "zh": "我小時候很討厭吃蔬菜。",
+    "answer": "hated",
+    "accept": [
+     "hated"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "He has ______ cockroaches since one flew onto his face.",
+    "zh": "自從有一隻蟑螂飛到他臉上，他就一直很討厭蟑螂。",
+    "answer": "hated",
+    "accept": [
+     "hated"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Homework on holidays is ______ by most students.",
+    "zh": "放假還有作業，大部分學生都很討厭。",
+    "answer": "hated",
+    "accept": [
+     "hated"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "hike",
+  "past": "hiked",
+  "pp": "hiked",
+  "zh": "健行",
+  "s": "hikes",
+  "ing": "hiking",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ in Yangmingshan every spring.",
+    "zh": "我們每年春天都在陽明山健行。",
+    "answer": "hike",
+    "accept": [
+     "hike"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My uncle loves nature. He ______ every Sunday.",
+    "zh": "我叔叔熱愛大自然，他每個星期天都去健行。",
+    "answer": "hikes",
+    "accept": [
+     "hikes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ up Elephant Mountain last weekend.",
+    "zh": "我們上週末爬了象山。",
+    "answer": "hiked",
+    "accept": [
+     "hiked"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ever ______ in Taroko Gorge?",
+    "zh": "你曾經在太魯閣健行過嗎？",
+    "answer": "hiked",
+    "accept": [
+     "hiked"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "They are ______ up Jade Mountain right now.",
+    "zh": "他們現在正在攀登玉山。",
+    "answer": "hiking",
+    "accept": [
+     "hiking"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "hope",
+  "past": "hoped",
+  "pp": "hoped",
+  "zh": "希望",
+  "s": "hopes",
+  "ing": "hoping",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ it will be sunny tomorrow.",
+    "zh": "我們希望明天會是晴天。",
+    "answer": "hope",
+    "accept": [
+     "hope"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ to become a doctor one day.",
+    "zh": "她希望有一天能成為醫生。",
+    "answer": "hopes",
+    "accept": [
+     "hopes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ to win, but I came in second.",
+    "zh": "我本來希望贏，但只得了第二名。",
+    "answer": "hoped",
+    "accept": [
+     "hoped"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have always ______ to visit Japan.",
+    "zh": "我一直都很希望能去日本玩。",
+    "answer": "hoped",
+    "accept": [
+     "hoped"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "We are ______ for good weather on sports day.",
+    "zh": "我們正盼望運動會那天天氣好。",
+    "answer": "hoping",
+    "accept": [
+     "hoping"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "invite",
+  "past": "invited",
+  "pp": "invited",
+  "zh": "邀請",
+  "s": "invites",
+  "ing": "inviting",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our grandparents to dinner every Sunday.",
+    "zh": "我們每個星期天都邀請爺爺奶奶來吃晚餐。",
+    "answer": "invite",
+    "accept": [
+     "invite"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She always ______ the whole class to her birthday party.",
+    "zh": "她總是邀請全班參加她的生日派對。",
+    "answer": "invites",
+    "accept": [
+     "invites"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Tom ______ me to his house last Friday.",
+    "zh": "湯姆上週五邀請我去他家。",
+    "answer": "invited",
+    "accept": [
+     "invited"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ______ Amy to the party yet?",
+    "zh": "你邀請艾美參加派對了嗎？",
+    "answer": "invited",
+    "accept": [
+     "invited"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "I was ______ to the wedding, but I couldn't go.",
+    "zh": "我受邀參加婚禮，但我沒辦法去。",
+    "answer": "invited",
+    "accept": [
+     "invited"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "I am ______ my friends to my party on LINE right now.",
+    "zh": "我現在正在用 LINE 邀請朋友來參加我的派對。",
+    "answer": "inviting",
+    "accept": [
+     "inviting"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "like",
+  "past": "liked",
+  "pp": "liked",
+  "zh": "喜歡",
+  "s": "likes",
+  "ing": "liking",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": true,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ playing basketball after school.",
+    "zh": "我們喜歡放學後打籃球。",
+    "answer": "like",
+    "accept": [
+     "like"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ bubble tea with less sugar.",
+    "zh": "她喜歡少糖的珍珠奶茶。",
+    "answer": "likes",
+    "accept": [
+     "likes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Everyone ______ your speech yesterday.",
+    "zh": "大家都很喜歡你昨天的演講。",
+    "answer": "liked",
+    "accept": [
+     "liked"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have ______ this band since I was ten.",
+    "zh": "我從十歲起就喜歡這個樂團。",
+    "answer": "liked",
+    "accept": [
+     "liked"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The new teacher is ______ by all the students.",
+    "zh": "新老師受到所有學生的喜愛。",
+    "answer": "liked",
+    "accept": [
+     "liked"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "live",
+  "past": "lived",
+  "pp": "lived",
+  "zh": "住；生活",
+  "s": "lives",
+  "ing": "living",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ near the night market.",
+    "zh": "我們住在夜市附近。",
+    "answer": "live",
+    "accept": [
+     "live"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My grandma loves the countryside. She ______ on a farm in Yilan.",
+    "zh": "我奶奶喜歡鄉下，她住在宜蘭的農場。",
+    "answer": "lives",
+    "accept": [
+     "lives"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ in Kaohsiung before we moved here.",
+    "zh": "搬來這裡以前，我們住在高雄。",
+    "answer": "lived",
+    "accept": [
+     "lived"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have ______ in Taipei since I was born.",
+    "zh": "我從出生起就住在台北。",
+    "answer": "lived",
+    "accept": [
+     "lived"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "My cousin is ______ with us this month because his parents are in Japan.",
+    "zh": "我表弟這個月暫時住在我們家，因為他爸媽在日本。",
+    "answer": "living",
+    "accept": [
+     "living"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "love",
+  "past": "loved",
+  "pp": "loved",
+  "zh": "愛",
+  "s": "loves",
+  "ing": "loving",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": true,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our new teacher. She is so funny.",
+    "zh": "我們好愛新老師，她好有趣。",
+    "answer": "love",
+    "accept": [
+     "love"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My dog is always happy at the park. It ______ chasing balls.",
+    "zh": "我的狗在公園總是很開心，牠最愛追球了。",
+    "answer": "loves",
+    "accept": [
+     "loves"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "Grandpa ______ telling stories when he was young.",
+    "zh": "爺爺年輕時很愛講故事。",
+    "answer": "loved",
+    "accept": [
+     "loved"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have ______ drawing since I was little.",
+    "zh": "我從小就熱愛畫畫。",
+    "answer": "loved",
+    "accept": [
+     "loved"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Jay Chou's songs are ______ by people of all ages.",
+    "zh": "周杰倫的歌受到各年齡層的人喜愛。",
+    "answer": "loved",
+    "accept": [
+     "loved"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "move",
+  "past": "moved",
+  "pp": "moved",
+  "zh": "移動；搬家",
+  "s": "moves",
+  "ing": "moving",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ to a new classroom every school year.",
+    "zh": "我們每學年都換到新的教室。",
+    "answer": "move",
+    "accept": [
+     "move"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ her plants inside when it gets cold.",
+    "zh": "天氣變冷時她會把植物搬進屋裡。",
+    "answer": "moves",
+    "accept": [
+     "moves"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ to Taichung last year.",
+    "zh": "我們去年搬到台中。",
+    "answer": "moved",
+    "accept": [
+     "moved"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "My best friend has just ______ to Canada. I miss her so much.",
+    "zh": "我最好的朋友剛搬到加拿大，我好想她。",
+    "answer": "moved",
+    "accept": [
+     "moved"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The meeting has been ______ to Friday.",
+    "zh": "會議已經改到星期五。",
+    "answer": "moved",
+    "accept": [
+     "moved"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Don't get off. The train is still ______.",
+    "zh": "別下車，火車還在開。",
+    "answer": "moving",
+    "accept": [
+     "moving"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "notice",
+  "past": "noticed",
+  "pp": "noticed",
+  "zh": "注意到",
+  "s": "notices",
+  "ing": "noticing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We always ______ when our teacher gets a new haircut.",
+    "zh": "老師換新髮型時，我們總是會注意到。",
+    "answer": "notice",
+    "accept": [
+     "notice"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ every small mistake in my homework.",
+    "zh": "她會注意到我作業裡的每個小錯誤。",
+    "answer": "notices",
+    "accept": [
+     "notices"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ a strange man outside the window.",
+    "zh": "我注意到窗外有一個陌生男子。",
+    "answer": "noticed",
+    "accept": [
+     "noticed"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ______ anything different about me? I got a haircut!",
+    "zh": "你有沒有發現我哪裡不一樣？我剪頭髮了！",
+    "answer": "noticed",
+    "accept": [
+     "noticed"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "His new shoes were ______ by everyone.",
+    "zh": "他的新鞋被大家注意到了。",
+    "answer": "noticed",
+    "accept": [
+     "noticed"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "I am ______ more and more trash on the beach these days.",
+    "zh": "我最近注意到海灘上的垃圾越來越多。",
+    "answer": "noticing",
+    "accept": [
+     "noticing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "pollute",
+  "past": "polluted",
+  "pp": "polluted",
+  "zh": "污染",
+  "s": "pollutes",
+  "ing": "polluting",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ the ocean when we throw plastic into it.",
+    "zh": "我們把塑膠丟進海裡時，就是在污染海洋。",
+    "answer": "pollute",
+    "accept": [
+     "pollute"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "That factory is bad for our town. It ______ the river.",
+    "zh": "那間工廠對我們的鎮不好，它污染河川。",
+    "answer": "pollutes",
+    "accept": [
+     "pollutes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The factory ______ the river for many years.",
+    "zh": "那間工廠污染了這條河好多年。",
+    "answer": "polluted",
+    "accept": [
+     "polluted"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Plastic has ______ the oceans all over the world.",
+    "zh": "塑膠已經污染了全世界的海洋。",
+    "answer": "polluted",
+    "accept": [
+     "polluted"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The air in big cities is ______ by cars and factories.",
+    "zh": "大城市的空氣被汽車和工廠污染。",
+    "answer": "polluted",
+    "accept": [
+     "polluted"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "That old factory is still ______ the river.",
+    "zh": "那間舊工廠還在污染河川。",
+    "answer": "polluting",
+    "accept": [
+     "polluting"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "practice",
+  "past": "practiced",
+  "pp": "practiced",
+  "zh": "練習",
+  "s": "practices",
+  "ing": "practicing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ speaking English in class every day.",
+    "zh": "我們每天在課堂上練習說英文。",
+    "answer": "practice",
+    "accept": [
+     "practice"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ the piano for an hour every night.",
+    "zh": "她每晚練鋼琴一小時。",
+    "answer": "practices",
+    "accept": [
+     "practices"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ my speech many times before the contest.",
+    "zh": "比賽前我把演講練習了很多次。",
+    "answer": "practiced",
+    "accept": [
+     "practiced"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "We have ______ this song for two months, so we're ready for the contest.",
+    "zh": "這首歌我們已經練了兩個月，所以準備好參加比賽了。",
+    "answer": "practiced",
+    "accept": [
+     "practiced"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Tai chi is ______ by many old people in the park.",
+    "zh": "許多老人在公園練太極拳。",
+    "answer": "practiced",
+    "accept": [
+     "practiced"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Shh! My brother is ______ the violin.",
+    "zh": "噓！我哥哥正在練小提琴。",
+    "answer": "practicing",
+    "accept": [
+     "practicing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "prepare",
+  "past": "prepared",
+  "pp": "prepared",
+  "zh": "準備",
+  "s": "prepares",
+  "ing": "preparing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ for tests by reviewing our notes.",
+    "zh": "我們複習筆記來準備考試。",
+    "answer": "prepare",
+    "accept": [
+     "prepare"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My mom gets up at six. She ______ breakfast for the whole family.",
+    "zh": "我媽媽六點起床，她為全家準備早餐。",
+    "answer": "prepares",
+    "accept": [
+     "prepares"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ a surprise for Dad's birthday.",
+    "zh": "我們為爸爸的生日準備了驚喜。",
+    "answer": "prepared",
+    "accept": [
+     "prepared"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ______ for tomorrow's test yet?",
+    "zh": "你準備好明天的考試了嗎？",
+    "answer": "prepared",
+    "accept": [
+     "prepared"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "All the food was ______ by the students.",
+    "zh": "所有的食物都是學生準備的。",
+    "answer": "prepared",
+    "accept": [
+     "prepared"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The chefs are ______ dinner in the kitchen.",
+    "zh": "廚師們正在廚房準備晚餐。",
+    "answer": "preparing",
+    "accept": [
+     "preparing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "produce",
+  "past": "produced",
+  "pp": "produced",
+  "zh": "生產",
+  "s": "produces",
+  "ing": "producing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ a lot of trash every day.",
+    "zh": "我們每天製造很多垃圾。",
+    "answer": "produce",
+    "accept": [
+     "produce"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "This farm is small, but it ______ the sweetest mangoes in Tainan.",
+    "zh": "這座農場很小，但出產台南最甜的芒果。",
+    "answer": "produces",
+    "accept": [
+     "produces"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The factory ______ 1,000 bikes last month.",
+    "zh": "這間工廠上個月生產了一千台腳踏車。",
+    "answer": "produced",
+    "accept": [
+     "produced"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Our school garden has ______ lots of vegetables this year.",
+    "zh": "我們學校的菜園今年已經種出很多蔬菜。",
+    "answer": "produced",
+    "accept": [
+     "produced"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Many of the world's computer chips are ______ in Taiwan.",
+    "zh": "世界上許多電腦晶片是在台灣生產的。",
+    "answer": "produced",
+    "accept": [
+     "produced"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The new factory is ______ face masks day and night.",
+    "zh": "新工廠正日夜趕工生產口罩。",
+    "answer": "producing",
+    "accept": [
+     "producing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "provide",
+  "past": "provided",
+  "pp": "provided",
+  "zh": "提供",
+  "s": "provides",
+  "ing": "providing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ free tea for all our guests.",
+    "zh": "我們為所有客人提供免費的茶。",
+    "answer": "provide",
+    "accept": [
+     "provide"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Our school is great. It ______ free lunch for all students.",
+    "zh": "我們學校很棒，為所有學生提供免費午餐。",
+    "answer": "provides",
+    "accept": [
+     "provides"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The hotel ______ us with a map of the city.",
+    "zh": "飯店提供我們一張城市地圖。",
+    "answer": "provided",
+    "accept": [
+     "provided"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "The city has ______ free Wi-Fi in all parks since last year.",
+    "zh": "從去年起，市政府在所有公園都提供免費 Wi-Fi。",
+    "answer": "provided",
+    "accept": [
+     "provided"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Pencils and paper will be ______ for the test.",
+    "zh": "考試會提供鉛筆和紙。",
+    "answer": "provided",
+    "accept": [
+     "provided"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Volunteers are ______ food and water for the flood victims.",
+    "zh": "志工們正在為水災災民提供食物和水。",
+    "answer": "providing",
+    "accept": [
+     "providing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "receive",
+  "past": "received",
+  "pp": "received",
+  "zh": "收到",
+  "s": "receives",
+  "ing": "receiving",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ a lot of red envelopes during Chinese New Year.",
+    "zh": "我們過年時會收到很多紅包。",
+    "answer": "receive",
+    "accept": [
+     "receive"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ about 50 messages a day.",
+    "zh": "她一天大約收到五十則訊息。",
+    "answer": "receives",
+    "accept": [
+     "receives"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ a letter from my pen pal last week.",
+    "zh": "我上週收到筆友寄來的信。",
+    "answer": "received",
+    "accept": [
+     "received"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ______ my email yet?",
+    "zh": "你收到我的電子郵件了嗎？",
+    "answer": "received",
+    "accept": [
+     "received"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "Your package was ______ by your neighbor.",
+    "zh": "你的包裹由你的鄰居代收了。",
+    "answer": "received",
+    "accept": [
+     "received"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "We are ______ a lot of help from our neighbors these days.",
+    "zh": "最近我們一直得到鄰居很多幫忙。",
+    "answer": "receiving",
+    "accept": [
+     "receiving"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "recycle",
+  "past": "recycled",
+  "pp": "recycled",
+  "zh": "回收",
+  "s": "recycles",
+  "ing": "recycling",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ bottles and cans at home.",
+    "zh": "我們在家會回收瓶瓶罐罐。",
+    "answer": "recycle",
+    "accept": [
+     "recycle"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Our school cares about the earth. It ______ all its paper.",
+    "zh": "我們學校愛護地球，所有紙張都會回收。",
+    "answer": "recycles",
+    "accept": [
+     "recycles"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "We ______ over 500 bottles last month.",
+    "zh": "我們上個月回收了五百多個瓶子。",
+    "answer": "recycled",
+    "accept": [
+     "recycled"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Our class has ______ 300 cans since the semester began.",
+    "zh": "從開學以來，我們班已經回收了三百個鋁罐。",
+    "answer": "recycled",
+    "accept": [
+     "recycled"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "These old newspapers will be ______.",
+    "zh": "這些舊報紙會被回收。",
+    "answer": "recycled",
+    "accept": [
+     "recycled"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "My brother is ______ the old bottles in the kitchen.",
+    "zh": "我弟弟正在廚房做舊瓶子的資源回收。",
+    "answer": "recycling",
+    "accept": [
+     "recycling"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "reduce",
+  "past": "reduced",
+  "pp": "reduced",
+  "zh": "減少",
+  "s": "reduces",
+  "ing": "reducing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ plastic waste by bringing our own cups.",
+    "zh": "我們自備杯子來減少塑膠垃圾。",
+    "answer": "reduce",
+    "accept": [
+     "reduce"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "Riding a bike is good for the earth. It ______ air pollution.",
+    "zh": "騎腳踏車對地球好，可以減少空氣污染。",
+    "answer": "reduces",
+    "accept": [
+     "reduces"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The store ______ its prices last week.",
+    "zh": "那家店上週降價了。",
+    "answer": "reduced",
+    "accept": [
+     "reduced"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Our family has ______ its electricity use since the summer.",
+    "zh": "我們家從夏天起就減少了用電量。",
+    "answer": "reduced",
+    "accept": [
+     "reduced"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The price of the bike was ______ by 20%.",
+    "zh": "這台腳踏車的價格被調降了兩成。",
+    "answer": "reduced",
+    "accept": [
+     "reduced"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Many shops are ______ their use of plastic bags.",
+    "zh": "許多商店正在減少塑膠袋的使用。",
+    "answer": "reducing",
+    "accept": [
+     "reducing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "reuse",
+  "past": "reused",
+  "pp": "reused",
+  "zh": "重複使用",
+  "s": "reuses",
+  "ing": "reusing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our shopping bags again and again.",
+    "zh": "我們一再重複使用購物袋。",
+    "answer": "reuse",
+    "accept": [
+     "reuse"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "My grandma never throws things away. She ______ old jars for storing beans.",
+    "zh": "我奶奶從不丟東西，她把舊罐子拿來裝豆子。",
+    "answer": "reuses",
+    "accept": [
+     "reuses"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ an old box to make a pencil case.",
+    "zh": "我把一個舊盒子拿來做成鉛筆盒。",
+    "answer": "reused",
+    "accept": [
+     "reused"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have ______ this water bottle for three years.",
+    "zh": "這個水壺我已經重複使用三年了。",
+    "answer": "reused",
+    "accept": [
+     "reused"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "These glass bottles can be ______ many times.",
+    "zh": "這些玻璃瓶可以重複使用很多次。",
+    "answer": "reused",
+    "accept": [
+     "reused"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "We are ______ old paper to make our art projects.",
+    "zh": "我們正在用舊紙做美勞作品。",
+    "answer": "reusing",
+    "accept": [
+     "reusing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "save",
+  "past": "saved",
+  "pp": "saved",
+  "zh": "拯救；節省；存",
+  "s": "saves",
+  "ing": "saving",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ water by taking short showers.",
+    "zh": "我們洗短短的澡來節省用水。",
+    "answer": "save",
+    "accept": [
+     "save"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ half of her pocket money every week.",
+    "zh": "她每週存下一半的零用錢。",
+    "answer": "saves",
+    "accept": [
+     "saves"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The firefighter ______ the little girl from the fire.",
+    "zh": "消防員從火場救出了小女孩。",
+    "answer": "saved",
+    "accept": [
+     "saved"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have ______ 5,000 dollars for a new phone.",
+    "zh": "我已經存了五千元要買新手機。",
+    "answer": "saved",
+    "accept": [
+     "saved"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The cat was ______ by a kind student.",
+    "zh": "那隻貓被一位好心的學生救了。",
+    "answer": "saved",
+    "accept": [
+     "saved"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "I'm ______ money to buy a new bike.",
+    "zh": "我正在存錢買新腳踏車。",
+    "answer": "saving",
+    "accept": [
+     "saving"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "scare",
+  "past": "scared",
+  "pp": "scared",
+  "zh": "驚嚇",
+  "s": "scares",
+  "ing": "scaring",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "My brothers love ghost stories, and they always ______ me at night.",
+    "zh": "我哥哥們很愛鬼故事，總是在晚上嚇我。",
+    "answer": "scare",
+    "accept": [
+     "scare"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "The thunder is so loud. It always ______ my little sister.",
+    "zh": "雷聲好大，總是把我妹妹嚇到。",
+    "answer": "scares",
+    "accept": [
+     "scares"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The big dog ______ the children.",
+    "zh": "那隻大狗嚇到了孩子們。",
+    "answer": "scared",
+    "accept": [
+     "scared"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "That movie has ______ me so much that I can't sleep.",
+    "zh": "那部電影把我嚇壞了，我睡不著。",
+    "answer": "scared",
+    "accept": [
+     "scared"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "I was ______ by the loud noise.",
+    "zh": "我被巨大的聲響嚇到了。",
+    "answer": "scared",
+    "accept": [
+     "scared"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Stop it! You're ______ the baby.",
+    "zh": "別鬧了！你嚇到寶寶了。",
+    "answer": "scaring",
+    "accept": [
+     "scaring"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "share",
+  "past": "shared",
+  "pp": "shared",
+  "zh": "分享；共用",
+  "s": "shares",
+  "ing": "sharing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our snacks with each other at lunch.",
+    "zh": "我們午餐時會互相分享零食。",
+    "answer": "share",
+    "accept": [
+     "share"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ a room with her sister.",
+    "zh": "她和她姊姊共用一個房間。",
+    "answer": "shares",
+    "accept": [
+     "shares"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "He ______ his umbrella with me yesterday.",
+    "zh": "他昨天和我共撐一把傘。",
+    "answer": "shared",
+    "accept": [
+     "shared"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have never ______ this secret with anyone.",
+    "zh": "我從來沒有跟任何人分享過這個秘密。",
+    "answer": "shared",
+    "accept": [
+     "shared"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "This video has been ______ over a million times.",
+    "zh": "這段影片已經被分享超過一百萬次。",
+    "answer": "shared",
+    "accept": [
+     "shared"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The class is quiet because Amy is ______ her trip photos.",
+    "zh": "全班都很安靜，因為艾美正在分享她的旅遊照片。",
+    "answer": "sharing",
+    "accept": [
+     "sharing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "smile",
+  "past": "smiled",
+  "pp": "smiled",
+  "zh": "微笑",
+  "s": "smiles",
+  "ing": "smiling",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We always ______ when we take photos.",
+    "zh": "我們拍照時總是會微笑。",
+    "answer": "smile",
+    "accept": [
+     "smile"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "He is a happy baby. He ______ at everyone.",
+    "zh": "他是個快樂的寶寶，對每個人都笑。",
+    "answer": "smiles",
+    "accept": [
+     "smiles"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The teacher ______ at me when I answered correctly.",
+    "zh": "我答對時，老師對我微笑。",
+    "answer": "smiled",
+    "accept": [
+     "smiled"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "She looks so sad. She hasn't ______ all day.",
+    "zh": "她看起來好難過，一整天都沒笑過。",
+    "answer": "smiled",
+    "accept": [
+     "smiled"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Why are you ______? Did you get good news?",
+    "zh": "你為什麼在笑？有好消息嗎？",
+    "answer": "smiling",
+    "accept": [
+     "smiling"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "store",
+  "past": "stored",
+  "pp": "stored",
+  "zh": "儲存；收藏",
+  "s": "stores",
+  "ing": "storing",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ our winter clothes in boxes.",
+    "zh": "我們把冬天的衣服收在箱子裡。",
+    "answer": "store",
+    "accept": [
+     "store"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "This phone is great. It ______ thousands of photos.",
+    "zh": "這支手機很棒，能存幾千張照片。",
+    "answer": "stores",
+    "accept": [
+     "stores"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "He ______ all the files on his laptop.",
+    "zh": "他把所有檔案都存在筆電裡。",
+    "answer": "stored",
+    "accept": [
+     "stored"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "We have ______ enough water and food for the typhoon.",
+    "zh": "我們已經儲存了足夠颱風期間用的水和食物。",
+    "answer": "stored",
+    "accept": [
+     "stored"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The rice is ______ in a cool, dry place.",
+    "zh": "米存放在陰涼乾燥的地方。",
+    "answer": "stored",
+    "accept": [
+     "stored"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Dad is ______ the old books in the garage.",
+    "zh": "爸爸正把舊書收到車庫裡。",
+    "answer": "storing",
+    "accept": [
+     "storing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "taste",
+  "past": "tasted",
+  "pp": "tasted",
+  "zh": "嚐；嚐起來",
+  "s": "tastes",
+  "ing": "tasting",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": true,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "Try these cookies. They ______ great!",
+    "zh": "嚐嚐這些餅乾，好吃極了！",
+    "answer": "taste",
+    "accept": [
+     "taste"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "I don't like this soup. It ______ too salty.",
+    "zh": "我不喜歡這碗湯，太鹹了。",
+    "answer": "tastes",
+    "accept": [
+     "tastes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The cake ______ so good that I had two pieces.",
+    "zh": "蛋糕好好吃，我吃了兩塊。",
+    "answer": "tasted",
+    "accept": [
+     "tasted"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ever ______ durian?",
+    "zh": "你吃過榴槤嗎？",
+    "answer": "tasted",
+    "accept": [
+     "tasted"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The chef is ______ the soup.",
+    "zh": "主廚正在試湯的味道。",
+    "answer": "tasting",
+    "accept": [
+     "tasting"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "use",
+  "past": "used",
+  "pp": "used",
+  "zh": "使用",
+  "s": "uses",
+  "ing": "using",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ chopsticks at every meal.",
+    "zh": "我們每餐都用筷子。",
+    "answer": "use",
+    "accept": [
+     "use"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "She ______ her phone to pay for everything.",
+    "zh": "她什麼都用手機付錢。",
+    "answer": "uses",
+    "accept": [
+     "uses"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "I ______ my sister's computer last night.",
+    "zh": "我昨晚用了姊姊的電腦。",
+    "answer": "used",
+    "accept": [
+     "used"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Have you ever ______ a typewriter?",
+    "zh": "你用過打字機嗎？",
+    "answer": "used",
+    "accept": [
+     "used"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "English is ______ all over the world.",
+    "zh": "英語在全世界被使用。",
+    "answer": "used",
+    "accept": [
+     "used"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Sorry, you can't use the computer now. I am ______ it.",
+    "zh": "抱歉，你現在不能用電腦，我正在用。",
+    "answer": "using",
+    "accept": [
+     "using"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "welcome",
+  "past": "welcomed",
+  "pp": "welcomed",
+  "zh": "歡迎",
+  "s": "welcomes",
+  "ing": "welcoming",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ new students with a party every September.",
+    "zh": "每年九月我們都會辦派對歡迎新生。",
+    "answer": "welcome",
+    "accept": [
+     "welcome"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "This museum is famous. It ______ visitors from all over the world.",
+    "zh": "這間博物館很有名，迎接來自世界各地的遊客。",
+    "answer": "welcomes",
+    "accept": [
+     "welcomes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "The whole village ______ the team home.",
+    "zh": "全村的人都歡迎球隊回家。",
+    "answer": "welcomed",
+    "accept": [
+     "welcomed"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "Taiwan has ______ millions of tourists this year.",
+    "zh": "台灣今年已經迎接了數百萬名觀光客。",
+    "answer": "welcomed",
+    "accept": [
+     "welcomed"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "New ideas are always ______ in our class.",
+    "zh": "在我們班，新點子永遠受歡迎。",
+    "answer": "welcomed",
+    "accept": [
+     "welcomed"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "The students are ______ the guests at the school gate.",
+    "zh": "學生們正在校門口迎接來賓。",
+    "answer": "welcoming",
+    "accept": [
+     "welcoming"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "section": "A",
+  "sectionTitle": "(A) 規則變化：加 -d",
+  "base": "wipe",
+  "past": "wiped",
+  "pp": "wiped",
+  "zh": "擦",
+  "s": "wipes",
+  "ing": "wiping",
+  "pastAlts": [],
+  "ppAlts": [],
+  "noPassive": false,
+  "noProgressive": false,
+  "blanks": [
+   {
+    "slot": "s1",
+    "label": "① 現在簡單式｜I / you / we / they + 原形",
+    "en": "We ______ the tables after lunch every day.",
+    "zh": "我們每天午餐後擦桌子。",
+    "answer": "wipe",
+    "accept": [
+     "wipe"
+    ]
+   },
+   {
+    "slot": "s2",
+    "label": "② 現在簡單式｜he / she / it + V-s / V-es",
+    "en": "He always ______ his glasses with his shirt.",
+    "zh": "他總是用襯衫擦眼鏡。",
+    "answer": "wipes",
+    "accept": [
+     "wipes"
+    ]
+   },
+   {
+    "slot": "s3",
+    "label": "③ 過去簡單式｜過去式",
+    "en": "She ______ her tears and smiled.",
+    "zh": "她擦乾眼淚，笑了。",
+    "answer": "wiped",
+    "accept": [
+     "wiped"
+    ]
+   },
+   {
+    "slot": "s4",
+    "label": "④ 現在完成式｜have / has + p.p.",
+    "en": "I have already ______ the board.",
+    "zh": "我已經把黑板擦乾淨了。",
+    "answer": "wiped",
+    "accept": [
+     "wiped"
+    ]
+   },
+   {
+    "slot": "s5",
+    "label": "⑤ 被動語態｜be + p.p.",
+    "en": "The windows are ______ clean every Friday.",
+    "zh": "窗戶每週五都會被擦乾淨。",
+    "answer": "wiped",
+    "accept": [
+     "wiped"
+    ]
+   },
+   {
+    "slot": "s6",
+    "label": "⑥ 現在進行式｜am / is / are + V-ing",
+    "en": "Mom is ______ the kitchen counter.",
+    "zh": "媽媽正在擦廚房的流理台。",
+    "answer": "wiping",
+    "accept": [
+     "wiping"
+    ]
+   }
+  ]
+ }
+];
+      const sections = [{"key": "A", "title": "(A) 規則變化：加 -d", "desc": "字尾是 e 的動詞直接加 -d；V-ing 去 e 加 ing（agree → agreeing、die → dying）"}];
+      const state = { section:null, questions:[], index:0, correct:0, blanksRight:0, blanksTotal:0, answers:[], checked:false };
+      const $ = (id) => document.getElementById(id);
+      const clean = (value) => value.trim().toLowerCase().replace(/[’']/g, "'").replace(/[.?!,;:"\s]/g, "");
+      const shuffle = (items) => { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const esc = (t) => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      function countFor(key) { return QUIZ_DATA.filter((item) => item.section === key).length; }
+      function renderSections() {
+        $("sectionGrid").innerHTML = sections.map((s) => { const n = countFor(s.key); return `<div class="section-card"><div><div class="card-icon">${s.key}</div><h2>${s.title}</h2><p>${s.desc}</p></div><div class="card-foot"><span>${n} 個動詞</span></div><div class="start-row"><button class="ten" type="button" data-section="${s.key}" data-n="10">隨機 10 個</button><button class="all" type="button" data-section="${s.key}" data-n="0">全部 ${n} 個</button></div></div>`; }).join("");
+        document.querySelectorAll(".start-row button").forEach((b) => b.addEventListener("click", () => startSection(b.dataset.section, Number(b.dataset.n))));
+      }
+      function startSection(key, n) {
+        const name = $("studentName").value.trim();
+        if (!name) { $("studentName").focus(); $("studentName").placeholder = "Please type your name first"; window.scrollTo({top:0,behavior:"smooth"}); return; }
+        let qs = shuffle(QUIZ_DATA.filter((item) => item.section === key)); if (n) qs = qs.slice(0, n);
+        Object.assign(state, { section:key, limit:n, questions:qs, index:0, correct:0, blanksRight:0, blanksTotal:0, answers:[], checked:false });
+        $("home").style.display = "none"; $("quizShell").classList.add("active"); $("resultCard").classList.remove("active"); document.querySelector(".question-card").style.display = "block"; renderQuestion();
+      }
+      function renderQuestion() {
+        const item = state.questions[state.index]; state.checked = false;
+        $("quizTitle").textContent = item.sectionTitle; $("quizMeta").textContent = `${$("studentName").value.trim()} | Verb ${item.id}`;
+        $("questionCount").textContent = `${state.index + 1}/${state.questions.length}`; $("scoreCount").textContent = `Correct ${state.correct}`;
+        $("progressBar").style.width = `${(state.index / state.questions.length) * 100}%`; $("verbTag").textContent = `動詞：${item.base}（${item.zh}）`;
+        $("boxes").innerHTML = item.blanks.map((b, i) => { const p = b.en.split("______"); return `<div class="sentence-box"><button class="say" type="button" data-i="${i}" disabled>🔊 聽</button><div class="sentence-label">${b.label}</div><div class="sentence">${esc(p[0])}<input class="blank" id="in${i}" autocomplete="off" autocapitalize="none" spellcheck="false">${esc(p[1])}</div><p class="zh">${b.zh}</p></div>`; }).join("");
+        document.querySelectorAll(".say").forEach((b) => b.addEventListener("click", () => speak(filled(Number(b.dataset.i)))));
+        document.querySelectorAll("#boxes .blank").forEach((inp) => inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); state.checked ? nextQuestion() : checkAnswer(); } }));
+        $("formsLine").textContent = ""; $("feedback").className = "feedback"; $("feedback").textContent = "填完所有空格後按「檢查答案」。"; $("checkBtn").disabled = false; $("nextBtn").disabled = true; $("in0").focus();
+      }
+      function filled(i) { const item = state.questions[state.index]; const b = item.blanks[i]; return b.en.replace("______", b.answer); }
+      function checkAnswer() {
+        if (state.checked) return; const item = state.questions[state.index]; let right = 0; const wrongSlots = [];
+        item.blanks.forEach((b, i) => { const inp = $(`in${i}`); const ok = b.accept.map(clean).includes(clean(inp.value)); inp.classList.add(ok ? "correct" : "wrong"); inp.disabled = true; if (ok) right += 1; else wrongSlots.push(`${b.label.slice(0,1)} ${b.answer}`); });
+        state.checked = true; state.blanksRight += right; state.blanksTotal += item.blanks.length; const allOk = right === item.blanks.length; if (allOk) state.correct += 1;
+        state.answers.push({ base:item.base, correct:allOk }); $("scoreCount").textContent = `Correct ${state.correct}`;
+        const pastTxt = [item.past, ...item.pastAlts].join(" / "); const ppTxt = [item.pp, ...item.ppAlts].join(" / ");
+        $("formsLine").textContent = `三態：${item.base} → ${pastTxt} → ${ppTxt}　｜　V-s：${item.s}　｜　V-ing：${item.ing}`;
+        $("feedback").className = allOk ? "feedback good" : "feedback bad"; $("feedback").textContent = allOk ? `Correct! ${right}/${item.blanks.length} 全對` : `答對 ${right}/${item.blanks.length}｜正確答案：${wrongSlots.join("，")}`;
+        document.querySelectorAll(".say").forEach((b) => b.disabled = false); $("checkBtn").disabled = true; $("nextBtn").disabled = false; $("nextBtn").focus();
+      }
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.86; const voices = window.speechSynthesis.getVoices(); const v = voices.find((x) => x.lang === "en-US") || voices.find((x) => x.lang.startsWith("en")); if (v) u.voice = v; window.speechSynthesis.speak(u);
+      }
+      function nextQuestion() { if (!state.checked) return; if (state.index < state.questions.length - 1) { state.index += 1; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); } else { finishQuiz(); } }
+      function percent() { return state.blanksTotal ? Math.round((state.blanksRight / state.blanksTotal) * 100) : 0; }
+      function finishQuiz() {
+        $("progressBar").style.width = "100%"; const wrong = state.answers.filter((a) => !a.correct);
+        $("resultScore").textContent = `${percent()}%`; $("resultDetail").textContent = `${$("studentName").value.trim()}：空格答對 ${state.blanksRight}/${state.blanksTotal}，全對的動詞 ${state.correct}/${state.questions.length} 個。`;
+        $("wrongList").innerHTML = wrong.length ? wrong.map((a) => `<span>${a.base}</span>`).join("") : '<span style="background:var(--good-soft);color:var(--good)">All correct</span>';
+        $("submitStatus").textContent = `Ready to submit to spreadsheet ${SHEET_ID}.`; $("resultCard").classList.add("active"); document.querySelector(".question-card").style.display = "none"; window.scrollTo({top:0,behavior:"smooth"});
+      }
+      async function submitResult() {
+        const wrongVerbs = state.answers.filter((a) => !a.correct).map((a) => a.base).join(", "); const sec = sections.find((s) => s.key === state.section);
+        const payload = { studentName:$("studentName").value.trim(), sectionTested:`三態六句 ${sec ? sec.title : ""}${state.limit ? "（隨機 " + state.limit + " 個）" : ""}`, percentage:`${percent()}%`, wrongVerbs }; $("submitStatus").textContent = "Submitting...";
+        try { await fetch(APPS_SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload) }); $("submitStatus").textContent = "Submitted. Please check the quiz result tab in the spreadsheet."; } catch (error) { $("submitStatus").textContent = "Submission failed. Check the Apps Script deployment URL and permissions."; }
+      }
+      function showHome() { $("quizShell").classList.remove("active"); $("home").style.display = "block"; document.querySelector(".question-card").style.display = "block"; $("resultCard").classList.remove("active"); }
+      $("checkBtn").addEventListener("click", checkAnswer); $("nextBtn").addEventListener("click", nextQuestion); $("submitBtn").addEventListener("click", submitResult); $("retryBtn").addEventListener("click", () => startSection(state.section, state.limit)); $("homeBtn").addEventListener("click", showHome); $("backBtn").addEventListener("click", showHome);
+      renderSections();
+    </script>
+  </body>
+</html>
