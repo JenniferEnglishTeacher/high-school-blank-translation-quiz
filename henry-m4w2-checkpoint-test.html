@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Henry 靜心 M4W2 Checkpoint 單字與拼字測驗：聽寫、拼字搭配詞、定義、句子填空、搭配詞造句"><title>Henry 靜心 M4W2 Checkpoint Test</title>
+<style>:root{--blue:#2563eb;--navy:#1e3a8a;--bg:#f3f6fb;--card:#fff;--line:#d7e0eb;--ink:#182234;--muted:#64748b;--ok:#15803d;--okbg:#ecfdf3;--bad:#b91c1c;--badbg:#fff1f2;--gold:#9a3412;--goldbg:#fff7ed;--voice:#6d28d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+.wrap{max-width:900px;margin:auto;padding:16px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:15px 0;box-shadow:0 6px 22px #0f172a0d}
+.hero{background:linear-gradient(135deg,#e8f1ff,#fff)}h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px)}h2{margin:0 0 6px;font-size:21px}
+.note{color:var(--muted);margin:4px 0}.pts{color:var(--muted);font-size:14px;font-weight:400}
+.instructions{padding:10px 14px;background:var(--goldbg);color:var(--gold);border-radius:10px;font-weight:700;margin:10px 0}
+.btn{border:0;border-radius:10px;padding:11px 17px;font:800 16px Arial,"Noto Sans TC",sans-serif;cursor:pointer;background:#e5e7eb;color:var(--ink);text-decoration:none;display:inline-block}
+.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.primary{background:var(--blue);color:#fff}.voice{background:var(--voice);color:#fff}.small{padding:5px 11px;font-size:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.item{margin:10px 0;font-size:18px}.num{font-weight:800;margin-right:6px}
+.inl{font:700 17px Arial,sans-serif;padding:5px 8px;border:2px solid #94a3b8;border-radius:8px;width:9em;max-width:100%;background:#fff;color:var(--ink)}
+.inl:focus{border-color:var(--blue);outline:none}.inl.correct{border-color:#22c55e;background:var(--okbg)}.inl.incorrect{border-color:#dc2626;background:#fee2e2}
+.ans{color:var(--ok);font-weight:900;margin-left:4px}.colnote{color:var(--muted);font-size:15px;margin-left:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:10px;border:2px solid var(--ink);border-radius:10px;justify-content:center}.word{padding:4px 12px;border-radius:999px;background:#dbeafe;color:var(--navy);font-weight:800}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.dict .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+table.cg{width:100%;border-collapse:collapse}table.cg td{border:1px solid var(--line);padding:9px;font-size:17px}table.cg td:last-child{width:11em}
+.mk{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fafcff}.mk .lab{font-weight:800}.coll{color:var(--navy);font-weight:900}
+textarea{width:100%;font:inherit;font-size:18px;padding:10px;border:2px solid #94a3b8;border-radius:10px;margin-top:8px;min-height:70px}
+textarea.correct{border-color:#22c55e;background:var(--okbg)}textarea.incorrect{border-color:#dc2626;background:#fee2e2}
+.reference{margin-top:8px;padding:10px;border:2px solid #bbf7d0;border-radius:10px;background:#f0fdf4}
+.sectot{text-align:right;font-weight:800;color:var(--muted)}
+.result{font-size:22px;font-weight:900;color:var(--navy)}
+.hidden{display:none!important}
+</style></head><body><main class="wrap">
+<section class="hero"><h1>Checkpoint · Vocabulary &amp; Spelling</h1>
+<p class="note"><b>Module 4 Week 2 (Week 17)</b>｜Practice Test 模擬考</p>
+<p class="note">依學校 Checkpoint 題型出題，加上搭配詞（collocation）練習。有陰影的認讀字不考。全部寫完再按「交卷檢查」。</p>
+<div class="toolbar"><a class="btn" href="dashboard.html#primary-henry">← 回測驗總覽</a></div></section>
+<div id="paper"></div>
+<section class="card"><div class="toolbar"><button id="submit" class="btn primary">交卷檢查</button><button id="reset" class="btn">重新作答</button></div>
+<div id="result" class="result hidden"></div></section>
+</main>
+<script>
+const T={"title": "Module 4 Week 2", "school": "Week 17", "spell_order": ["pedal", "whose", "overdo", "principal", "steel", "overdue", "peddle", "who's", "principle", "steal"], "dict_sent": {"overdo": "Don't overdo the salt in the soup.", "overdue": "The bus is ten minutes overdue.", "pedal": "Push the pedal with your right foot.", "peddle": "The man peddles fruit at the market.", "principal": "Our principal visited our classroom today.", "principle": "Being kind is my most important principle.", "steal": "The fox tried to steal the farmer's eggs.", "steel": "The knife is made of steel.", "who's": "Who's knocking at the door? (who is)", "whose": "Whose umbrella is this?"}, "spell_coll": [["Don’t ______________ it at the gym, or your legs will hurt tomorrow.", "overdo", "overdo it 做得過頭"], ["My library book is ______________, so I have to pay a small fine.", "overdue", "an overdue book / bill 逾期的書／帳單"], ["You have to ______________ hard to ride your bike up the hill.", "pedal", "pedal a bike 踩腳踏車"], ["Long ago, people walked from village to village to ______________ their goods.", "peddle", "peddle goods 沿街叫賣貨品"], ["The school ______________ gave a speech at the opening ceremony.", "principal", "the school principal 校長"], ["My dad’s most important ______________ is “Always tell the truth.”", "principle", "a principle of life 人生原則"], ["It is wrong to ______________ from other people.", "steal", "steal from someone 偷某人的東西"], ["The new bridge is made of strong ______________.", "steel", "made of steel 鋼鐵製的"], ["“______________ coming to the party tonight?” asked Mom.", "Who's", "Who’s coming? = Who is coming? 誰要來？"], ["“______________ bag is this? Someone left it on the bus.”", "Whose", "Whose N is this? 這是誰的…？"]], "vocab": ["destiny", "devise", "distress", "mortal", "strenuous", "timid"], "defs": [["Needing a lot of effort, energy, or hard work; very tiring.", "strenuous"], ["Shy and nervous; easily frightened and not brave.", "timid"], ["To think of and plan a new idea, method, or object, often in a clever way.", "devise"], ["A human being who will die one day, especially when compared with the gods in stories.", "mortal"], ["The things that will happen to a person in the future, which they cannot control.", "destiny"], ["A strong feeling of worry, sadness, or pain; a dangerous situation in which help is needed.", "distress"]], "fill_note": "Change the form of the word if needed (past tense -ed, plural -s / -ies). Words may be used more than once.", "fill": [["During the typhoon, the fishing boat was in ______________ far from the coast. The clever captain quickly ______________ a plan to send a signal to the coast guard.", ["distress", "devised"]], ["In Greek myths, the gods often played with the ______________ of humans. Many ______________ tried to escape what the gods planned for them, but they always failed.", ["destinies", "mortals"]], ["Climbing Jade Mountain is a very ______________ hike, so Dad trained for months. My ______________ little sister was too scared to go, so she stayed home with Grandma.", ["strenuous", "timid"]], ["Last year, my class ______________ a new recycling system for our school. Our teacher said, “You can control your own ______________. If you work hard, you can change the world!”", ["devised", "destiny"]]], "coll_groups": [["control your own ______   ·   a sense of ______   ·   It is his ______ to be a doctor.", "destiny"], ["______ a plan   ·   ______ a way to win   ·   ______ a new game", "devise"], ["in ______   ·   a cry of ______   ·   cause ______", "distress"], ["gods and ______s   ·   mere ______s   ·   ______ danger", "mortal"], ["______ exercise   ·   a ______ hike   ·   avoid ______ activity", "strenuous"], ["a ______ child   ·   too ______ to speak   ·   as ______ as a mouse", "timid"]], "make": [{"word": "devise", "coll": "devise a way to V", "zh": "想出做…的方法", "model": "Mom devised a way to make my brother eat vegetables.", "sit": "Your class always forgets to turn off the lights after school.", "sitzh": "你們班放學後總是忘記關燈。", "start": "Last week, our class ...", "tense": "past tense 過去式", "ans": "Last week, our class devised a way to remember to turn off the lights after school.", "need": ["devised a way to", "devised a way of"]}, {"word": "distress", "coll": "in distress", "zh": "處於痛苦／危難中", "model": "The firefighters helped a family in distress during the flood.", "sit": "You saw a small cat stuck high in a tree, crying loudly.", "sitzh": "你看到一隻小貓卡在高高的樹上，大聲哭叫。", "start": "Yesterday, I saw ...", "tense": "past tense 過去式", "ans": "Yesterday, I saw a small cat in distress, so I called the firefighters to help it.", "need": ["in distress"]}, {"word": "strenuous", "coll": "avoid strenuous activity", "zh": "避免劇烈活動", "model": "After the race, the coach told us to avoid strenuous activity for two days.", "sit": "Your grandpa just had an operation on his knee.", "sitzh": "你的爺爺剛做完膝蓋手術。", "start": "The doctor told Grandpa ...", "tense": "to + base form 原形", "ans": "The doctor told Grandpa to avoid strenuous activity for a month.", "need": ["avoid strenuous"]}, {"word": "timid", "coll": "too timid to V", "zh": "太膽小而不敢…", "model": "My little brother was too timid to ask the waiter for water.", "sit": "A new student wants to join your game but just stands and watches.", "sitzh": "一位新同學想加入你們的遊戲，卻只是站在旁邊看。", "start": "The new student was ...", "tense": "past tense 過去式", "ans": "The new student was too timid to ask if he could join our game.", "need": ["too timid to"]}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ').trim();
+let voice=null;function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Google|Samantha|Aria|Jenny/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(parts){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();parts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;speechSynthesis.speak(u)})}
+const blankRe=/_{4,}/g;
+function withInputs(text,id){let k=0;return esc(text).replace(blankRe,()=>`<input class="inl" data-id="${id}-${k++}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}
+const keys={};let html='';
+// Part A
+html+=`<section class="card"><h2>Part A. Listen and write the spelling words. <span class="pts">(1/2 pt each)</span></h2><div class="instructions">按 🔊 聽：單字 → 例句 → 單字，再把單字寫在格子裡。</div><div class="dict">`;
+T.spell_order.forEach((w,i)=>{keys['A-'+i+'-0']=[w];html+=`<div class="item"><span class="num">${i+1}.</span><button class="btn voice small" data-say="${i}">🔊</button><input class="inl" data-id="A-${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`});
+html+=`</div><p class="sectot" data-sec="A"></p></section>`;
+// A-2
+html+=`<section class="card"><h2>Part A-2. Spelling Collocations <span class="pts">(1/2 pt each)</span></h2><div class="instructions">用 Part A 的拼字填入常見搭配，注意句子需要的形式。</div>`;
+T.spell_coll.forEach((x,i)=>{keys['A2-'+i+'-0']=[x[1]];html+=`<div class="item" data-col="${esc(x[2])}"><span class="num">${i+1}.</span>${withInputs(x[0],'A2-'+i)}</div>`});
+html+=`<p class="sectot" data-sec="A2"></p></section>`;
+// B
+html+=`<section class="card"><h2>Part B. Write the vocabulary word that matches the definition. <span class="pts">(1 pt each)</span></h2><div class="bank">${T.vocab.map(w=>`<span class="word">${w}</span>`).join('')}</div>`;
+T.defs.forEach((x,i)=>{keys['B-'+i+'-0']=[x[1]];html+=`<div class="item"><span class="num">${i+1}.</span>${esc(x[0])}<br><input class="inl" data-id="B-${i}-0" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`});
+html+=`<p class="sectot" data-sec="B"></p></section>`;
+// C
+html+=`<section class="card"><h2>Part C. Complete each sentence with a word from the box in Part B. <span class="pts">(1/2 pt each blank)</span></h2><div class="instructions">${esc(T.fill_note)}</div>`;
+T.fill.forEach((x,i)=>{x[1].forEach((a,k)=>keys['C-'+i+'-'+k]=[a]);html+=`<div class="item"><span class="num">${i+1}.</span>${withInputs(x[0],'C-'+i)}</div>`});
+html+=`<p class="sectot" data-sec="C"></p></section>`;
+// D-1
+html+=`<section class="card"><h2>Part D. Collocations 搭配詞</h2><p class="note">Collocations are words that often go together, like “make a wish” or “heavy rain.” 搭配詞是常一起出現的字，學會它們，造句才自然。</p>
+<h2>D-1. Write the vocabulary word that goes with each group. <span class="pts">(1 pt each)</span></h2><div class="instructions">寫原形（base form）。</div><table class="cg">`;
+T.coll_groups.forEach((x,i)=>{keys['D1-'+i+'-0']=[x[1]];html+=`<tr><td><span class="num">${i+1}.</span>${esc(x[0])}</td><td><input class="inl" data-id="D1-${i}-0" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>`});
+html+=`</table><p class="sectot" data-sec="D1"></p></section>`;
+// D-2
+html+=`<section class="card"><h2>D-2. Collocation Sentence Making 搭配詞造句 <span class="pts">(電腦檢查搭配詞 1 pt；文法拼字請對照參考答案自我檢查)</span></h2><div class="instructions">先看搭配詞與範例，再依情境用指定開頭造句，注意詞形變化。</div>`;
+T.make.forEach((m,i)=>{html+=`<div class="mk"><div><span class="num">${i+1}. ${esc(m.word)}</span> Collocation 搭配詞：<span class="coll">${esc(m.coll)}</span> ${esc(m.zh)} <button class="btn voice small" data-model="${i}">🔊 範例</button></div>
+<div><span class="lab">Model 範例：</span><i>${esc(m.model)}</i></div>
+<div><span class="lab">Situation 情境：</span>${esc(m.sit)}<br><span class="note">${esc(m.sitzh)}</span></div>
+<div><span class="lab">Begin with 開頭：</span>${esc(m.start)} <span class="note">→ use: ${esc(m.tense)}</span></div>
+<textarea data-mk="${i}" placeholder="${esc(m.start)}"></textarea><div class="reference hidden" id="ref-${i}"></div></div>`});
+html+=`<p class="sectot" data-sec="D2"></p></section>`;
+$('#paper').innerHTML=html;
+document.querySelectorAll('.dict input').forEach(el=>el.dataset.id+='-0');
+document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const w=T.spell_order[+b.dataset.say];say([w,T.dict_sent[w],w])});
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>say([T.make[+b.dataset.model].model]));
+let submitted=false;
+$('#submit').onclick=()=>{
+  const secs={A:[0,0,.5],A2:[0,0,.5],B:[0,0,1],C:[0,0,.5],D1:[0,0,1],D2:[0,0,1]};
+  let correct=0,total=0;const wrongNos=[],responses=[];let qn=0;
+  document.querySelectorAll('input.inl').forEach(el=>{
+    qn++;const id=el.dataset.id,sec=id.split('-')[0],ans=keys[id];const ok=ans.some(a=>norm(a)===norm(el.value));
+    el.classList.remove('correct','incorrect');el.classList.add(ok?'correct':'incorrect');
+    const old=el.nextElementSibling;if(old&&old.classList&&old.classList.contains('ans'))old.remove();
+    if(!ok)el.insertAdjacentHTML('afterend',`<span class="ans">${esc(ans[0])}</span>`);
+    secs[sec][1]++;total++;if(ok){secs[sec][0]++;correct++}else wrongNos.push(sec+' '+id.split('-')[1]);
+    responses.push({question:sec+' '+(+id.split('-')[1]+1),answer:el.value,correct:ok});
+  });
+  document.querySelectorAll('[data-col]').forEach(d=>{if(!d.querySelector('.colnote'))d.insertAdjacentHTML('beforeend',`<span class="colnote">(${esc(d.dataset.col)})</span>`)});
+  document.querySelectorAll('textarea[data-mk]').forEach(el=>{
+    const i=+el.dataset.mk,m=T.make[i],v=norm(el.value);const ok=v.length>8&&m.need.some(n=>v.includes(n));
+    el.classList.remove('correct','incorrect');el.classList.add(ok?'correct':'incorrect');
+    secs.D2[1]++;total++;if(ok){secs.D2[0]++;correct++}else wrongNos.push('D2 '+(i+1));
+    responses.push({question:'D2 '+(i+1),answer:el.value,correct:ok});
+    const r=$('#ref-'+i);r.classList.remove('hidden');
+    r.innerHTML=(ok?'✅ 搭配詞用對了！':'❌ 要用到：<b>'+esc(m.need[0])+'</b>')+'<br>參考答案：'+esc(m.ans)+'<br><span class="note">自我檢查：時態／單複數、拼字、大寫與句點都正確嗎？</span>';
+  });
+  let pts=0,max=0;
+  for(const k in secs){const[a,n,w]=secs[k];pts+=a*w;max+=n*w;const p=document.querySelector(`[data-sec="${k}"]`);if(p)p.textContent=`Section Total: ${a*w} / ${n*w}`}
+  const r=$('#result');r.classList.remove('hidden');r.textContent=`得分 ${pts} / ${max}（答對 ${correct} / ${total} 題）`;r.scrollIntoView({behavior:'smooth',block:'center'});
+  if(!submitted){submitted=true;document.dispatchEvent(new CustomEvent('quiz-result-ready',{detail:{total,correct,wrong:total-correct,mistakeQuestionNumbers:wrongNos.join(', '),responses}}))}
+};
+$('#reset').onclick=()=>{if(!confirm('清除所有答案？'))return;location.reload()};
+</script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script></body></html>
