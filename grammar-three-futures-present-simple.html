@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三種未來式 will / be going to / 現在進行式表未來，與現在簡單式比較：74 題情境判斷肯定與否定">
+<title>Three Futures &amp; Present Simple｜三種未來式與現在簡單式</title>
+<style>
+:root{--ink:#1f2937;--main:#0f5f6b;--main2:#0e8a99;--light:#e0f2f4;--line:#a5d5db;--ok:#15803d;--bad:#b91c1c;--bg:#f5fbfb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 90px}
+.hero{background:linear-gradient(135deg,#0b4650,#0e8a99);color:#fff;border-radius:18px;padding:20px 22px;margin-bottom:10px}
+.hero h1{margin:4px 0 6px;font-size:1.65rem;line-height:1.25}.hero p{margin:2px 0}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:1rem;cursor:pointer;background:#fff;color:var(--main);font-weight:700;text-decoration:none;margin:4px 6px 4px 0;box-shadow:0 1px 3px #0003}
+.btn.primary{background:var(--main);color:#fff}.btn.small{padding:6px 11px;font-size:.9rem}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:none;border:2px solid var(--main);background:#fff;color:var(--main);border-radius:999px;padding:7px 14px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tab.on{background:var(--main);color:#fff}
+.modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.modes button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.modes button[aria-pressed=true]{border-color:var(--main);background:var(--light);font-weight:700}
+h2{color:var(--main);margin:.1em 0 .4em;font-size:1.35rem;line-height:1.3}h3{color:var(--main);margin:1em 0 .3em;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}th{background:var(--light)}
+.scroll{overflow-x:auto}
+.step{background:#fff8e6;border-radius:12px;padding:10px 14px;margin:10px 0}
+.qno{font-weight:700;color:var(--main)}
+.ctx{margin:6px 0 12px}.ctx p{margin:0 0 4px}
+.gap{display:inline-block;min-width:5.5em;border-bottom:2px solid #555;text-align:center;font-weight:700;line-height:1.3}
+.gap.good{color:var(--ok);border-color:var(--ok)}.gap.fixd{color:var(--bad);border-color:var(--bad)}
+.hint{color:#4b5563;font-style:italic}
+mark{background:#fde68a;color:inherit;border-radius:4px;padding:0 2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{text-align:left;border:2px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:1rem;cursor:pointer;min-height:48px}
+.opt:hover:enabled{border-color:var(--main2)}
+.opt.ok{border-color:var(--ok);background:#dcfce7}.opt.bad{border-color:var(--bad);background:#fee2e2}.opt:disabled{cursor:default}
+.typing{display:flex;flex-wrap:wrap;gap:8px}.typing input{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:2px solid #94a3b8;border-radius:10px}
+.feedback{margin-top:10px}.feedback:empty{display:none}.feedback b{display:block}
+.feedback.ok>b{color:var(--ok)}.feedback.bad>b{color:var(--bad)}
+.story{line-height:2.35}.story p{margin:0 0 10px}
+.story select,.story input{font:inherit;font-size:.95em;padding:3px 6px;border:0;border-bottom:2px solid #555;border-radius:5px 5px 0 0;background:#e9f6f7;color:var(--ink);max-width:100%}
+.story input{width:10em}.sn{font-weight:700;color:var(--main);font-size:.85em}
+.why li{margin:8px 0}.why .r{color:var(--ok);font-weight:700}.why .w{color:var(--bad);font-weight:700}
+.muted{color:#5b6472;font-size:.92rem}.hidden{display:none}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:600px){body{font-size:17px}.opts{grid-template-columns:1fr}.hero h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+  <h1>Three Futures &amp; Present Simple</h1>
+  <p>三種未來式與現在簡單式｜74 題情境判斷</p>
+  <p>題目不會告訴你要用肯定還是否定，請先讀懂情境再作答。</p>
+  <a class="btn" href="dashboard.html#grammar">← 回 Dashboard</a>
+</section>
+<div class="modes" id="modes"><span>作答方式</span><button data-m="choose">選擇</button><button data-m="type">打字（較難）</button></div>
+<nav class="tabs" id="tabs"></nav>
+<section id="view"></section>
+<section id="result" class="card hidden">
+  <h2>測驗結果</h2>
+  <div id="summary"></div>
+  <div id="wrongList"></div>
+  <button class="btn primary" id="retry">再做一次錯題</button>
+  <button class="btn" id="copy">複製成績報告</button>
+  <button class="btn" id="closeResult">繼續作答</button>
+</section>
+<div class="nav"><button class="btn primary" id="finish">完成並查看結果</button><button class="btn" id="reset">重新開始</button></div>
+<p class="muted" style="text-align:center">Jennifer Chen珮珮老師製作</p>
+</main>
+
+<template id="notes">
+<div class="card">
+<h2>文法重點</h2>
+<div class="scroll"><table>
+<tr><th>用法</th><th>肯定</th><th>否定</th></tr>
+<tr><td><b>1. will + VR</b><br>當下決定、承諾、主動幫忙</td><td>The bag is heavy. I <b>will help</b> you.</td><td>Your secret is safe. I <b>won't tell</b> anyone.</td></tr>
+<tr><td><b>2. be going to + VR</b><br>說話之前就計畫好的事</td><td>We bought paint yesterday. We <b>are going to paint</b> the wall.</td><td>He sold his guitar. He <b>isn't going to join</b> the band.</td></tr>
+<tr><td><b>3. am / is / are + V-ing</b><br>已經安排好的行程，常用 come, fly, go, leave, start, open</td><td>I have my ticket. I <b>am flying</b> to Tokyo tonight.</td><td>Her flight was canceled. She <b>isn't leaving</b> today.</td></tr>
+<tr><td><b>4. 現在簡單式</b><br>習慣、事實、固定時間</td><td>He <b>walks</b> to school every day.</td><td>Fish <b>don't walk</b>.</td></tr>
+</table></div>
+<h3>when / if / after 子句</h3>
+<p>談未來的事時，when, if, after 後面用<b>現在簡單式</b>，主要子句用 <b>will</b>。<br>If it <b>rains</b> tomorrow, we <b>will stay</b> home.</p>
+<div class="step"><b>作答兩步驟</b><br>1. 讀情境：這件事會發生嗎？會 → 肯定；不會 → 否定。<br>2. 看用法：當下決定、早就計畫好、已安排的行程，還是平常的習慣？</div>
+<button class="btn primary" data-go="p0">開始 Part 1</button>
+</div>
+</template>
+
+<script>
+/* 題目格式：t = 情境（___ 為空格，[[ ]] 為作答後才標示的線索），v = 動詞提示，a = 答案，
+   w = 誘答（第一個一定是「時態對、肯定／否定相反」），also = 打字模式也接受的答案，why = 解析 */
+const PARTS=[
+{name:'Part 1',title:'will：當下決定・承諾・主動幫忙',tip:'本部分用 will + 原形動詞。先判斷說話的人「會」還是「不會」做。',items:[
+{t:"Amy: [[These boxes are so heavy]], and my arms hurt!\nBen: [[Don't worry.]] I ___ them for you.",v:'carry',a:'will carry',w:["won't carry",'carry','am going to carry'],why:'Ben 聽到 Amy 說箱子很重，主動幫忙 → will，肯定。'},
+{t:"(The phone is ringing.)\nDad: [[Can somebody get that?]] My hands are wet!\nZoe: [[OK!]] I ___ it.",v:'answer',a:'will answer',w:["won't answer",'answer','am going to answer'],why:'電話剛響，Zoe 當下決定去接 → will，肯定。'},
+{t:"Leo: [[Please don't tell Mom]] about the broken vase.\nMia: OK, [[your secret is safe with me]]. I ___ her.",v:'tell',a:"won't tell",w:['will tell',"don't tell",'am not tell'],why:'Mia 答應保守秘密，是「不說」的承諾 → 否定。'},
+{t:"Clerk: That jacket was NT$2,000, but it's only NT$300 today.\nOwen: Wow, [[that's cheap, and it fits me perfectly]]! I ___ it.",v:'take',a:'will take',w:["won't take",'take','am going to take'],why:'便宜又合身，Owen 當下決定買 → 肯定。'},
+{t:"Waiter: Just so you know, [[the beef soup is really spicy today]].\nKen: Oh no, [[I can't eat spicy food at all]]! Then I ___ the beef soup. Could I see the menu again?",v:'order',a:"won't order",w:['will order',"don't order",'am not order'],why:'Ken 不能吃辣，當下決定不點 → 否定。'},
+{t:"Teacher: [[This is the third time you're late]] this week!\nNina: [[I'm so sorry.]] I already set three alarm clocks. I ___ late again.",v:'be',a:"won't be",w:['will be','am not',"don't be"],why:'Nina 為遲到道歉，承諾不再遲到 → 否定。'},
+{t:"Teacher: Eric, [[you forgot your homework]] again.\nEric: I'm really sorry, Ms. Lin. It's still on my desk at home. I ___ it tomorrow. [[I promise!]]",v:'bring',a:'will bring',w:["won't bring",'bring','brought'],why:'作業忘在家裡，承諾明天帶來 → 肯定。'},
+{t:"Clerk: This jacket is NT$8,000.\nIvy: Eight thousand? [[I only have NT$1,000 with me]]! Sorry, I ___ it.",v:'take',a:"won't take",w:['will take',"don't take",'am not take'],why:'錢不夠，還說 Sorry，當下決定不買 → 否定。'},
+{t:"Grandma: [[It's so hot in here]], but I can't find my glasses or the remote.\nJay: [[Stay there, Grandma.]] I ___ on the air conditioner for you.",v:'turn',a:'will turn',w:["won't turn",'turn','am going to turn'],why:'Jay 聽到阿嬤說熱，主動幫忙開冷氣 → 肯定。'},
+{t:"Lily: I'm nervous about singing on stage. [[What if nobody claps?]]\nRuby: [[Don't be afraid.]] I'll be in the front row, and I ___ louder than anyone!",v:'clap',a:'will clap',w:["won't clap",'clap','clapped'],why:'Ruby 鼓勵 Lily，承諾會大聲鼓掌 → 肯定。'},
+{t:"Dad: You can use my new camera, but [[it was very expensive]].\nSam: Thank you, Dad! [[I'll be very careful]] and hold it with both hands. I ___ it.",v:'drop',a:"won't drop",w:['will drop',"don't drop",'am not drop'],why:'Sam 保證會小心，不會摔到相機 → 否定。'},
+{t:"Mom: Shh! [[Your little brother just fell asleep.]]\nMax: Oh, I didn't know that. I wanted to practice the drums, [[but]] I ___ them now.",v:'play',a:"won't play",w:['will play',"don't play",'am not play'],why:'弟弟剛睡著，Max 當下決定不打鼓 → 否定。'},
+{t:"Tourist: Excuse me, [[we're lost]]. Is the night market near here?\nLocal: Yes, but the way is a little confusing. [[Come with me.]] I ___ you the way.",v:'show',a:'will show',w:["won't show",'show','showed'],why:'當地人主動幫忙帶路 → 肯定。'},
+{t:"Coach: I just heard the weather report. [[There's lightning near the beach.]]\nTina: Lightning? [[That's dangerous!]] OK, we ___ in the sea today. Let's go bowling.",v:'swim',a:"won't swim",w:['will swim',"don't swim","aren't swim"],why:'有閃電很危險，當下決定不去游泳，改打保齡球 → 否定。'}
+]},
+{name:'Part 2',title:'be going to：早就計畫好的事',tip:'本部分用 am / is / are (not) going to + 原形動詞。找出「已經準備好」或「已經改變主意」的線索。',items:[
+{t:"Zack: Are you joining the school trip?\nFiona: I'd love to, but [[my parents already said no]] because I have a piano exam that day. I ___ the trip.",v:'join',a:'am not going to join',w:['am going to join','am not going join',"don't going to join"],why:'爸媽已經說不行，那天還有鋼琴檢定 → 否定。'},
+{t:"Look at my new hiking boots and tent! [[We booked the cabin two months ago.]] My dad and I ___ Yushan next weekend.",v:'climb',a:'are going to climb',w:["aren't going to climb",'is going to climb','are going climb'],why:'裝備買了、山屋也訂了，是早就計畫好的事 → 肯定。主詞 My dad and I 用 are。'},
+{t:"Emma has saved money for a year. [[She already has an oven, a small kitchen and a long list of cake recipes.]] She ___ a bakery in June.",v:'open',a:'is going to open',w:["isn't going to open",'are going to open','is going to opens'],why:'錢、烤箱、食譜都準備好了 → 肯定。'},
+{t:"[[Mr. Wu's car still runs very well]], and [[he wants to save money]] this year. He ___ a new car.",v:'buy',a:"isn't going to buy",w:['is going to buy',"isn't going to buys","doesn't going to buy"],why:'車子還很好開，又想存錢 → 否定。'},
+{t:"Kevin's desk is covered with history books, and he has turned off his phone. [[His test is tomorrow morning.]] He ___ all evening.",v:'study',a:'is going to study',w:["isn't going to study",'are going to study','is going to studies'],why:'明天考試，書擺好、手機也關了 → 肯定。'},
+{t:"The concert tickets are NT$9,000 each. [[Hana and Joy have decided to watch it online at home.]] They ___ to the concert hall.",v:'go',a:"aren't going to go",w:['are going to go',"aren't going to going","isn't going to go"],why:'兩人已決定在家看線上轉播 → 否定。'},
+{t:"Reporter: Many nurses your age are leaving their jobs. How about you?\nNurse: [[I love this hospital, and I told my boss I would stay for five more years.]] I ___ this year.",v:'retire',a:'am not going to retire',w:['am going to retire','am not going retire',"don't going to retire"],why:'已經告訴老闆會再待五年 → 今年不退休，否定。'},
+{t:"[[We bought balloons, a cake and a card]], and [[we told everyone to keep quiet]]. We ___ Grandpa on his birthday tonight!",v:'surprise',a:'are going to surprise',w:["aren't going to surprise",'is going to surprise','are going surprise'],why:'東西買好，也請大家保密，要給阿公驚喜 → 肯定。'},
+{t:"[[Lisa became a vegetarian last month.]] Her friends are having a barbecue tonight, and [[she has packed corn, mushrooms and tofu for herself]]. She ___ the sausages.",v:'eat',a:"isn't going to eat",w:['is going to eat',"isn't going to eats","doesn't going to eat"],why:'Lisa 吃素，已經自備蔬菜豆腐 → 不吃香腸，否定。'},
+{t:"Reporter: What are your plans after you stop working?\nNurse: [[My suitcase is ready, and I've already learned some Japanese.]] I ___ around Japan for three months.",v:'travel',a:'am going to travel',w:['am not going to travel','is going to travel','am going travel'],why:'行李和日文都準備好了 → 肯定。'},
+{t:"[[Kevin finished all his exams this morning]], and he put every textbook back on the shelf. [[Tonight is for video games!]] He ___ tonight.",v:'study',a:"isn't going to study",w:['is going to study',"isn't going to studies","aren't going to study"],why:'考完試了，課本也收好，今晚要打電動 → 否定。'},
+{t:"[[The Chens don't want to use plastic bottles any more.]] Last night, [[they bought four steel bottles]] for their trip. They ___ their own water every day.",v:'carry',a:'are going to carry',w:["aren't going to carry",'is going to carry','are going to carrying'],why:'不想再用塑膠瓶，已買好環保瓶 → 自己帶水，肯定。'},
+{t:"Son: Why are the sofa and TV in the hall?\nMom: I told you last week! [[The living room walls look old, and I've bought blue paint.]] I ___ them this afternoon.",v:'paint',a:'am going to paint',w:['am not going to paint','are going to paint','am going paint'],why:'上週就說過，油漆也買好了 → 肯定。'},
+{t:"[[Dad has put the paint cans back in the garage.]] Friends are coming for dinner, and [[he doesn't want the house to smell]]. He ___ the walls today.",v:'paint',a:"isn't going to paint",w:['is going to paint',"isn't going to paints","doesn't going to paint"],why:'油漆收回車庫，不想讓家裡有味道 → 否定。'}
+]},
+{name:'Part 3',title:'am / is / are + V-ing：已安排的行程',tip:'本部分用 am / is / are (not) + V-ing 表示未來。留意行程是「照常」還是「取消、改期」。',items:[
+{t:"[[Here is my boarding pass]], and [[my passport is in my bag]]. I ___ to Osaka at nine tomorrow morning.",v:'fly',a:'am flying',w:['am not flying','am fly','flying'],why:'登機證、護照都準備好了 → 肯定。'},
+{t:"The airline just sent us a message. A strong typhoon is near Okinawa, and [[all flights tomorrow are canceled]]. We ___ to Okinawa tomorrow.",v:'fly',a:"aren't flying",w:['are flying',"don't flying","aren't fly"],why:'明天航班全部取消 → 否定。'},
+{t:"Ben: Should I set a plate for Uncle Jack?\nMom: No need. [[He has a fever, and he's staying in bed.]] He ___ to dinner tonight.",v:'come',a:"isn't coming",w:['is coming',"isn't come","doesn't coming"],why:'Jack 叔叔發燒在床上休息 → 不會來，否定。'},
+{t:"Grandma called from the train station. [[She already has her ticket to Taipei, and Dad will pick her up at six.]] She ___ to our house tonight.",v:'come',a:'is coming',w:["isn't coming",'is come','are coming'],why:'車票買好，爸爸也會去接 → 肯定。'},
+{t:"The workers have finished painting, and the shelves are full of books. [[The sign on the door says, \"See you this Saturday at 10 a.m.!\"]] The new bookstore ___ this Saturday.",v:'open',a:'is opening',w:["isn't opening",'opening','are opening'],why:'店面完工，告示寫著週六見 → 肯定。'},
+{t:"The kitchen still has no water or lights, so [[the owner has moved the big day to next month]]. The new restaurant ___ this Friday.",v:'open',a:"isn't opening",w:['is opening',"doesn't opening","aren't opening"],why:'開幕延到下個月 → 這週五不開幕，否定。'},
+{t:"Hurry up! [[The taxi is outside, and our suitcases are already in it.]] We ___ in five minutes.",v:'leave',a:'are leaving',w:["aren't leaving",'are leave','leaving'],why:'計程車到了，行李也上車了 → 肯定。'},
+{t:"Good news! [[Coach Lin said no to the job in Japan]] because he loves our team. He ___ our school this summer.",v:'leave',a:"isn't leaving",w:['is leaving',"isn't leave","doesn't leaving"],why:'林教練拒絕了日本的工作 → 不會離開，否定。'},
+{t:"[[Two students are lost in the museum, so the bus driver has to wait for them.]] Our bus ___ at 5:00 as planned.",v:'leave',a:"isn't leaving",w:['is leaving',"doesn't leaving","aren't leaving"],why:'司機得等走失的學生 → 不會照計畫 5 點開，否定。'},
+{t:"[[Sofia got a job in Canada!]] She has packed all her things, and [[her friends are giving her a goodbye party tonight]]. She ___ Taiwan tomorrow.",v:'leave',a:'is leaving',w:["isn't leaving",'is leave','are leaving'],why:'找到加拿大的工作，行李打包好，還有歡送會 → 肯定。'},
+{t:"[[The pool is broken, and the teacher has moved the first lesson to next week.]] Our swimming class ___ this Monday.",v:'start',a:"isn't starting",w:['is starting',"isn't start","don't starting"],why:'泳池壞了，第一堂課改到下週 → 否定。'},
+{t:"[[My alarm is set for 6:00, and my new uniform is ready.]] I ___ junior high school tomorrow.",v:'start',a:'am starting',w:['am not starting','am start','starting'],why:'鬧鐘和新制服都準備好了 → 肯定。'},
+{t:"Ella: Why are you putting your swimsuit back in the closet?\nGina: [[My sister broke her leg, so we've changed our plans.]] We ___ to the beach this weekend.",v:'go',a:"aren't going",w:['are going',"aren't go","don't going"],why:'姊姊腳受傷，計畫改變，泳衣也收起來了 → 否定。'},
+{t:"Paul: Are you free on Saturday afternoon?\nGina: Sorry, I'm busy. [[My cousin and I already have movie tickets.]] I ___ to the movies with her.",v:'go',a:'am going',w:['am not going','am go','going'],why:'電影票買好了 → 肯定。'}
+]},
+{name:'Part 4',title:'現在簡單式或未來式？',tip:'先分辨是「平常的習慣、事實」還是「未來的一次事件」，再決定肯定或否定。最後幾題有 when / if / after 子句。',items:[
+{t:"Mr. Ho is a baker. [[His shop opens at 7 a.m.]], so his alarm rings at 3:30. He ___ up very early [[every day]].",v:'get',a:'gets',w:["doesn't get",'will get',"won't get"],why:'every day 是習慣 → 現在簡單式；7 點就開店，所以早起 → 肯定。'},
+{t:"Penguins are birds, but [[their wings are small and hard]]. They are great swimmers, [[but]] they ___.",v:'fly',a:"don't fly",w:['fly','will fly',"won't fly"],why:'企鵝的特性是事實 → 現在簡單式；翅膀小又硬，不會飛 → 否定。'},
+{t:"Mr. Ho usually gets up at 3:30, [[but tomorrow is a holiday, and his bakery is closed]]. He ___ up early [[tomorrow]].",v:'get',a:"won't get",w:['will get',"doesn't get",'gets'],also:["isn't going to get","isn't getting"],why:'tomorrow 是未來；店休不用早起 → 否定。'},
+{t:"My grandparents love music. They meet their friends in the park at six [[every Sunday]], and [[they never miss a week]]. They ___ there for an hour each time.",v:'dance',a:'dance',w:["don't dance",'will dance',"won't dance"],why:'every Sunday 是習慣 → 現在簡單式；從不缺席 → 肯定。'},
+{t:"Cindy usually walks to school, but [[her leg hurts today, and her dad has offered to help]]. Dad ___ her to school [[tomorrow morning]].",v:'drive',a:'will drive',w:["won't drive",'drives',"doesn't drive"],also:['is going to drive','is driving'],why:'tomorrow morning 是未來；爸爸主動幫忙 → 肯定。'},
+{t:"[[Nurse Wang works at night and gets home at ten in the morning.]] Her kids eat breakfast with Grandpa at seven. Nurse Wang ___ breakfast with them [[on weekdays]].",v:'eat',a:"doesn't eat",w:['eats','will eat',"won't eat"],why:'on weekdays 是平常的習慣 → 現在簡單式；早上十點才到家 → 否定。'},
+{t:"My grandparents dance in the park every Sunday. But the weather report says [[there will be heavy rain all day tomorrow]]. They ___ in the park [[tomorrow]].",v:'dance',a:"won't dance",w:['will dance',"don't dance",'dance'],also:["aren't going to dance","aren't dancing"],why:'tomorrow 是未來；整天下大雨 → 否定。'},
+{t:"Our town museum is open [[from Tuesday to Sunday]]. [[Every Monday]], the workers clean all the rooms. The museum ___ visitors on Mondays.",v:'welcome',a:"doesn't welcome",w:['welcomes','will welcome',"won't welcome"],why:'固定的開放時間 → 現在簡單式；週一打掃不開放 → 否定。'},
+{t:"Nurse Wang usually sleeps in the morning, but [[she has a day off tomorrow, and she promised her kids pancakes]]. She ___ breakfast with them [[tomorrow]].",v:'eat',a:'will eat',w:["won't eat",'eats',"doesn't eat"],also:['is going to eat','is eating'],why:'tomorrow 是未來；放假又答應做鬆餅 → 肯定。'},
+{t:"The museum is usually closed on Mondays. But [[next Monday]] is Children's Day, and [[there is a special show for families]]. The museum ___ visitors that day.",v:'welcome',a:'will welcome',w:["won't welcome",'welcomes',"doesn't welcome"],also:['is going to welcome','is welcoming'],why:'next Monday 是未來的一次例外；有特別表演 → 肯定。'},
+{t:"[[Josh is always half asleep in his first class]], and his teacher often has to wake him up. He ___ to bed early [[on school nights]].",v:'go',a:"doesn't go",w:['goes','will go',"won't go"],why:'on school nights 是習慣 → 現在簡單式；上課老是打瞌睡 → 沒有早睡，否定。'},
+{t:"Tom: My plane lands at 3 p.m. tomorrow.\nDad: Great! I'll wait in the car. [[When]] you ___ your suitcase, call me, and I'll drive to the door.",v:'get',a:'get',w:["don't get",'will get',"won't get"],why:'when 子句談未來用現在簡單式；拿到行李再打電話 → 肯定。'},
+{t:"The class picnic is in the park, but Ms. Lee has a plan for bad weather. [[If it rains tomorrow]], we ___ in the classroom [[and play board games]].",v:'stay',a:'will stay',w:["won't stay",'stays','stayed'],also:['are going to stay'],why:'if 子句用現在簡單式，主要子句用 will；下雨就留在教室玩桌遊 → 肯定。'},
+{t:"Mom: The last bus leaves in ten minutes, and [[you're still in your pajamas]]! [[If]] you ___, [[you'll miss it]]!",v:'hurry',a:"don't hurry",w:['hurry',"won't hurry",'will hurry'],why:'if 子句用現在簡單式；「不」趕快才會錯過公車 → 否定。'},
+{t:"[[The oven is still cold]], so we can't bake the cake now. We'll put it in [[after]] the oven ___ hot.",v:'become',a:'becomes',w:["doesn't become",'will become',"won't become"],why:'after 子句談未來用現在簡單式；要等烤箱變熱 → 肯定。'},
+{t:"Keep your concert ticket in a safe place tonight. [[The guard at the door is very strict.]] [[If you lose it]], he ___ you in.",v:'let',a:"won't let",w:['will let',"doesn't let",'lets'],also:["isn't going to let"],why:'if 子句是現在簡單式，主要子句用 will；警衛很嚴格 → 不讓你進去，否定。'}
+]},
+{name:'Part 5',title:'綜合閱讀：全部混合',tip:'沒有提示用哪一種時態。讀完整篇故事，再決定時態與肯定、否定。',stories:[
+{title:'A Weekend in Tainan',zh:'台南週末行',t:"Amy {0} her weekends at home most of the time. But this weekend is different. [[She has a train ticket in her hand]], and her bag is by the door. She {1} Taipei at eight tomorrow morning. Her brother Leo [[has a big math test on Monday, so he has to stay home]]. He {2} with her.\nAmy loves seafood, and [[she has already made a list of food]]. She {3} the famous shrimp rice on Saturday. There was also a beef soup shop on her list, [[but she crossed it out because it's closed this month]]. She {4} that shop.\nThat night, Amy looks at her heavy suitcase. \"I can't close it!\" she says. \"[[Don't worry]],\" says Leo. \"I {5} you.\" Amy smiles. \"Thanks! And please feed my cat twice a day. She gets angry when she's hungry!\" \"No problem,\" says Leo. \"I {6}. [[I promise!]]\" \"Great,\" says Amy. \"I'll call you [[when]] I {7} to Tainan.\"",
+blanks:[
+{v:'spend',a:'spends',w:["doesn't spend",'will spend','is spending'],why:'most of the time 是平常習慣，而且「這週末不一樣」→ 平常都在家，現在簡單式肯定。'},
+{v:'leave',a:'is leaving',w:["isn't leaving",'leave','is leave'],also:['leaves','will leave','is going to leave'],why:'車票在手、行李備好，是已安排的行程 → 現在進行式表未來，肯定。'},
+{v:'go',a:"isn't going",w:['is going',"doesn't going","won't goes"],also:["won't go","isn't going to go"],why:'Leo 要考數學，得留在家 → 否定。'},
+{v:'try',a:'is going to try',w:["isn't going to try",'try','is going to tries'],also:['will try','is trying'],why:'美食清單早就列好，又愛吃海鮮 → be going to 肯定。'},
+{v:'visit',a:"isn't going to visit",w:['is going to visit',"isn't going to visits","don't visit"],also:["won't visit","isn't visiting"],why:'店這個月休息，已從清單劃掉 → 否定。'},
+{v:'help',a:'will help',w:["won't help",'am going to help','help'],why:'聽到 Amy 關不起行李箱，當下主動幫忙 → will 肯定。'},
+{v:'forget',a:"won't forget",w:['will forget',"don't forget",'am not forget'],why:'承諾不會忘記餵貓 → will 否定。'},
+{v:'get',a:'get',w:["don't get",'will get','am going to get'],why:'when 子句談未來用現在簡單式；到了才打電話 → 肯定。'}
+]},
+{title:"Mr. Lee's New Café",zh:'李先生的新咖啡店',t:"Mr. Lee {0} at a bank [[from Monday to Friday]]. [[He always gets home after nine and buys dinner on the way]], so he {1} on weekdays. But his life is changing. [[The sign outside his new café says, \"First day: June 1!\"]] The café {2} next week. [[He has already said goodbye to his boss]], so he {3} at the bank in June.\nHis sister Kate is his partner. [[They planned the menu together last month.]] They {4} six kinds of homemade cake. Their parents live in Hualien, but [[they have already bought train tickets for May 31]]. They {5} to the café on the first day.\nOn the last night of May, Mr. Lee looks worried. \"There are still fifty chairs to clean!\" he says. \"[[Sit down and rest]],\" says Kate. \"I {6} them for you.\" \"Thanks. But what if there are no customers tomorrow?\" \"Don't worry. [[Our whole family is going to be there with you.]] You {7} alone. [[I promise.]]\"",
+blanks:[
+{v:'work',a:'works',w:["doesn't work",'will work','work'],also:['is working'],why:'週一到週五的固定工作 → 現在簡單式肯定。'},
+{v:'cook',a:"doesn't cook",w:['cooks',"won't cook","don't cook"],why:'平日習慣 → 現在簡單式；九點後才到家，買晚餐回家 → 否定。'},
+{v:'open',a:'is opening',w:["isn't opening",'open','are opening'],also:['opens','will open','is going to open'],why:'開幕日已公布 → 現在進行式表未來，肯定。'},
+{v:'work',a:"isn't going to work",w:['is going to work',"isn't going to works","doesn't going to work"],also:["won't work","isn't working"],why:'已經向老闆道別 → 六月不在銀行上班，否定。'},
+{v:'sell',a:'are going to sell',w:["aren't going to sell",'is going to sell','are going sell'],also:['will sell','are selling'],why:'上個月就規劃好菜單 → be going to 肯定。'},
+{v:'come',a:'are coming',w:["aren't coming",'are come','is coming'],also:['will come','are going to come'],why:'車票已經買好 → 現在進行式表未來，肯定。'},
+{v:'clean',a:'will clean',w:["won't clean",'am going to clean','clean'],why:'看到哥哥擔心，當下主動幫忙 → will 肯定。'},
+{v:'be',a:"won't be",w:['will be',"aren't be","don't be"],also:["aren't going to be"],why:'全家人都會在，承諾他不會孤單 → will 否定。'}
+]}
+]}
+];
+
+const KEY='threeFuturesV1',$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const Q=[];                                   // 全部題目，題號 1–74
+PARTS.forEach((p,pi)=>{(p.items||[]).forEach(q=>{q.part=pi;Q.push(q)});(p.stories||[]).forEach(s=>s.blanks.forEach(q=>{q.part=pi;q.story=s;Q.push(q)}));});
+Q.forEach((q,i)=>{q.no=i+1;q.opts=shuffle([q.a,...q.w]);});
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let store={mode:'choose',state:{}};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const norm=s=>String(s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'can not').replace(/n't\b/g,' not').replace(/[.?!]+$/,'').replace(/\s+/g,' ').trim();
+const isNeg=s=>/\bnot\b/.test(norm(s));
+const isRight=(q,v)=>[q.a,...(store.mode==='type'?q.also||[]:[])].some(a=>norm(a)===norm(v));
+function answer(q,v){const ok=isRight(q,v);store.state[q.no]={v,ok};save();return ok;}
+function reason(q,v){
+  if(norm(v)===norm(q.w[0]))return '時態形式對了，但肯定／否定相反。再看一次標示的線索。';
+  return isNeg(v)===isNeg(q.a)?'肯定／否定判斷對了，但時態或動詞形式不對。':'肯定／否定和時態形式都要再看一次。';
+}
+const clue=(html,on)=>html.replace(/\[\[(.*?)\]\]/g,on?'<mark>$1</mark>':'$1');
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+
+const tabs=[{id:'notes',name:'文法重點'},...PARTS.map((p,i)=>({id:'p'+i,name:p.name}))];
+let cur='notes';
+function drawTabs(){
+  $('#tabs').innerHTML=tabs.map(t=>{let n='';if(t.id!=='notes'){const qs=Q.filter(q=>'p'+q.part===t.id);n=` ${qs.filter(q=>store.state[q.no]).length}/${qs.length}`;}
+    return `<button class="tab ${t.id===cur?'on':''}" data-go="${t.id}">${t.name}${n}</button>`}).join('');
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===store.mode));
+}
+function go(id){cur=id;drawTabs();render();scrollTo({top:0});const on=$('.tab.on');on&&on.scrollIntoView({block:'nearest',inline:'center'});}
+
+function itemHTML(q){
+  const s=store.state[q.no];
+  const gap=s?`<span class="gap ${s.ok?'good':'fixd'}">${esc(s.ok?s.v:q.a)}</span>`:'<span class="gap">&nbsp;</span>';
+  const ctx=clue(esc(q.t),!!s).split('\n').map(l=>`<p>${l.replace(/^([A-Z][a-z]+):/,'<b>$1:</b>')}</p>`).join('').replace('___',`${gap} <span class="hint">(${esc(q.v)})</span>`);
+  let ui='';
+  if(!s&&store.mode==='type')ui=`<div class="typing"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ${q.no} 題答案" placeholder="輸入動詞的正確形式"><button class="btn primary" data-check>檢查</button></div>`;
+  else ui=`<div class="opts">${q.opts.map(o=>`<button class="opt ${s?(o===q.a?'ok':o===s.v?'bad':''):''}" ${s?'disabled':''} data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  return `<div class="qno">第 ${q.no} 題</div><div class="ctx">${ctx}</div>${ui}<div class="feedback"></div>`;
+}
+function paintFeedback(box,q){
+  const s=store.state[q.no],fb=box.querySelector('.feedback');if(!s)return;
+  fb.className='feedback '+(s.ok?'ok':'bad');
+  fb.innerHTML=`<b>${s.ok?'✓ 答對了！':`✗ 你的答案：${esc(s.v)}。${reason(q,s.v)}`}</b>${esc(q.why)} <button class="btn small" data-say>🔊 聽句子</button>`;
+}
+function storyHTML(st,si){
+  const done=st.blanks.every(q=>store.state[q.no]);
+  let html=clue(esc(st.t),done);
+  st.blanks.forEach((q,i)=>{const s=store.state[q.no];
+    const f=s?`<span class="gap ${s.ok?'good':'fixd'}">${esc(s.ok?s.v:q.a)}</span>`
+      :store.mode==='type'?`<input type="text" data-no="${q.no}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ${q.no} 題">`
+      :`<select data-no="${q.no}" aria-label="第 ${q.no} 題"><option value="">選擇…</option>${q.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+    html=html.replace(`{${i}}`,()=>`<span class="sn">${q.no}.</span> ${f} <span class="hint">(${esc(q.v)})</span>`);});
+  const rows=st.blanks.filter(q=>store.state[q.no]).map(q=>{const s=store.state[q.no];return `<li value="${q.no}"><span class="${s.ok?'r':'w'}">${s.ok?'✓ '+esc(s.v):`✗ ${esc(s.v)} → ${esc(q.a)}`}</span>　${s.ok?'':reason(q,s.v)+' '}${esc(q.why)}</li>`}).join('');
+  return `<h2>${esc(st.title)}</h2><p class="muted">${st.zh}</p><div class="story">${html.split('\n').map(p=>`<p>${p}</p>`).join('')}</div>
+  ${done?'<button class="btn small" data-saystory>🔊 聽全文</button>':'<button class="btn primary" data-checkstory>檢查已填的答案</button>'}${rows?`<h3>解析</h3><ol class="why">${rows}</ol>`:''}`;
+}
+function render(){
+  const v=$('#view');
+  if(cur==='notes'){v.innerHTML='';v.append($('#notes').content.cloneNode(true));return;}
+  const pi=+cur.slice(1),p=PARTS[pi];
+  v.innerHTML=`<div class="card"><h2>${p.name}　${esc(p.title)}</h2><div class="step">${esc(p.tip)}</div></div>`
+    +(p.items||[]).map(q=>`<div class="card item" data-no="${q.no}">${itemHTML(q)}</div>`).join('')
+    +(p.stories||[]).map((s,i)=>`<div class="card storybox" data-s="${i}">${storyHTML(s,i)}</div>`).join('')
+    +(pi<PARTS.length-1?`<div class="nav"><button class="btn primary" data-go="p${pi+1}">前往 ${PARTS[pi+1].name}</button></div>`:'');
+  v.querySelectorAll('.item').forEach(b=>paintFeedback(b,Q[b.dataset.no-1]));
+}
+const plain=q=>q.t.replace(/\[\[|\]\]/g,'').replace('___',q.a);
+function submit(box,v){const q=Q[box.dataset.no-1];if(store.state[q.no]||!v.trim())return;answer(q,v.trim());box.innerHTML=itemHTML(q);paintFeedback(box,q);drawTabs();}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(b.dataset.go);
+  if(b.dataset.m){store.mode=b.dataset.m;save();drawTabs();return render();}
+  const box=b.closest('.item');
+  if(box){
+    if(b.matches('.opt'))submit(box,b.dataset.v);
+    else if('check' in b.dataset){const i=box.querySelector('input');i.value.trim()?submit(box,i.value):i.focus();}
+    else if('say' in b.dataset)say(plain(Q[box.dataset.no-1]));
+    return;
+  }
+  const sb=b.closest('.storybox');
+  if(sb){const st=PARTS[cur.slice(1)].stories[sb.dataset.s];
+    if('saystory' in b.dataset)return say(st.t.replace(/\[\[|\]\]/g,'').replace(/\{(\d)\}/g,(_,i)=>st.blanks[i].a));
+    let right=0;sb.querySelectorAll('[data-no]').forEach(f=>{if(f.value.trim()&&answer(Q[f.dataset.no-1],f.value.trim()))right++;});
+    sb.innerHTML=storyHTML(st);drawTabs();
+    for(let i=0;i<right;i++)try{window.RewardGames&&RewardGames.correct()}catch(_){}
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.typing input'))submit(e.target.closest('.item'),e.target.value);});
+
+$('#finish').onclick=()=>{
+  const done=Q.filter(q=>store.state[q.no]),bad=done.filter(q=>!store.state[q.no].ok);
+  $('#summary').innerHTML=`<p><b>已作答 ${done.length} 題｜答對 ${done.length-bad.length} 題｜答錯 ${bad.length} 題</b></p><p class="muted">${PARTS.map((p,i)=>{const d=done.filter(q=>q.part===i);return d.length?`${p.name}：${d.filter(q=>store.state[q.no].ok).length}/${d.length}`:''}).filter(Boolean).join('｜')}</p>`;
+  $('#wrongList').innerHTML=bad.length?`<h3>錯題</h3><ul>${bad.map(q=>`<li>第 ${q.no} 題 (${esc(q.v)})：${esc(store.state[q.no].v)} → <b>${esc(q.a)}</b></li>`).join('')}</ul>`:'';
+  $('#retry').classList.toggle('hidden',!bad.length);
+  $('#result').classList.remove('hidden');$('#result').scrollIntoView({behavior:'smooth'});
+};
+$('#closeResult').onclick=()=>$('#result').classList.add('hidden');
+$('#retry').onclick=()=>{const bad=Q.filter(q=>store.state[q.no]&&!store.state[q.no].ok);bad.forEach(q=>delete store.state[q.no]);save();$('#result').classList.add('hidden');
+  go('p'+bad[0].part);const el=document.querySelector(`[data-no="${bad[0].no}"]`);el&&el.scrollIntoView({block:'center'});};
+$('#copy').onclick=()=>{let n='';try{n=QuizResultRecorder.getProfile().studentName}catch(e){}
+  navigator.clipboard&&navigator.clipboard.writeText(`Three Futures & Present Simple\n姓名：${n}\n${$('#summary').innerText}\n${$('#wrongList').innerText}`).then(()=>{$('#copy').textContent='已複製'},()=>{});};
+let armed=0;
+$('#reset').onclick=e=>{const b=e.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='重新開始'},4000);b.textContent='再按一次清除全部作答';return;}
+  clearTimeout(armed);armed=0;b.textContent='重新開始';store.state={};save();$('#result').classList.add('hidden');go('notes');};
+drawTabs();render();
+</script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+</body>
+</html>
