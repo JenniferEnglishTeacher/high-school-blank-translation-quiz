@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>The Very Peculiar Platypus: Watch, Read, Play</title>
+<style>
+:root{--ink:#1d2b2a;--mute:#566765;--page:#eef3ef;--card:#fff;--line:#cfdad4;--felt:#14523f;--felt2:#0e3f30;--brass:#e3b04b;--brass-ink:#3b2a05;--link:#a3380f;--good:#1d7044;--good-bg:#e2f3e8;--bad:#a8321f;--bad-bg:#fbe7e2;--hl:#fff0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 "Trebuchet MS","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2477b3;outline-offset:2px}
+header{background:var(--felt);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font-size:1.2rem;margin:0;flex:1 1 260px;line-height:1.3}
+.chips{background:var(--brass);color:var(--brass-ink);font-weight:700;border-radius:99px;padding:4px 16px;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:6px;padding:10px 20px;background:var(--felt2);overflow-x:auto}
+.track button{min-width:44px;height:44px;border-radius:50%;border:2px solid #7fa596;background:none;color:#fff;font-weight:700;flex:none}
+.track button.done{background:#7fc3a0;border-color:#7fc3a0;color:#0b2e23}
+.track button.now{background:var(--brass);border-color:var(--brass);color:var(--brass-ink)}
+.track button:disabled{opacity:.55;cursor:default}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.left{display:grid;gap:16px}
+#vid{aspect-ratio:16/9;background:#0b1f19;border-radius:12px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+#vid iframe{width:100%;height:100%;border:0;display:block}
+#vid .off{padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;background:var(--felt);color:#fff;font-weight:700;padding:11px 20px;min-height:46px}
+.btn:hover{background:var(--felt2)}
+.btn.alt{background:#fff;color:var(--felt);border:2px solid var(--felt);padding:9px 18px}
+.btn:disabled{opacity:.45;cursor:default}
+.note{color:var(--mute);font-size:.92rem;margin:0}
+.warn{background:#fff6dc;border:1px solid #e6cf8c;border-radius:10px;padding:10px 14px;font-size:.92rem;margin:0}
+h2{font-size:1.15rem;margin:0 0 8px;line-height:1.35}
+#text{font-size:1.16rem;line-height:1.85}
+#text h3{margin:0 0 6px;font-size:1.2rem}
+#text p{margin:0 0 14px}
+#text p.cap{font-size:1.02rem;border-top:1px solid var(--line);padding-top:8px;color:var(--mute)}
+.s{border-radius:4px;padding:2px 0;transition:background .2s}
+.s.on{background:var(--hl)}
+.s.ev{background:#cdebd7}
+a.fet{font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.words{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.words.big a{font-size:1.4rem}
+.words a{display:inline-block;padding:6px 0}
+.q{font-size:1.1rem;font-weight:700;margin:6px 0 14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 14px;line-height:1.45}
+.opts button:hover:not(:disabled){border-color:var(--felt)}
+.opts button:disabled{cursor:default;color:inherit}
+.opts b{flex:none;width:1.4em}
+.opts .good{border-color:var(--good);background:var(--good-bg)}
+.opts .bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin:14px 0 0;padding:10px 14px;border-radius:10px}
+.fb.good{background:var(--good-bg);color:var(--good)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.casino{background:var(--felt);color:#fff;border-color:var(--felt2)}
+.casino .note{color:#cfe3d9}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button,.bets button{background:none;border:2px solid #7fa596;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700}
+.tabs .sel,.bets .sel{background:var(--brass);border-color:var(--brass);color:var(--brass-ink)}
+.casino button:disabled{opacity:.45;cursor:default}
+.casino .btn{background:var(--brass);color:var(--brass-ink)}
+.casino .btn.alt{background:none;color:#fff;border-color:#fff}
+.stage{min-height:210px;display:grid;place-items:center;background:var(--felt2);border-radius:10px;padding:14px;margin:12px 0}
+.reels{display:flex;gap:12px}
+.reels span{width:88px;height:100px;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:52px;line-height:1}
+.wheel{position:relative;width:190px;height:190px}
+.wheel svg{width:100%;height:100%;transition:transform 2.4s cubic-bezier(.15,.75,.2,1)}
+.wheel::before{content:"";position:absolute;z-index:1;left:50%;top:-8px;transform:translateX(-50%);border:11px solid transparent;border-top:20px solid var(--brass)}
+.cards{display:flex;gap:16px}
+.cards div{width:92px;height:128px;background:#fff;color:var(--ink);border-radius:10px;display:grid;place-items:center;font-size:2.4rem;font-weight:700}
+.cards div.back{background:repeating-linear-gradient(45deg,#e3b04b 0 8px,#c9942c 8px 16px)}
+.say{min-height:1.6em;font-weight:700;margin:0 0 10px}
+.pop{position:fixed;z-index:9;width:min(340px,calc(100vw - 24px));background:#fff;border:2px solid var(--link);border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px #0004}
+.pop p{margin:6px 0;line-height:1.5}
+.pop .w{font-size:1.25rem;font-weight:700}
+details.card summary{cursor:pointer;font-weight:700}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.set label,.vidlab{font-size:.9rem;display:grid;gap:4px}
+input,select{border:1px solid #93a59d;border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+[hidden]{display:none!important}
+@media(min-width:861px){#right{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:14px 14px 50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.track,#vid,details,#right,.btn{display:none!important}main{display:block}}
+</style>
+</head>
+<body>
+<header><a href="dashboard.html#primary" style="color:#fff;flex:1 0 100%;font-size:.9rem">← 回到題庫</a><h1>The Very Peculiar Platypus<br><small style="font-weight:400">Watch, read, answer, play · KCIS 4M</small></h1><div class="chips" id="chips" aria-live="polite"></div></header>
+<nav class="track" id="track" aria-label="Parts"></nav>
+<main>
+ <div class="left">
+  <div id="vid"></div>
+  <p class="warn" id="warn" hidden></p>
+  <section class="card" id="panel" aria-live="polite"></section>
+  <details class="card"><summary>Teacher settings 老師設定</summary><div id="settings"></div></details>
+ </div>
+ <section class="card" id="right"><div id="text"></div><div id="wordbox"></div></section>
+</main>
+<div class="pop" id="pop" role="dialog" aria-label="Word card" hidden></div>
+<script>
+const D={"video": "pwj8kMjPzzg", "start": 6.5, "stops": [{"end": 53.1, "text": [["p", 14.6, ""], ["", 28.1, ""], ["", 31.4, ""], ["", 39.4, ""], ["", 44.3, ""]], "qs": [{"k": "rc", "n": 3, "q": "(Cause and Effect) Why did British scientists first think the platypus was a joke?", "o": ["Someone sent them a toy instead of a real animal.", "It looked as if a duck's bill and webbed feet had been sewn onto an otter's skin.", "The platypus was too small to be a real mammal.", "They had never seen an animal from Australia before."], "a": 1, "ev": [2], "h": ""}, {"k": "rc", "n": 4, "q": "The author says the platypus looks \"as if it were put together by a mad scientist.\" What does this comparison show?", "o": ["The platypus's body parts seem to come from many different animals.", "The platypus is very difficult to find in the wild.", "Scientists made the first platypus in a laboratory.", "The platypus behaves in an angry and wild way."], "a": 0, "ev": [2, 3], "h": ""}, {"k": "fet", "n": 20, "q": "Ducks paddle easily because their _____ feet push a lot of water.", "o": ["webbed", "unique", "vital", "hollow"], "a": 0}, {"k": "fet", "n": 2, "q": "The artist made a _____ necklace; there is no other one like it anywhere.", "o": ["flexible", "unique", "webbed", "hollow"], "a": 1}], "fw": ["webbed"]}, {"end": 127.4, "text": [["#", 53.6, "A Most Unlikely Mammal"], ["p", 57.1, ""], ["", 61.5, ""], ["", 67.6, ""], ["", 73.4, ""], ["", 78.4, ""], ["", 82.4, ""], ["p", 91.5, ""], ["", 96.2, ""], ["", 103.7, ""], ["", 109.1, ""], ["", 115.3, ""], ["", 119.8, ""]], "qs": [{"k": "rc", "n": 8, "q": "(Cause and Effect) Why are lakes, rivers, and streams always part of a platypus's habitat?", "o": ["A platypus can only sleep underwater.", "A platypus spends as much as 10 hours a day in the water.", "A platypus is afraid of the land.", "A platypus lays its eggs in the water."], "a": 1, "ev": [7, 8], "h": ""}, {"k": "fet", "n": 5, "q": "With enough sunlight and water, the young trees will _____ and grow tall.", "o": ["thrive", "probe", "flick", "capture"], "a": 0}, {"k": "fet", "n": 10, "q": "Bees _____ every little room in the honeycomb, so there is no empty space.", "o": ["probe", "occupy", "incubate", "flick"], "a": 1}, {"k": "fet", "n": 14, "q": "The dentist used a thin tool to _____ between my teeth for holes.", "o": ["burrow", "occupy", "probe", "thrive"], "a": 2}], "fw": []}, {"end": 205.0, "text": [["p", 128.0, ""], ["", 132.8, ""], ["", 138.1, ""], ["", 144.7, ""], ["p", 152.4, ""], ["", 159.7, ""], ["", 164.2, ""], ["", 166.8, ""], ["", 173.9, ""], ["", 178.4, ""], ["", 184.7, ""], ["", 192.3, ""], ["", 195.8, ""], ["", 199.3, ""]], "qs": [{"k": "rc", "n": 9, "q": "(Problem and Solution) A platypus has no teeth. How does it break up its food?", "o": ["It uses the sharp spurs on its feet.", "It swallows its food whole without crushing it.", "It softens the food in its cheek pouches for days.", "It uses grinding plates inside its mouth."], "a": 3, "ev": [7], "h": ""}, {"k": "rc", "n": 7, "q": "Which animal is the only other monotreme named in the text?", "o": ["the echidna", "the beaver", "the lizard", "the otter"], "a": 0, "ev": [9], "h": ""}, {"k": "rc", "n": 6, "q": "(Compare and Contrast) How is the platypus DIFFERENT from almost all other mammals?", "o": ["It lives longer in captivity than in the wild.", "It is warm-blooded.", "It is covered with fur.", "It lays eggs instead of giving birth to live young."], "a": 3, "ev": [11, 12], "h": ""}, {"k": "fet", "n": 15, "q": "When winter comes, some frogs _____ into the mud to stay safe from the cold.", "o": ["capture", "burrow", "thrive", "flick"], "a": 1}, {"k": "fet", "n": 4, "q": "The platypus is a _____, so it lays eggs even though it is a mammal.", "o": ["monotreme", "dictionary", "spine", "sensor"], "a": 0}, {"k": "fet", "n": 17, "q": "Long, strong back legs are an important _____ of kangaroos.", "o": ["armor", "crisis", "characteristic", "dictionary"], "a": 2}], "fw": ["burrow", "monotreme", "characteristic"]}, {"end": 254.9, "text": [["#", 205.6, "Duck-Like Features"], ["p", 208.3, ""], ["", 216.5, ""], ["", 222.1, ""], ["p", 225.7, ""], ["", 232.9, ""], ["", 238.1, ""], ["", 246.6, ""]], "qs": [{"k": "rc", "n": 11, "q": "(Cause and Effect) What makes the platypus an excellent swimmer?", "o": ["its long tail, which it moves from side to side", "its webbed feet, which it uses in a rowing motion", "its light body, which floats on the current", "its hard bill, which cuts through the water"], "a": 1, "ev": [5, 6], "h": ""}, {"k": "rc", "n": 12, "q": "Read the sentence: \"It can also hover in one spot, even against the current.\" What does hover mean here?", "o": ["swim very fast to escape", "dive down to the river bottom", "float away with the water", "stay in one place without moving forward or backward"], "a": 3, "ev": [7], "h": ""}, {"k": "fet", "n": 18, "q": "Oxygen is _____ to people; we cannot live for more than a few minutes without it.", "o": ["webbed", "vital", "hollow", "unique"], "a": 1}, {"k": "fet", "n": 11, "q": "The cow will _____ its ears whenever a fly lands on them.", "o": ["thrive", "incubate", "occupy", "flick"], "a": 3}], "fw": ["webbed", "vital"]}, {"end": 284.8, "text": [["p", 255.7, ""], ["", 261.5, ""], ["", 264.2, ""], ["", 269.7, ""], ["", 273.9, ""], ["", 277.0, ""]], "qs": [{"k": "rc", "n": 10, "q": "(Problem and Solution) A platypus closes its eyes, ears, and nostrils underwater. How does it still find food?", "o": ["It listens for the sounds that insects make.", "Sensors in its rubbery bill pick up electrical signals from prey.", "It smells the prey through its bill.", "It waits for prey to swim into its cheek pouches."], "a": 1, "ev": [5], "h": ""}, {"k": "fet", "n": 6, "q": "The light turns on by itself because a _____ notices when someone moves.", "o": ["armor", "sensor", "monotreme", "crisis"], "a": 1}, {"k": "fet", "n": 12, "q": "Scientists use soft nets to _____ butterflies without hurting their wings.", "o": ["thrive", "occupy", "capture", "incubate"], "a": 2}, {"k": "fet", "n": 7, "q": "This restaurant serves _____ vegetable dishes; you will not find any meat on the menu.", "o": ["promptly", "occasionally", "rapidly", "exclusively"], "a": 3}], "fw": ["sensor"]}, {"end": 311.2, "text": [["#", 285.5, "Eggs Like a Reptile"], ["p", 288.9, ""], ["", 293.9, ""], ["", 302.5, ""], ["", 305.2, ""]], "qs": [{"k": "rc", "n": 13, "q": "(Compare and Contrast) How are platypus eggs different from most bird eggs?", "o": ["They are round and leathery, not hard and oval.", "They are much larger than bird eggs.", "They are hard and oval, not soft.", "They hatch in water instead of in a nest."], "a": 0, "ev": [1, 2], "h": ""}, {"k": "rc", "n": 14, "q": "(Cause and Effect) Why is a flexible, leathery shell helpful?", "o": ["It is less likely to break during incubation.", "It makes the eggs hatch in one day.", "It keeps predators from smelling the eggs.", "It lets the mother carry the eggs in her bill."], "a": 0, "ev": [3, 4], "h": ""}, {"k": "fet", "n": 13, "q": "Rubber bands are _____, so they can stretch around a big stack of cards.", "o": ["flexible", "hollow", "webbed", "unique"], "a": 0}, {"k": "fet", "n": 8, "q": "Squirrels like to hide their nuts inside the _____ trunk of an old tree.", "o": ["vital", "unique", "hollow", "webbed"], "a": 2}], "fw": ["flexible", "incubate"]}, {"end": 368.4, "text": [["p", 311.8, ""], ["", 315.5, ""], ["", 321.6, ""], ["", 326.8, ""], ["", 330.4, ""], ["", 335.6, ""], ["", 340.9, ""], ["", 344.8, ""], ["*", 351.4, ""], ["*+", 355.2, ""], ["*", 362.0, ""]], "qs": [{"k": "rc", "n": 15, "q": "Which detail tells how small a platypus egg is?", "o": ["It weighs about 5 pounds.", "It is about 18 inches long.", "It is about the same diameter as a dime.", "It is as big as a duck's egg."], "a": 2, "ev": [10], "h": ""}, {"k": "rc", "n": 5, "q": "(Compare and Contrast) How is the platypus LIKE other mammals?", "o": ["It has a hard bill like a duck.", "It lays hard, oval eggs like most birds.", "It is warm-blooded, has a backbone and fur, and feeds milk to its young.", "It has teeth and gives birth to live young."], "a": 2, "ev": [4], "h": "Look at this part, and remember Part 2: warm-blooded, a backbone, fur."}, {"k": "fet", "n": 19, "q": "Mother hens sit on their eggs to _____ them for about three weeks.", "o": ["incubate", "flick", "probe", "occupy"], "a": 0}, {"k": "fet", "n": 16, "q": "The water _____ began when the town's only well dried up in summer.", "o": ["sensor", "spine", "armor", "crisis"], "a": 3}], "fw": ["burrow", "incubate", "flexible"]}, {"end": 408.5, "text": [["#", 369.3, "Platypus Poison"], ["p", 372.4, ""], ["", 377.6, ""], ["", 384.6, ""], ["p", 393.8, ""], ["", 402.1, ""]], "qs": [{"k": "rc", "n": 16, "q": "Which feature does the male platypus have that the female does not?", "o": ["a duck-like bill", "webbed feet", "cheek pouches", "venom delivered by sharp spurs on its hind feet"], "a": 3, "ev": [2, 3], "h": ""}, {"k": "rc", "n": 17, "q": "(Problem and Solution) What does a platypus do FIRST when a predator comes near, if it has a choice?", "o": ["It attacks the predator with its spurs.", "It hides its eggs under a log.", "It dives underwater or dashes down a burrow.", "It closes its eyes and stays very still."], "a": 2, "ev": [4], "h": ""}, {"k": "fet", "n": 3, "q": "Be careful when you pick up the sea urchin, because every _____ is sharp.", "o": ["crisis", "armor", "spine", "dictionary"], "a": 2}, {"k": "fet", "n": 9, "q": "The knight wore heavy metal _____ to protect his body in battle.", "o": ["spine", "characteristic", "dictionary", "armor"], "a": 3}], "fw": ["burrow"]}, {"end": 482.6, "text": [["#", 409.3, "A Well-Adapted Oddity"], ["p", 413.0, ""], ["", 416.9, ""], ["", 424.7, ""], ["", 431.0, ""], ["", 439.5, ""], ["", 443.3, ""], ["", 447.6, ""], ["p", 454.5, ""], ["", 469.0, ""], ["*", 474.7, ""]], "qs": [{"k": "rc", "n": 1, "q": "Which best describes how the author organizes \"The Very Peculiar Platypus\"?", "o": ["The text explains a problem in Australia and then gives a solution.", "The text compares the platypus and the duck point by point.", "The text describes one animal, with headings for different groups of features.", "The text tells a story in time order about one platypus's life."], "a": 2, "ev": [], "h": "Think about the headings of the whole article: Mammal, Duck-Like Features, Eggs, Poison."}, {"k": "rc", "n": 2, "q": "What is the main idea of the whole text?", "o": ["The platypus has strange features, but they help it survive in its habitat.", "The platypus is a joke made by British scientists.", "The platypus is the most dangerous animal in Australia.", "The platypus is really a kind of bird, not a mammal."], "a": 0, "ev": [8], "h": ""}, {"k": "rc", "n": 18, "q": "Look at the headings, such as \"Duck-Like Features\" and \"Eggs Like a Reptile.\" How do they help the reader?", "o": ["They give the reader the meanings of hard words.", "They list the animals that hunt the platypus.", "They show the order in which a platypus grows up.", "They tell the reader which group of features each section explains."], "a": 3, "ev": [], "h": "What is each section about? Compare the heading with the paragraph under it."}, {"k": "rc", "n": 19, "q": "Which sentence BEST describes the mood or tone of the last section, \"A Well-Adapted Oddity\"?", "o": ["bored, because the platypus is just like other mammals", "amazed and admiring, because the strange features work so well", "worried and sad, because the platypus may disappear", "angry, because scientists made fun of the platypus"], "a": 1, "ev": [9], "h": ""}, {"k": "rc", "n": 20, "q": "What is the last idea the author shares in the text?", "o": ["The platypus might be the oddest-looking creature on Earth.", "Young platypuses must learn to swim and find food by themselves.", "The unlikely adaptations help the platypus find food, protect itself, and reproduce, which ensures its survival.", "Male platypuses use their spurs to compete for territory."], "a": 2, "ev": [8, 9], "h": ""}, {"k": "fet", "n": 1, "q": "If you do not know how to spell a long word, you can check a _____.", "o": ["spine", "sensor", "crisis", "dictionary"], "a": 3}], "fw": ["webbed"]}], "words": {"dictionary": {"pos": "n.", "d": "a book or website that lists words in ABC order and tells what they mean", "zh": "字典", "ex": "I found the meaning of \"burrow\" in the online dictionary in less than a minute."}, "unique": {"pos": "adj.", "d": "being the only one of its kind", "zh": "獨特的", "ex": "Your fingerprints are unique; no other person in the world has the same ones."}, "spine": {"pos": "n.", "d": "a sharp, stiff point on an animal's skin or a plant", "zh": "刺", "ex": "A porcupine raises every spine on its back when a fox comes too close."}, "monotreme": {"pos": "n.", "d": "a mammal that lays eggs", "zh": "單孔目動物", "ex": "Because it lays eggs but feeds its babies milk, the echidna is called a monotreme."}, "thrive": {"pos": "v.", "d": "to grow and live in a strong, healthy way", "zh": "茁壯成長", "ex": "Frogs thrive in wet, warm places with plenty of insects to eat."}, "sensor": {"pos": "n.", "d": "a part that notices heat, light, touch, or movement", "zh": "感應器", "ex": "The robot vacuum has a sensor that tells it when it is about to hit a wall."}, "exclusively": {"pos": "adv.", "d": "only, and nothing else", "zh": "專門地；僅僅", "ex": "Giant pandas eat almost exclusively bamboo, so they need large bamboo forests."}, "hollow": {"pos": "adj.", "d": "empty inside", "zh": "中空的", "ex": "We tapped the hollow log, and it made a deep drum sound."}, "armor": {"pos": "n.", "d": "a hard covering that protects the body", "zh": "盔甲", "ex": "A turtle's shell works like armor that keeps it safe from sharp teeth."}, "occupy": {"pos": "v.", "d": "to live in or fill a space", "zh": "佔據；居住", "ex": "Hermit crabs occupy empty shells that other sea animals have left behind."}, "flick": {"pos": "v.", "d": "to move with a quick, light movement", "zh": "輕彈；快速擺動", "ex": "The lizard began to flick its tongue in and out to taste the air."}, "capture": {"pos": "v.", "d": "to catch and hold", "zh": "捕捉", "ex": "The spider waited in its web to capture any fly that landed there."}, "flexible": {"pos": "adj.", "d": "able to bend easily without breaking", "zh": "有彈性的；可彎曲的", "ex": "A garden hose is flexible, so you can bend it around the corner of the house."}, "probe": {"pos": "v.", "d": "to search inside something with a long, thin object", "zh": "探查", "ex": "The kiwi bird uses its long beak to probe the soft ground for worms."}, "burrow": {"pos": "v.", "d": "to dig a hole or tunnel in the ground", "zh": "挖洞", "ex": "Moles burrow under the lawn and leave little piles of dirt behind.", "note": "In this article it is often a noun: a hole or tunnel an animal digs to live in (地洞)."}, "crisis": {"pos": "n.", "d": "a time of great danger or trouble", "zh": "危機", "ex": "The forest fire caused a crisis for the koalas, who could not run away fast enough."}, "characteristic": {"pos": "n.", "d": "a special quality or feature of something", "zh": "特徵", "ex": "One characteristic of every bird is that it has feathers."}, "vital": {"pos": "adj.", "d": "very important and necessary", "zh": "極重要的；不可或缺的", "ex": "Sleep is vital for children because it helps their bodies and brains grow."}, "incubate": {"pos": "v.", "d": "to keep eggs warm until they hatch", "zh": "孵化；孵蛋", "ex": "The farmer used a warm lamp to incubate the duck eggs in the barn."}, "webbed": {"pos": "adj.", "d": "having skin between the toes", "zh": "有蹼的", "ex": "Frogs have webbed back feet that push them quickly through the pond."}}, "noText": true};
+const KEY='platypus-casino-v1',$=i=>document.getElementById(i),N=D.stops.length;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(KEY+'-cfg',JSON.stringify(cfg))}catch(e){}};
+let cfg=load(KEY+'-cfg',{video:D.video,ends:null,plays:3,casino:true,free:false});
+if(!Array.isArray(cfg.ends)||cfg.ends.length!==N)cfg.ends=D.stops.map(s=>s.end);
+const fresh=()=>({cur:0,phase:'watch',qi:0,chips:0,res:{},done:0,left:3});
+let st=load(KEY,fresh());
+let player=null,ready=false,useVideo=location.protocol!=='file:',watching=false,lastT=0,speaking=false,readTok=0,review=0;
+
+/* ---- text with FET links ---- */
+const FORMS={sensors:'sensor',burrows:'burrow',burrowing:'burrow',characteristics:'characteristic',incubates:'incubate',incubation:'incubate',monotremes:'monotreme'};
+const dictUrl=w=>'https://dictionary.cambridge.org/search/direct/?datasetsearch=english-chinese-traditional&q='+encodeURIComponent(w);
+const fetA=(w,label)=>`<a class="fet" data-w="${w}" href="${dictUrl(w)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const mark=s=>esc(s).replace(/[A-Za-z]+/g,m=>{const l=m.toLowerCase(),w=D.words[l]?l:FORMS[l];return w?fetA(w,m):m});
+function drawText(){
+ const s=D.stops[st.cur];if(D.noText)return drawWords(s);let h='',open='';const close=()=>{if(open){h+='</p>';open=''}};
+ s.text.forEach(([k,,t],i)=>{const sp=`<span class="s" data-i="${i}">${mark(t)}</span> `;
+  if(k==='#'){close();h+=`<h3>${sp}</h3>`}
+  else{if(k==='p'){close();h+='<p>';open=1}else if(k==='*'){close();h+='<p class="cap">';open=1}h+=sp}});
+ close();$('text').innerHTML=h;
+ const here=[...new Set([...$('text').querySelectorAll('a.fet')].map(a=>a.dataset.w))];
+ $('wordbox').innerHTML=`<hr style="border:0;border-top:1px solid var(--line)"><p class="note">FET words in this part 本段 FET 單字: ${here.length?here.join(', '):'none in this part 本段沒有'}</p>
+ <details><summary class="note" style="cursor:pointer">All 20 FET words, Sets 11–12</summary><div class="words">${Object.keys(D.words).map(w=>fetA(w,w)).join('')}</div></details>`;
+}
+function drawWords(s){
+ const hd=s.text.find(x=>x[0]==='#');
+ $('text').innerHTML=`<h3>${esc(hd?hd[2]:'Part '+(st.cur+1))}</h3><p class="note">Follow the text in the video or in your My View book. 請看影片或課本上的課文。</p><h2>FET words you will hear 本段 FET 單字</h2>${s.fw.length?`<div class="words big">${s.fw.map(w=>fetA(w,w)).join('')}</div>`:'<p>No FET words in this part. 本段沒有。</p>'}`;
+ $('wordbox').innerHTML=`<hr style="border:0;border-top:1px solid var(--line)"><h2>All 20 FET words, Sets 11–12</h2><p class="note">Tap a word for its meaning, an example and its sound. 點單字看中文、例句和發音。</p><div class="words">${Object.keys(D.words).map(w=>fetA(w,w)).join('')}</div>`;
+}
+const setOn=i=>document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+
+/* ---- word card ---- */
+function voice(){const v=speechSynthesis.getVoices();return v.find(x=>/en-US/i.test(x.lang)&&/natural|google|samantha|aria|jenny/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))}
+function utter(t,rate=.88){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;return u}
+const say=t=>{if(!('speechSynthesis' in window))return;stopRead();speechSynthesis.cancel();speechSynthesis.speak(utter(t))};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.fet');
+ if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openWord(a);return}
+ if(!e.target.closest('#pop'))$('pop').hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('pop').hidden=true});
+function openWord(a){
+ if(watching&&ready&&player)player.pauseVideo();
+ const w=a.dataset.w,o=D.words[w],p=$('pop');
+ p.innerHTML=`<div class="w">${w} <small>${o.pos}</small> ${o.zh}</div><p>${esc(o.d)}</p><p><i>${esc(o.ex)}</i></p>${o.note?`<p class="note">${esc(o.note)}</p>`:''}
+ <div class="row"><button class="btn" id="pw">Listen 聽</button><a href="${dictUrl(w)}" target="_blank" rel="noopener">Cambridge Dictionary</a></div>`;
+ p.hidden=false;const r=a.getBoundingClientRect(),b=p.getBoundingClientRect();
+ p.style.left=Math.max(12,Math.min(r.left,innerWidth-b.width-12))+'px';
+ p.style.top=Math.max(12,r.bottom+8+b.height>innerHeight?r.top-b.height-8:r.bottom+8)+'px';
+ $('pw').onclick=()=>say(w+'. '+o.ex);
+}
+
+/* ---- video ---- */
+const startOf=i=>i?cfg.ends[i-1]+.1:D.start;
+function noVideo(msg){useVideo=false;ready=false;try{player&&player.destroy()}catch(e){}player=null;
+ $('vid').innerHTML=`<div class="off"><p>${D.noText?'The video cannot play here 影片無法在這裡播放':'Read-aloud mode 電腦語音朗讀'}</p><a style="color:#ffd98a" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(cfg.video)}">Open the video on YouTube</a></div>`;
+ if(D.noText)msg=msg.replace(/，(所以現在改用|已改用)電腦語音朗讀/,'');$('warn').textContent=msg;$('warn').hidden=!msg;draw()}
+function initVideo(){
+ if(!useVideo)return noVideo('YouTube 影片不能在「直接雙擊開啟」的檔案裡播放，所以現在改用電腦語音朗讀。放到網站網址後，影片就會出現並自動暫停。');
+ $('vid').innerHTML='<div id="yt"></div>';
+ const mk=()=>{player=new YT.Player('yt',{videoId:cfg.video,playerVars:{rel:0,fs:0,playsinline:1,modestbranding:1,start:Math.floor(startOf(st.cur)),origin:location.origin},
+  events:{onReady:()=>{ready=true;clearTimeout(to);draw()},onError:e=>noVideo('YouTube 無法播放這支影片（代碼 '+e.data+'），已改用電腦語音朗讀。')}})};
+ const to=setTimeout(()=>{if(!ready)noVideo('YouTube 沒有回應（學校網路可能擋住），已改用電腦語音朗讀。')},15000);
+ if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);noVideo('連不到 YouTube，已改用電腦語音朗讀。')};document.head.append(s)}
+}
+setInterval(()=>{
+ if(!ready||!player||!player.getCurrentTime)return;
+ const t=player.getCurrentTime(),playing=player.getPlayerState()===1;
+ if(!watching){if(playing&&st.phase!=='watch'){if(t>=review){review=0;player.pauseVideo()}}else if(playing&&st.phase==='watch')watching=true;return}
+ const end=cfg.ends[st.cur];
+ if(playing&&t>end+2.5&&lastT<end-12){player.seekTo(Math.max(lastT,startOf(st.cur)),true);return}   // no skipping ahead
+ if(playing&&t<startOf(st.cur)-1.5){player.seekTo(startOf(st.cur),true);return}
+ if(t>=end||player.getPlayerState()===0){player.pauseVideo();return finishWatch()}
+ lastT=t;
+ let on=-1;D.stops[st.cur].text.forEach((x,i)=>{if(t>=x[1]-.15)on=i});setOn(on);
+},120);
+function replay(q){const T=D.stops[st.cur].text,ev=q.ev||[],a=ev.length?T[ev[0]][1]:startOf(st.cur),l=ev.length?ev[ev.length-1]+1:T.length;
+ review=Math.min(l<T.length?T[l][1]-.1:cfg.ends[st.cur],cfg.ends[st.cur]);player.seekTo(Math.max(0,a-.3),true);player.playVideo()}
+function play(){
+ if(useVideo&&ready){watching=true;lastT=0;const t=player.getCurrentTime(),a=startOf(st.cur);if(t<a-.5||t>=cfg.ends[st.cur]-.3)player.seekTo(a,true);player.playVideo()}
+ else read();
+}
+/* read-aloud fallback: one sentence at a time */
+function stopRead(){readTok++;speaking=false}
+function read(){
+ if(!('speechSynthesis' in window))return finishWatch();
+ stopRead();speechSynthesis.cancel();const tok=readTok,T=D.stops[st.cur].text;speaking=true;drawPanel();let i=0;
+ const next=()=>{if(tok!==readTok)return;if(i>=T.length){speaking=false;setOn(-1);if(st.phase==='watch')finishWatch();return}
+  setOn(i);const u=utter(T[i][2]);u.onend=()=>{i++;next()};u.onerror=()=>{if(tok===readTok){stopRead();drawPanel()}};speechSynthesis.speak(u)};next();
+}
+function finishWatch(){watching=false;setOn(-1);if(st.phase!=='watch')return;st.phase='quiz';st.qi=0;save();draw();$('panel').scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+/* ---- panel ---- */
+function draw(){
+ $('chips').textContent=st.chips+' chips';
+ $('track').innerHTML=D.stops.map((s,i)=>`<button data-go="${i}" class="${i===st.cur&&st.phase!=='end'?'now':i<st.done?'done':''}" ${i<=st.done||cfg.free?'':'disabled'} aria-label="Part ${i+1}">${i+1}</button>`).join('');
+ drawPanel();
+}
+$('track').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.go)};
+function go(i){review=0;stopRead();if('speechSynthesis' in window)speechSynthesis.cancel();watching=false;if(ready)player.pauseVideo();st.cur=i;st.phase='watch';st.qi=0;save();drawText();draw()}
+function drawPanel(){
+ const P=$('panel'),s=D.stops[st.cur];P.className='card';
+ if(st.phase==='watch'){
+  P.innerHTML=`<h2>Part ${st.cur+1} of ${N}</h2><p>${useVideo?'Watch and listen. The video stops by itself, then you answer the questions.':D.noText?'The video cannot play here. Open it on YouTube, watch this part, then answer the questions.':'Listen and follow the text. Then you answer the questions.'}</p>
+  <div class="row"><button class="btn" id="go" ${useVideo&&!ready?'disabled':''}>${useVideo?(ready?'Play this part 播放本段':'Loading video…'):speaking?'Start again 重新朗讀':'Read this part to me 朗讀本段'}</button><button class="btn alt" id="skip">Go to the questions 直接答題</button></div>`;
+  if(D.noText&&!useVideo)$('go').remove();else $('go').onclick=play;$('skip').onclick=()=>{stopRead();if('speechSynthesis' in window)speechSynthesis.cancel();if(ready)player.pauseVideo();finishWatch()};
+ }else if(st.phase==='quiz')drawQ();
+ else if(st.phase==='casino')drawCasino();
+ else drawEnd();
+}
+function drawQ(){
+ const s=D.stops[st.cur],q=s.qs[st.qi],P=$('panel');if(!q)return afterQuiz();
+ let tries=0;const id=q.k+q.n;
+ P.innerHTML=`<p class="note">Part ${st.cur+1} · Question ${st.qi+1} of ${s.qs.length} · ${q.k==='rc'?'Reading 閱讀理解':'FET word 單字例句'}</p>
+ <p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+ <div id="fb"></div><div class="row" style="margin-top:14px"><button class="btn" id="nx" hidden>Next 下一題</button>${q.k==='rc'&&(ready||!D.noText)?`<button class="btn alt" id="again">${ready?'Watch again 再看一次':'Listen again 再聽一次'}</button>`:''}</div>`;
+ const B=[...P.querySelectorAll('.opts button')],clear=()=>document.querySelectorAll('.s.ev').forEach(e=>e.classList.remove('ev'));
+ clear();
+ if($('again'))$('again').onclick=()=>{ if(ready)return replay(q); if('speechSynthesis' in window){stopRead();read()} const b=$('again'); if(b)b.textContent='Reading aloud… 朗讀中'};
+ const finish=(ok,msg)=>{B.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('good')});$('fb').innerHTML=`<p class="fb ${ok?'good':'bad'}">${msg}</p>`;
+  if(q.k==='rc')mk();$('nx').hidden=false;$('nx').focus();$('chips').textContent=st.chips+' chips';save()};
+ const mk=()=>(q.ev||[]).forEach(i=>document.querySelector(`.s[data-i="${i}"]`)?.classList.add('ev'));
+ P.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i,ok=i===q.a,seen=id in st.res;tries++;
+  if(ok){let n=0;if(tries===1){n=seen?0:100;if(!seen)st.res[id]=1}else if(st.res[id]==='try'){n=50;st.res[id]=0}
+   st.chips+=n;finish(true,n?`Correct! +${n} chips`:'Correct!')}
+  else if(tries===1){b.classList.add('bad');b.disabled=true;if(!seen)st.res[id]='try';
+   let h=q.h||'';if(q.k==='rc'){mk();if(q.ev.length)h=(h?h+' ':'')+(D.noText?'Watch again to find the answer.':'The green sentence in the text can help you.')}else{const w=q.o[i],o=D.words[w];h=o?`“${w}” means: ${esc(o.d)} (${o.zh}).`:'Read the sentence again.'}
+   $('fb').innerHTML=`<p class="fb bad">Not yet. ${h} Try once more for 50 chips.</p>`}
+  else{b.classList.add('bad');if(st.res[id]==='try')st.res[id]=0;const o=q.k==='fet'&&D.words[q.o[q.a]];
+   finish(false,`The answer is ${'ABCD'[q.a]}.${o?` “${q.o[q.a]}”: ${esc(o.d)} (${o.zh}).`:''}`)}
+ };
+ $('nx').onclick=()=>{review=0;if(ready)player.pauseVideo();stopRead();if('speechSynthesis' in window)speechSynthesis.cancel();setOn(-1);clear();st.qi++;save();st.qi<s.qs.length?drawQ():afterQuiz()};
+}
+function afterQuiz(){
+ const first=st.cur>=st.done;st.done=Math.max(st.done,st.cur+1);
+ if(cfg.casino&&first){st.phase='casino';st.left=cfg.plays}else return nextPart();
+ save();draw();
+}
+function nextPart(){if(st.cur+1<N)go(st.cur+1);else{st.phase='end';save();draw()}}
+
+/* ---- casino: play chips only ---- */
+let game='slots',bet=50,busy=false,hl=0,msg='',rot=0,reels=[0,1,3];
+const SY=['🦆','🦦','🦫','🥚','🐍'],WH=[0,1,2,0,3,1,0,5],rnd=n=>Math.floor(Math.random()*n),face=n=>({1:'A',11:'J',12:'Q',13:'K'}[n]||n);
+function drawCasino(){
+ const P=$('panel');P.className='card casino';const max=st.chips;if(bet>max)bet=[100,50,10].find(x=>x<=max)||0;if(!bet&&max>=10)bet=10;if(!hl)hl=2+rnd(11);
+ const can=st.left>0&&bet>0&&!busy;
+ P.innerHTML=`<h2>Platypus Casino</h2><p class="note">Turns left: <b id="tl">${st.left}</b>. These are play chips only, not real money. 遊戲籌碼，不是真錢。</p>
+ <div class="tabs">${[['slots','Slots'],['wheel','Lucky wheel'],['cards','High or low']].map(([k,n])=>`<button data-g="${k}" class="${game===k?'sel':''}" ${busy?'disabled':''}>${n}</button>`).join('')}</div>
+ <div class="stage" id="stage"></div><p class="say" id="say">${msg}</p>
+ <div class="bets row"><span>Bet</span>${[10,50,100].map(b=>`<button data-b="${b}" class="${bet===b?'sel':''}" ${b>max||busy?'disabled':''}>${b}</button>`).join('')}</div>
+ <div class="row" style="margin-top:12px" id="act"></div>`;
+ const S=$('stage'),A=$('act');
+ if(game==='slots'){S.innerHTML=`<div><div class="reels">${reels.map(i=>`<span>${SY[i]}</span>`).join('')}</div><p class="note" style="margin-top:10px">2 the same: ×2 · 3 the same: ×5 · 3 eggs: ×10</p></div>`;A.innerHTML='<button class="btn" id="spin">Spin</button>'}
+ if(game==='wheel'){S.innerHTML=`<div class="wheel"><svg style="transform:rotate(${rot}deg)" viewBox="-100 -100 200 200" aria-label="Prize wheel">${WH.map((m,i)=>{const a=(i*45-112.5)*Math.PI/180,b=a+Math.PI/4,c=(a+b)/2;return`<path d="M0 0L${95*Math.cos(a)} ${95*Math.sin(a)}A95 95 0 0 1 ${95*Math.cos(b)} ${95*Math.sin(b)}Z" fill="${['#f4efe1','#e3b04b','#9fd3b7','#f4efe1','#e98d6b','#e3b04b','#f4efe1','#8fc4e8'][i]}" stroke="#0e3f30"/><text x="${66*Math.cos(c)}" y="${66*Math.sin(c)+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2b2a">×${m}</text>`}).join('')}</svg></div>`;A.innerHTML='<button class="btn" id="spin">Turn the wheel</button>'}
+ if(game==='cards'){S.innerHTML=`<div><div class="cards"><div>${face(hl)}</div><div class="back" id="c2"></div></div><p class="note" style="margin-top:10px">A is 1, K is 13. Right guess: ×2. Same card: bet back.</p></div>`;A.innerHTML='<button class="btn" data-h="1">Higher</button><button class="btn" data-h="-1">Lower</button>'}
+ A.querySelectorAll('button').forEach(b=>b.disabled=!can);
+ A.insertAdjacentHTML('beforeend',`<button class="btn alt" id="leave" ${busy?'disabled':''}>${st.cur+1<N?'Next part 下一段':'See my results 看成績'}</button>`);
+ $('leave').onclick=()=>{msg='';hl=0;nextPart()};
+ P.querySelector('.tabs').onclick=e=>{const g=e.target.dataset.g;if(g&&!busy){game=g;msg='';drawCasino()}};
+ P.querySelector('.bets').onclick=e=>{const b=+e.target.dataset.b;if(b&&!busy){bet=b;drawCasino()}};
+ A.onclick=e=>{const b=e.target.closest('button');if(!b||b.id==='leave'||b.disabled||busy)return;busy=true;const stake=bet;st.chips-=stake;st.left--;$('tl').textContent=st.left;$('chips').textContent=st.chips+' chips';P.querySelectorAll('button').forEach(x=>x.disabled=true);$('say').textContent='';
+  const pay=(m,t)=>{const w=stake*m;st.chips+=w;msg=t+' '+(m>1?`You win ${w} chips!`:m===1?'You get your bet back.':'No chips this time.');};
+  const end=()=>{save();$('say').textContent=msg;$('chips').textContent=st.chips+' chips';setTimeout(()=>{busy=false;if(game==='cards')hl=0;if(st.phase==='casino')drawCasino()},1500)};
+  if(game==='slots'){const r=[rnd(5),rnd(5),rnd(5)],el=[...S.querySelectorAll('.reels span')];reels=r;const c=new Set(r).size;pay(c===1?(r[0]===3?10:5):c===2?2:0,r.map(i=>SY[i]).join(' '));let n=0;const iv=setInterval(()=>{n++;el.forEach((x,i)=>x.textContent=SY[n>8+i*5?r[i]:rnd(5)]);if(n>19){clearInterval(iv);end()}},80)}
+  if(game==='wheel'){const k=rnd(8);pay(WH[k],'×'+WH[k]+'.');const w=S.querySelector('svg');w.getBoundingClientRect();rot=-k*45;w.style.transform=`rotate(${1440+rot}deg)`;setTimeout(end,2500)}
+  if(game==='cards'){const n=1+rnd(13),d=Math.sign(n-hl);pay(d===0?1:d===+b.dataset.h?2:0,`It is ${face(n)}.`);setTimeout(()=>{const c=$('c2');c.className='';c.textContent=face(n);end()},500)}
+ };
+}
+function drawEnd(){
+ const all=D.stops.flatMap((s,i)=>s.qs.map(q=>({...q,part:i+1}))),c=k=>all.filter(q=>q.k===k&&st.res[q.k+q.n]===1).length,miss=all.filter(q=>st.res[q.k+q.n]!==1);
+ $('panel').innerHTML=`<h2>Finished! 完成</h2><table><tr><th>Reading comprehension</th><td>${c('rc')} / 20</td></tr><tr><th>FET words</th><td>${c('fet')} / 20</td></tr><tr><th>Casino chips</th><td>${st.chips}</td></tr></table>
+ <p class="note">The scores count first tries only. Chips do not change the scores.</p>
+ ${miss.length?`<h2 style="margin-top:16px">Review these 複習</h2><ol>${miss.map(q=>`<li>Part ${q.part}: ${esc(q.q)}<br><b>${esc(q.o[q.a])}</b></li>`).join('')}</ol>`:''}
+ <div class="row"><button class="btn" id="pr">Print 列印</button><button class="btn alt" id="re">Play again 重玩</button></div>`;
+ $('pr').onclick=()=>print();$('re').onclick=reset;
+}
+function reset(){st=fresh();msg='';go(0)}
+
+/* ---- settings ---- */
+function drawSettings(){
+ $('settings').innerHTML=`<label class="vidlab" style="margin-top:12px">YouTube video ID or link<input id="sv" value="${esc(cfg.video)}"></label>
+ <p class="note" style="margin-top:12px">Pause times in seconds 每段暫停秒數</p><div class="set">${cfg.ends.map((e,i)=>`<label>Part ${i+1}<input type="number" step="0.1" min="0" data-e="${i}" value="${e}"></label>`).join('')}</div>
+ <div class="set"><label>Turns per part<select id="sp">${[1,2,3,5].map(n=>`<option ${n===cfg.plays?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Casino<select id="sc"><option value="1">On</option><option value="" ${cfg.casino?'':'selected'}>Off</option></select></label>
+ <label>Open all parts<select id="sf"><option value="">No</option><option value="1" ${cfg.free?'selected':''}>Yes</option></select></label></div>
+ <p id="serr" class="note" role="status"></p><div class="row"><button class="btn" id="ss">Save 儲存</button><button class="btn alt" id="sd">Default times 預設</button><button class="btn alt" id="sr">New student 重新開始</button></div>`;
+ $('ss').onclick=()=>{const v=$('sv').value.trim(),m=v.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)||v.match(/^([\w-]{11})$/),e=[...document.querySelectorAll('[data-e]')].map(x=>+x.value);
+  if(!m)return $('serr').textContent='This is not a YouTube link. 不是 YouTube 連結。';
+  if(e.some((x,i)=>!(x>(i?e[i-1]:D.start))))return $('serr').textContent='Each time must be later than the one before. 每段時間要比前一段晚。';
+  const ch=m[1]!==cfg.video;Object.assign(cfg,{video:m[1],ends:e,plays:+$('sp').value,casino:!!$('sc').value,free:!!$('sf').value});save();if(ch)return location.reload();draw();$('serr').textContent='Saved on this device. 已儲存在這台裝置。'};
+ $('sd').onclick=()=>{cfg.ends=D.stops.map(s=>s.end);const ch=cfg.video!==D.video;cfg.video=D.video;save();ch?location.reload():drawSettings()};
+ $('sr').onclick=reset;
+}
+drawText();draw();drawSettings();initVideo();
+</script>
+</body>
+</html>
