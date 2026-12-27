@@ -112,7 +112,7 @@ let cfg=load(KEY+'-cfg',{video:D.video,ends:null,plays:3,casino:true,free:false}
 if(!Array.isArray(cfg.ends)||cfg.ends.length!==N)cfg.ends=D.stops.map(s=>s.end);
 const fresh=()=>({cur:0,phase:'watch',qi:0,chips:0,res:{},done:0,left:3});
 let st=load(KEY,fresh());
-let player=null,ready=false,useVideo=location.protocol!=='file:',watching=false,lastT=0,speaking=false,readTok=0,review=0;
+let player=null,ready=false,useVideo=location.protocol!=='file:',watching=false,lastT=0,speaking=false,readTok=0,review=0,settled=true,since=0;
 
 /* ---- text with FET links ---- */
 const FORMS={sensors:'sensor',burrows:'burrow',burrowing:'burrow',characteristics:'characteristic',incubates:'incubate',incubation:'incubate',monotremes:'monotreme'};
@@ -173,8 +173,10 @@ function initVideo(){
 setInterval(()=>{
  if(!ready||!player||!player.getCurrentTime)return;
  const t=player.getCurrentTime(),playing=player.getPlayerState()===1;
- if(!watching){if(playing&&st.phase!=='watch'){if(t>=review){review=0;player.pauseVideo()}}else if(playing&&st.phase==='watch')watching=true;return}
+ if(!watching){if(playing&&st.phase!=='watch'){if(!settled&&t<review-.2)settled=true;if((settled||Date.now()-since>4000)&&t>=review){review=0;player.pauseVideo()}}else if(playing&&st.phase==='watch'){watching=true;lastT=0;settled=false;since=Date.now()}return}
  const end=cfg.ends[st.cur];
+ // right after a jump the player can still report the old time: wait until it is inside this part
+ if(!settled){if(t>=startOf(st.cur)-1.5&&t<end-.3)settled=true;else{if(Date.now()-since>4000){since=Date.now();player.seekTo(startOf(st.cur),true)}return}}
  if(playing&&t>end+2.5&&lastT<end-12){player.seekTo(Math.max(lastT,startOf(st.cur)),true);return}   // no skipping ahead
  if(playing&&t<startOf(st.cur)-1.5){player.seekTo(startOf(st.cur),true);return}
  if(t>=end||player.getPlayerState()===0){player.pauseVideo();return finishWatch()}
@@ -182,9 +184,9 @@ setInterval(()=>{
  let on=-1;D.stops[st.cur].text.forEach((x,i)=>{if(t>=x[1]-.15)on=i});setOn(on);
 },120);
 function replay(q){const T=D.stops[st.cur].text,ev=q.ev||[],a=ev.length?T[ev[0]][1]:startOf(st.cur),l=ev.length?ev[ev.length-1]+1:T.length;
- review=Math.min(l<T.length?T[l][1]-.1:cfg.ends[st.cur],cfg.ends[st.cur]);player.seekTo(Math.max(0,a-.3),true);player.playVideo()}
+ review=Math.min(l<T.length?T[l][1]-.1:cfg.ends[st.cur],cfg.ends[st.cur]);settled=false;since=Date.now();player.seekTo(Math.max(0,a-.3),true);player.playVideo()}
 function play(){
- if(useVideo&&ready){watching=true;lastT=0;const t=player.getCurrentTime(),a=startOf(st.cur);if(t<a-.5||t>=cfg.ends[st.cur]-.3)player.seekTo(a,true);player.playVideo()}
+ if(useVideo&&ready){watching=true;lastT=0;settled=false;since=Date.now();const t=player.getCurrentTime(),a=startOf(st.cur);if(t<a-.5||t>=cfg.ends[st.cur]-.3)player.seekTo(a,true);player.playVideo()}
  else read();
 }
 /* read-aloud fallback: one sentence at a time */
