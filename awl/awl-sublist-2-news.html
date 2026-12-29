@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AWL Sublist 2｜News Fill-in-the-Blanks</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:16px/1.65 Arial,"Microsoft JhengHei",sans-serif}button{touch-action:manipulation}.top{background:#172554;color:white;padding:13px max(16px,calc((100% - 860px)/2));display:flex;justify-content:space-between;gap:12px}.top a{color:white}.wrap{max-width:860px;margin:auto;padding:18px 14px}.card{background:white;border:1px solid #dbe3ee;border-radius:14px;padding:18px;margin-bottom:14px}.hero{border-top:5px solid #d59b2d}h1,h2{color:#172554;margin:0 0 8px;line-height:1.3}h1{font-size:26px}h2{font-size:21px}.muted{color:#64748b}.small{font-size:14px}
+input[type=text]{font:inherit;padding:10px 12px;border:1px solid #94a3b8;border-radius:9px;width:100%;max-width:340px}.err{color:#9f2f27;font-weight:700}
+.pick{display:grid;gap:10px;margin-top:14px}.pick button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;padding:13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;cursor:pointer}.pick button:hover{border-color:#2563eb;background:#eff6ff}.pick .ic{font-size:24px}.pick b{display:block;color:#172554}.pick .best{margin-left:auto;white-space:nowrap;font-weight:700;color:#17613b}
+.passage{font-size:18px;line-height:2.15}.passage p{margin:0 0 14px}
+.blank{display:inline-block;min-width:112px;font:inherit;line-height:1.4;font-weight:700;color:#172554;padding:3px 9px;margin:0 2px;border:0;border-bottom:2px solid #64748b;border-radius:7px 7px 0 0;background:#f1f5f9;cursor:pointer;text-align:center}.blank .no{color:#64748b;font-size:13px;font-weight:400;margin-right:4px}.blank.on{background:#fff3cd;border-bottom-color:#c58d24;box-shadow:0 0 0 2px #c58d24}.blank.ok{background:#e9f7ef;color:#17613b;border-color:#21845b}.blank.no-ok{background:#fff0ef;color:#9f2f27;border-color:#c2413b}.blank:disabled{cursor:default}.fix{color:#17613b;font-weight:700}
+.bank{position:sticky;bottom:0;z-index:5;background:#fff;border:1px solid #cbd5e1;border-radius:14px 14px 0 0;padding:11px 12px calc(11px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(23,37,84,.13)}.words{display:flex;flex-wrap:wrap;gap:7px;max-height:32vh;overflow:auto}.w{font:inherit;font-weight:700;padding:8px 12px;border:1px solid #94a3b8;border-radius:9px;background:#eaf1fb;color:#172554;cursor:pointer}.w small{display:block;font-weight:400;color:#6b4b12;line-height:1.3}.w.used{opacity:.42;text-decoration:line-through}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.btn{background:#172554;color:white;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}.btn.gold{background:#d59b2d;color:#1f2937}.btn.line{background:#fff;color:#172554;border:1px solid #94a3b8}
+.score{font-size:34px;font-weight:800;color:#172554}.fb{padding:10px 12px;border-radius:9px;margin:10px 0}.good{background:#e9f7ef;color:#17613b}.bad{background:#fff0ef;color:#9f2f27}.info{background:#eff6ff;color:#1e3a8a}.keyrow{padding:9px 0;border-top:1px solid #e2e8f0}.hidden{display:none!important}
+@media(max-width:520px){.passage{font-size:17px}.w{padding:7px 9px;font-size:15px}.words{max-height:28vh}.blank{min-width:92px}}
+</style></head><body><header class="top"><b>AWL · Sublist 2</b><a href="../dashboard.html#vocab-awl">← Dashboard</a></header><main class="wrap">
+<section id="setup"><div class="card hero"><h1>Sublist 2｜News Fill-in-the-Blanks 時事短文填空</h1><p>用 Sublist 2 的困難單字完成新聞短文。先點空格，再點下方的單字，不必打字。</p><p class="muted small">4 篇短文＋1 組句子｜共 65 格｜每個字用一次｜每篇完成後成績自動寫入試算表</p></div>
+<div class="card"><label for="name"><b>姓名 Name</b></label><br><input type="text" id="name" autocomplete="name"><div id="nameErr" class="err hidden" role="alert">請先輸入姓名 Please enter your name first.</div><div id="pick" class="pick"></div></div>
+<div class="card small"><b>新聞來源 Sources</b>（查證日期 <span id="checked"></span>；古巴情勢與梁傑財案仍在發展中）<div id="sources" class="muted"></div></div></section>
+<section id="play" class="hidden"><div class="card"><h2 id="title"></h2><div id="result" class="hidden" aria-live="polite"></div><div id="passage" class="passage"></div></div>
+<div id="bank" class="bank"><div id="words" class="words"></div><div class="row"><button class="btn gold" id="check">對答案 Check</button><button class="btn line" id="clear">清除這格</button><label class="small"><input type="checkbox" id="hint"> 顯示中文提示</label><span id="left" class="muted small"></span></div><div id="warn" class="err small hidden" role="alert"></div></div>
+<div id="key" class="card hidden"></div><div class="row"><button class="btn line" id="back">← 選其他短文</button></div></section>
+</main>
+<script src="awl-sublist-2-news-data.js?v=20261229-1"></script><script src="../mistake-kit.js?v=20261106-3"></script>
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwiWtLGgnt5VYftXgQRwWY0wZrT9CcFYJcFJaGNbMttBbUydyeHonbJCYkN3Y1UOU-4/exec",QKEY="awlQuizResultQueueV1",PKEY="jenniferQuizStudentProfileV1",BKEY="awlSublist2NewsBestV1";
+const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const plain=a=>a.replace(/ \([vn]\.\)$/,"");
+let cur=null,blanks=[],fill={},sel=null,done=false,sent=false,warned=false,student="";
+/* Same iPad-safe sending and offline queue as the other AWL quizzes */
+function send(p){const body=JSON.stringify(p);try{if(navigator.sendBeacon&&navigator.sendBeacon(SCRIPT_URL,new Blob([body],{type:"text/plain;charset=utf-8"})))return Promise.resolve(true)}catch(e){}return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",cache:"no-store",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}).then(()=>true)}
+function queue(p){const q=load(QKEY,[]);q.push(p);save(QKEY,q.slice(-50))}
+async function flush(){const q=load(QKEY,[]);if(!q.length||!navigator.onLine)return;const left=[];for(const p of q){try{await send(p)}catch(e){left.push(p)}}save(QKEY,left)}
+addEventListener("online",flush);setTimeout(flush,1500);
+function menu(){const best=load(BKEY,{});$("pick").replaceChildren(...PASSAGES.map(p=>{const b=el("button"),t=el("span");b.type="button";t.append(el("b","",p.title),el("span","muted small",p.zh+"｜"+p.items+" 格"));b.append(el("span","ic",p.icon),t);if(best[p.id]!=null)b.append(el("span","best","最佳 "+best[p.id]+"%"));b.onclick=()=>open_(p);return b}))}
+function open_(p){student=$("name").value.trim();$("nameErr").classList.toggle("hidden",!!student);if(!student){$("name").focus();return}
+const prof=load(PKEY,{});prof.studentName=student;save(PKEY,prof);cur=p;sent=false;begin();$("setup").classList.add("hidden");$("play").classList.remove("hidden");scrollTo(0,0)}
+function begin(){blanks=cur.paras.flat().filter(x=>typeof x==="object");fill={};sel=blanks[0].n;done=false;warned=false;MistakeKit.clear();$("title").textContent=cur.title;$("result").classList.add("hidden");$("key").classList.add("hidden");$("bank").classList.remove("hidden");$("warn").classList.add("hidden");draw()}
+function draw(){$("passage").replaceChildren(...cur.paras.map(par=>{const p=el("p");par.forEach(x=>{if(typeof x==="string"){p.append(x);return}
+const b=el("button","blank");b.type="button";b.dataset.n=x.n;b.append(el("span","no","("+x.n+")"),fill[x.n]?plain(fill[x.n]):"\u00a0");b.setAttribute("aria-label","第 "+x.n+" 格 "+(fill[x.n]||"未填"));
+if(done){b.disabled=true;const ok=fill[x.n]===x.a;b.classList.add(ok?"ok":"no-ok");p.append(b);if(!ok)p.append(el("span","fix"," → "+plain(x.a)+" "))}else{if(sel===x.n)b.classList.add("on");b.onclick=()=>{sel=x.n;draw()};p.append(b)}});return p}));
+if(done)return;const used=new Set(Object.values(fill)),hint=$("hint").checked;
+$("words").replaceChildren(...[...blanks].sort((a,b)=>a.a.toLowerCase()<b.a.toLowerCase()?-1:1).map(x=>{const b=el("button","w"+(used.has(x.a)?" used":""),x.a);b.type="button";if(hint)b.append(el("small","",x.zh));b.onclick=()=>put(x.a);return b}));
+$("left").textContent="已填 "+Object.keys(fill).length+" / "+blanks.length}
+function put(w){if(sel==null)return;for(const k in fill)if(fill[k]===w)delete fill[k];fill[sel]=w;const i=blanks.findIndex(b=>b.n===sel),next=[...blanks.slice(i+1),...blanks.slice(0,i)].find(b=>!fill[b.n]);if(next)sel=next.n;warned=false;$("warn").classList.add("hidden");draw();
+const on=document.querySelector(".blank.on");if(on){const r=on.getBoundingClientRect(),floor=$("bank").getBoundingClientRect().top;if(r.bottom>floor-10||r.top<10)scrollBy({top:r.top-innerHeight*.3,behavior:"smooth"})}}
+function check(){const empty=blanks.filter(b=>!fill[b.n]).length;if(empty&&!warned){warned=true;$("warn").textContent="還有 "+empty+" 格沒填。再按一次「對答案」就直接交卷。";$("warn").classList.remove("hidden");return}
+done=true;const wrong=blanks.filter(b=>fill[b.n]!==b.a),right=blanks.length-wrong.length,pct=Math.round(right/blanks.length*100);
+wrong.forEach(b=>{const par=cur.paras.find(p=>p.includes(b));MistakeKit.add({key:"news-"+b.n,no:String(b.n),category:cur.zh,question:sentence(par,b),options:[],yourAnswer:fill[b.n]?plain(fill[b.n]):"（未填）",correctAnswer:plain(b.a),explanation:b.zh+"\n"+b.clue})});
+const best=load(BKEY,{});best[cur.id]=Math.max(best[cur.id]||0,pct);save(BKEY,best);
+const R=$("result"),row=el("div","row"),st=el("div","fb info");R.replaceChildren(el("div","score",right+" / "+blanks.length+"（"+pct+"%）"),st,row);R.classList.remove("hidden");
+const again=el("button","btn gold","再做一次");again.onclick=()=>{begin();scrollTo(0,0)};row.append(again);
+if(wrong.length){const d=el("button","btn line","下載錯題 DOCX");d.onclick=()=>MistakeKit.download();row.append(d)}
+$("key").replaceChildren(el("h2","",wrong.length?"錯題解析":"全部答對！單字整理"),...(wrong.length?wrong:blanks).map(b=>{const r=el("div","keyrow");r.append(el("b","","("+b.n+") "+b.a),"　"+b.zh,el("div","muted small",b.clue));return r}));$("key").classList.remove("hidden");$("bank").classList.add("hidden");draw();scrollTo(0,0);
+if(sent){st.textContent="按「再做一次」的成績不會送出。";return}sent=true;
+const p={timestamp:new Date().toISOString(),studentName:student,subunitName:"AWL Sublist 2 News "+(cur.list?"Part ":"Passage ")+cur.id,scorePercent:pct,wrongWords:[...new Set(wrong.map(b=>b.a))],lookedUpWords:[]};
+if(!navigator.onLine){queue(p);st.textContent="目前沒有網路，成績已暫存，連上網路後會自動送出。";return}
+st.textContent="成績送出中…";send(p).then(()=>{st.className="fb good";st.textContent="成績已送出！"},()=>{queue(p);st.className="fb bad";st.textContent="送出失敗，成績已暫存，下次開啟時會自動重送。"})}
+function sentence(par,b){let s="";par.forEach(x=>{s+=typeof x==="string"?x:x===b?"\u0001":plain(x.a)});return(s.replace(/U\.S\./g,"U\u0002S\u0002").match(/[^.!?]*\u0001[^.!?]*[.!?”]*/)||[s])[0].replace(/\u0002/g,".").replace("\u0001","________").trim()}
+$("check").onclick=check;$("clear").onclick=()=>{delete fill[sel];draw()};$("hint").onchange=draw;$("back").onclick=()=>{$("play").classList.add("hidden");$("setup").classList.remove("hidden");menu();scrollTo(0,0)};
+MistakeKit.init({title:"AWL Sublist 2 News Fill-in-the-Blanks",bar:false});
+$("name").value=load(PKEY,{}).studentName||"";$("checked").textContent=NEWS_CHECKED;
+SOURCES.forEach(([t,l])=>{const d=el("div","",t+"： ");l.forEach(([n,u],i)=>{const a=el("a","",n);a.href=u;a.target="_blank";a.rel="noopener";d.append(i?"、":"",a)});$("sources").append(d)});menu();
+</script></body></html>
