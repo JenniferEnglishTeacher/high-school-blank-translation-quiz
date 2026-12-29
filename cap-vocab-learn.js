@@ -42,7 +42,7 @@
         +(recOn?'<button class="rec" data-i="'+i+'" type="button">🎙️ 錄音</button>':'')+'</div><div id="rec'+i+'" class="recbox"></div></div>'});
     $('#ltable').innerHTML=h||'<p class="note">找不到符合的詞彙。</p>';$('#lcount').textContent='共 '+n+' 筆'}
   $('#ltable').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,r=D[i];
-    if(b.classList.contains('say'))say(b.dataset.k==='t'?cleanTerm(r.t):full(r),b);else if(b.classList.contains('rec'))record(i,b)});
+    if(b.classList.contains('say'))say(b.dataset.k==='t'?(r.y||cleanTerm(r.t)):full(r),b);else if(b.classList.contains('rec'))record(i,b)});
   $('#q').addEventListener('input',render);
   $('#showZh').addEventListener('change',e=>learn.classList.toggle('nozh',!e.target.checked));
   $('#showAns').addEventListener('change',e=>{showAns=e.target.checked;render()});
