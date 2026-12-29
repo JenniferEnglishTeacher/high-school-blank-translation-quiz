@@ -1,5 +1,6 @@
 // 原創 TOEIC 題庫。每題：[題目, 正確答案, 錯1, 錯2, 錯3, 解析]；執行 node _src/toeic/build.mjs 產生 toeic-data.js
 import { writeFileSync } from 'node:fs';
+import { part6, part7 } from './passages.mjs';
 const part5 = [
 ["The marketing team must submit its budget proposal ____ Friday at noon.","by","until","since","during","by＋時間點表示「最晚在……之前」完成；until 表示動作持續到某時。"],
 ["Ms. Alvarez was praised for her ____ handling of the customer complaint.","professional","professionally","profession","professionalize","修飾名詞 handling 要用形容詞 professional。"],
@@ -33,9 +34,12 @@ const part5 = [
 ["Mr. Rossi arrived early ____ he could review his notes before the presentation.","so that","in order to","because of","as well as","so that＋主詞＋can/could 表示目的；in order to 後接原形動詞。"]
 ];
 const shape = (r, i) => { const o = r.slice(1, 5), a = (i * 7 + (i >> 2)) % 4; [o[0], o[a]] = [o[a], o[0]]; return { q: r[0], o, a, e: r[5] }; };
-const sets = [{ id: 'part5-01', title: 'Part 5 句子填空 1', sub: 'Incomplete Sentences', groups: [{ items: part5.map(shape) }] }];
+const grouped = gs => { let n = 0; return gs.map(g => ({ ...g, items: g.items.map(r => shape(r, n++)) })); };
+const sets = [{ id: 'part5-01', title: 'Part 5 句子填空 1', sub: 'Incomplete Sentences', groups: [{ items: part5.map(shape) }] },
+  { id: 'part6-01', title: 'Part 6 段落填空 1', sub: 'Text Completion', groups: grouped(part6) },
+  { id: 'part7-01', title: 'Part 7 閱讀測驗 1', sub: 'Reading Comprehension', groups: grouped(part7) }];
 for (const s of sets) for (const g of s.groups) for (const m of g.items) {
-  if (new Set(m.o).size !== 4 || !m.e || !m.q.includes('____')) throw new Error('題目格式錯誤：' + m.q);
+  if (new Set(m.o).size !== 4 || !m.e ) throw new Error('題目格式錯誤：' + m.q);
 }
 writeFileSync(new URL('../../toeic-data.js', import.meta.url), 'window.TOEIC_SETS = ' + JSON.stringify(sets, null, 1) + ';\n');
 const n = [0, 0, 0, 0]; sets.forEach(s => s.groups.forEach(g => g.items.forEach(m => n[m.a]++))); console.log('answers A-D', n);
