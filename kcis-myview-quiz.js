@@ -79,7 +79,7 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
     app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
       const secs = b.dataset.sec === 'all' ? SECTIONS : [SECTIONS[+b.dataset.sec]];
       const shuf = document.getElementById('shuf').checked;
-      queue = []; secs.forEach(s => { const items = s.items.map((it, k) => ({ sec: s, it, num: k + 1 })); queue.push(...(shuf ? shuffle(items) : items)); });
+      queue = []; secs.forEach(s => { let items = s.items.map((it, k) => ({ sec: s, it, num: k + 1 })); if (window.QuizUpgrade) items = QuizUpgrade.fresh(items, x => s.id + '-' + x.num); queue.push(...(shuf ? shuffle(items) : items)); });
       begin(queue);
     });
   }
@@ -99,7 +99,7 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
   const showNext = () => { const n = document.getElementById('next'); n.classList.remove('hidden'); n.focus(); };
 
   function render() {
-    current = queue[idx];
+    current = queue[idx]; window.QUID = current.sec.id + '-' + current.num;
     ({ cloze: renderCloze, mcq: renderMcq, short: renderShort })[current.sec.type](current.it);
   }
 

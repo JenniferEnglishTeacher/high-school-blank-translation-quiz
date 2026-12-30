@@ -98,7 +98,8 @@
         </div>
     </div>
 
-    <script>
+    <script src="/high-school-blank-translation-quiz/quiz-upgrade.js?v=20261230-3"></script>
+<script>
         const rawData = [
             // ================= 歷屆會考題大統整 =================
             // 【焦點一：接 to V 或 V-ing 的動詞搭配】 (5題)
@@ -240,11 +241,12 @@
             { cat: "第五部分：Remember/Forget/Stop", q: "I forgot _____ my homework, so the teacher was very angry with me today.", opts: ["bring", "bringing", "to bring", "brought"], ans: 2, pattern: ["forget", "+", "to V (忘記帶來)"], exp: "「忘記去帶」導致老師生氣(因為沒帶到)，用 forget to V。", exs: ["I forgot to do my homework."] }
         ];
 
+        rawData.splice(0, rawData.length, ...(window.QuizUpgrade ? QuizUpgrade.fresh(rawData.slice(), QuizUpgrade.key) : rawData.slice())); // 先出沒做過的題目
         let currentIdx = 0;
         let score = 0;
 
         function render() {
-            const quiz = rawData[currentIdx];
+            const quiz = rawData[currentIdx]; window.QUID = window.QuizUpgrade?.key(quiz);
             document.getElementById('q-number').innerText = currentIdx + 1;
             document.getElementById('q-cat').innerText = quiz.cat;
             document.getElementById('progress-text').innerText = `${currentIdx + 1} / ${rawData.length}`;
@@ -379,5 +381,5 @@
     </script>
 
 <script src="mistake-kit.js?v=20261106-3"></script><script src="gem-mistake-adapter.js?v=20261106-3"></script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body></html>

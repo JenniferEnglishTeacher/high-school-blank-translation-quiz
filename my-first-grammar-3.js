@@ -47,7 +47,8 @@
     if (b.dataset.filter === 'grammar') pool = items.filter(i => i.key !== 'R');
     if (b.dataset.filter === 'reading') pool = items.filter(i => i.key === 'R');
     if (b.dataset.part) pool = items.filter(i => i.part === +b.dataset.part);
-    questions = b.dataset.count ? shuffle(pool).slice(0, +b.dataset.count) : pool;
+    if (window.QuizUpgrade) pool = QuizUpgrade.fresh(pool, QuizUpgrade.key);
+        questions = b.dataset.count ? shuffle(pool).slice(0, +b.dataset.count) : pool;
     index = 0; score = 0; streak = 0; hearts = 3; wrong = new Map(); done = 0;
     ['#select', '#result'].forEach(x => $(x).classList.add('hidden')); $('#quiz').classList.remove('hidden'); show();
   }
@@ -63,7 +64,7 @@
   }
   function speak(t) { if (!window.speechSynthesis || !t) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .82; speechSynthesis.speak(u) }
   function show() {
-    window.speechSynthesis?.cancel(); locked = false; const it = questions[index];
+    window.speechSynthesis?.cancel(); locked = false; const it = questions[index]; window.QUID = window.QuizUpgrade?.key(it);
     $('#bar').style.width = (index + 1) / questions.length * 100 + '%';
     $('#meta').textContent = `第 ${index + 1} / ${questions.length} 題｜${L.label || 'Lesson ' + L.n} ${L.title}`;
     $('#sec').innerHTML = `<span class="sec">${esc(it.partTitle)}</span>`;

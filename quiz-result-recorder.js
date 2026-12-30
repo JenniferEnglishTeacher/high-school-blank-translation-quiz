@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  // 全站測驗共用功能（即時批改、不重複出題、不熟標記、錯題下載）
+  if (!window.QuizUpgrade && !document.querySelector('script[src*="quiz-upgrade.js"]')) { const s = document.createElement('script'); s.src = new URL('quiz-upgrade.js?v=20261230-3', document.currentScript?.src || location.origin + '/high-school-blank-translation-quiz/').href; document.head.append(s); }
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxrcKXVicBJIz9GXlux3_IjJosAH6C46hRNFP1rvUcAGjOljsjJWpIHTaa05quQEzbF/exec';
   const VERSION = '2026-10-27-1';
   const PROFILE_KEY = 'jenniferQuizStudentProfileV1';

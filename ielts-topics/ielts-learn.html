@@ -207,6 +207,7 @@ function init(DATA){
     }
     $('cards').innerHTML = html;
     updateDock(); renderChips(); renderResume();
+    if (!window.LEARN_MARKS) { window.LEARN_MARKS = { card: '#cards .card', word: '.word', pos: '.pos', zh: '.cn', def: '.def', sentence: '.en', szh: '.zh', at: '.ch', host: '#cards' }; const s = document.createElement('script'); s.src = '../learn-marks.js?v=20261230-3'; document.head.append(s); }
     $('study').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function updateDock(){

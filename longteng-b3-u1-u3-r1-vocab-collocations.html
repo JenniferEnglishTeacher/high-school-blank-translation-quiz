@@ -230,7 +230,7 @@ function renderSentence(q) {
 }
 function show() {
   if (window.speechSynthesis) speechSynthesis.cancel();
-  const q = chosen[idx];
+  const q = chosen[idx];window.QUID=q.id??q.n??q.no??q[0];
   $('#meta').textContent = '第 ' + (idx + 1) + ' / ' + chosen.length + ' 題';
   $('#wrongCount').textContent = '曾答錯 ' + wrong.size + ' 題';
   $('#bar').style.width = (idx / chosen.length * 100) + '%';
@@ -377,6 +377,6 @@ $('#download').onclick = async () => {
 
 renderList();
 </script>
-<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script><script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261230-3" defer></script><script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body>
 </html>

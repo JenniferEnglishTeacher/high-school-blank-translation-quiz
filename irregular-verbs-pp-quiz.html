@@ -1881,7 +1881,7 @@
       function startSection(key) {
         const name = $("studentName").value.trim();
         if (!name) { $("studentName").focus(); $("studentName").placeholder = "Please type your name first"; return; }
-        state.section = key; state.questions = shuffle(QUIZ_DATA.filter((item) => item.section === key)); state.index = 0; state.correct = 0; state.answers = []; state.checked = false;
+        state.section = key; state.questions = shuffle(window.QuizUpgrade ? QuizUpgrade.fresh(QUIZ_DATA.filter((item) => item.section === key), QuizUpgrade.key) : QUIZ_DATA.filter((item) => item.section === key)); state.index = 0; state.correct = 0; state.answers = []; state.checked = false;
         $("home").style.display = "none"; $("quizShell").classList.add("active"); $("resultCard").classList.remove("active"); document.querySelector(".question-card").style.display = "block"; renderQuestion();
       }
       function fillSentence(container, sentence, inputId) {
@@ -1889,7 +1889,7 @@
         const input = document.createElement("input"); input.id = inputId; input.className = "blank"; input.autocomplete = "off"; input.autocapitalize = "none"; input.spellcheck = false; container.append(input); container.append(document.createTextNode(parts.slice(1).join("______") || ""));
       }
       function renderQuestion() {
-        const item = state.questions[state.index]; state.checked = false; $("quizTitle").textContent = item.sectionTitle; $("quizMeta").textContent = `${$("studentName").value.trim()} | Verb ${item.id}`; $("questionCount").textContent = `${state.index + 1}/${state.questions.length}`; $("scoreCount").textContent = `Correct ${state.correct}`; $("progressBar").style.width = `${(state.index / state.questions.length) * 100}%`; $("verbTag").textContent = `詞彙：${item.base} (${item.zh})`;
+        const item = state.questions[state.index]; window.QUID = window.QuizUpgrade?.key(item); state.checked = false; $("quizTitle").textContent = item.sectionTitle; $("quizMeta").textContent = `${$("studentName").value.trim()} | Verb ${item.id}`; $("questionCount").textContent = `${state.index + 1}/${state.questions.length}`; $("scoreCount").textContent = `Correct ${state.correct}`; $("progressBar").style.width = `${(state.index / state.questions.length) * 100}%`; $("verbTag").textContent = `詞彙：${item.base} (${item.zh})`;
         fillSentence($("qSentence"), item.qEn, "qInput"); fillSentence($("aSentence"), item.aEn, "aInput"); $("qLabel").textContent = `1. 主動語態｜現在完成式＋時間詞 ${item.qTime}（填過去分詞）`; $("aLabel").textContent = `2. ${item.aTag}（填過去分詞）`; $("qZh").textContent = item.qZh; $("aZh").textContent = item.aZh; $("feedback").className = "feedback"; $("feedback").textContent = "填完兩格後按「檢查答案」。"; $("checkBtn").disabled = false; $("nextBtn").disabled = true; $("listenQBtn").disabled = true; $("listenABtn").disabled = true; $("qInput").focus();
         ["qInput","aInput"].forEach((id) => $(id).addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); state.checked ? nextQuestion() : checkAnswer(); } }));
       }
@@ -1912,5 +1912,6 @@
       $("checkBtn").addEventListener("click", checkAnswer); $("nextBtn").addEventListener("click", nextQuestion); $("listenQBtn").addEventListener("click", () => speak(currentFilled("q"))); $("listenABtn").addEventListener("click", () => speak(currentFilled("a"))); $("submitBtn").addEventListener("click", submitResult); $("retryBtn").addEventListener("click", () => startSection(state.section)); $("homeBtn").addEventListener("click", showHome); $("backBtn").addEventListener("click", showHome);
       renderSections();
     </script>
-  </body>
+  <script src="/high-school-blank-translation-quiz/quiz-upgrade.js?v=20261230-3" defer></script>
+</body>
 </html>

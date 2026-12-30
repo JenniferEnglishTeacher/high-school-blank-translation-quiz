@@ -44,8 +44,8 @@ function norm(s){return String(s).toLowerCase().replace(/[‘’]/g,"'").replace
 let items=[],idx=0,wrong=new Map(),firstOk=0,done=false,sel=null,built=[];
 function renderGroups(){$('#groups').innerHTML='<button class="group-btn all" data-all="1"><b>全部練習 All</b><span>'+ALL.length+' 題｜依原題順序</span></button>'+DATA.groups.map((g,i)=>'<button class="group-btn" data-i="'+i+'"><b>'+esc(g.title)+'</b><span>'+g.items.length+' 題｜Q'+g.items[0].id+'–'+g.items[g.items.length-1].id+'</span></button>').join('');
  document.querySelectorAll('.group-btn').forEach(b=>b.onclick=()=>start(b.dataset.all?ALL:DATA.groups[b.dataset.i].items))}
-function start(list){items=list;idx=0;wrong=new Map();firstOk=0;$('#select').classList.add('hidden');$('#result').classList.add('hidden');$('#quiz').classList.remove('hidden');show()}
-function show(){speechSynthesis&&speechSynthesis.cancel();const x=items[idx];done=false;sel=null;built=[];x.tries=0;
+function start(list){items=window.QuizUpgrade?QuizUpgrade.fresh(list,QuizUpgrade.key):list;idx=0;wrong=new Map();firstOk=0;$('#select').classList.add('hidden');$('#result').classList.add('hidden');$('#quiz').classList.remove('hidden');show()}
+function show(){speechSynthesis&&speechSynthesis.cancel();const x=items[idx];window.QUID=window.QuizUpgrade?.key(x);done=false;sel=null;built=[];x.tries=0;
  $('#meta').textContent=x.group+'｜第 '+(idx+1)+' / '+items.length+' 題（Q'+x.id+'）';$('#wrongCount').textContent='答錯 '+wrong.size+' 題';$('#bar').style.width=(idx/items.length*100)+'%';
  $('#instr').textContent=x.en+'（'+x.zh+'）';$('#feedback').className='feedback hidden';$('#next').classList.add('hidden');$('#speak').classList.add('hidden');$('#check').classList.remove('hidden');
  let h='';
@@ -82,9 +82,9 @@ function finish(){$('#bar').style.width='100%';$('#quiz').classList.add('hidden'
 $('#redo').onclick=()=>start([...wrong.values()].map(w=>w.x));
 $('#menu').onclick=$('#back').onclick=()=>{speechSynthesis&&speechSynthesis.cancel();$('#quiz').classList.add('hidden');$('#result').classList.add('hidden');$('#select').classList.remove('hidden')};
 renderGroups();
-</script><script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261027-1" defer></script><script src="mistake-kit.js?v=20261106-3"></script><script>
+</script><script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261230-3" defer></script><script src="mistake-kit.js?v=20261106-3"></script><script>
 MistakeKit.init({title:document.querySelector('h1')?.innerText||document.title,onEnd:()=>{if(!document.getElementById('quiz').classList.contains('hidden'))finish()}});
 MistakeKit.syncFrom(()=>[...wrong.values()].map(w=>({key:w.x.id,no:'Q'+w.x.id,category:w.x.group,question:(w.x.type==='order'?w.x.tiles.join(' / '):w.x.prompt)+(w.x.hint?' ('+w.x.hint+')':''),options:w.x.type==='mcq'?w.x.options:[],yourAnswer:w.tries.join('｜'),correctAnswer:w.x.answers.join(' / ')})));
 </script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body></html>

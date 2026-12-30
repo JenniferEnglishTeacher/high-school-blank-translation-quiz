@@ -22,8 +22,11 @@
   document.getElementById('retry-button').addEventListener('click',()=>location.reload());
 
   function renderBank(words){
-    bank.innerHTML=words.map((entry,index)=>`<article class="word-row"><div><div class="word-title">${escapeHtml(entry.word)} <span class="pos">${escapeHtml(entry.pos)}</span></div><span class="word-zh" lang="zh-Hant">${escapeHtml(entry.zh)}</span></div><p class="definition">${escapeHtml(entry.definition)}</p><p class="example">${highlightWord(entry.example,entry.word)}</p><button class="listen-button" type="button" data-speak="${index}">🔊 Listen</button></article>`).join('');
+    bank.innerHTML=words.map((entry,index)=>`<article class="word-row"><div><div class="word-title"><span class="lm-w" data-lmh>${escapeHtml(entry.word)}<button class="lm-near" type="button" data-speak-word="${index}" title="唸單字" aria-label="唸單字">🔊</button></span> <span class="pos">${escapeHtml(entry.pos)}</span></div><span class="word-zh" lang="zh-Hant">${escapeHtml(entry.zh)}</span></div><p class="definition">${escapeHtml(entry.definition)}</p><p class="example"><span data-lmh>${highlightWord(entry.example,entry.word)}<button class="lm-near" type="button" data-speak="${index}" title="唸例句" aria-label="唸例句">🔊</button></span></p></article>`).join('');
     bank.querySelectorAll('[data-speak]').forEach(button=>button.addEventListener('click',()=>speak(words[Number(button.dataset.speak)].example)));
+    bank.querySelectorAll('[data-speak-word]').forEach(button=>button.addEventListener('click',()=>speak(words[Number(button.dataset.speakWord)].word)));
+    window.LEARN_MARKS={card:'#word-bank .word-row',word:'.lm-w',pos:'.pos',zh:'.word-zh',def:'.definition',sentence:'.example',at:'.word-title',host:'#word-bank',hover:true};
+    if(!document.querySelector('script[src*="learn-marks.js"]')){const s=document.createElement('script');s.src='../learn-marks.js?v=20261230-3';document.head.append(s)}
   }
 
   function buildPassages(words){

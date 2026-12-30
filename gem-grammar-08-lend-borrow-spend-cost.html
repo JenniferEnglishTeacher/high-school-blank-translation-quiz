@@ -98,7 +98,8 @@
         </div>
     </div>
 
-    <script>
+    <script src="/high-school-blank-translation-quiz/quiz-upgrade.js?v=20261230-3"></script>
+<script>
         const rawData = [
             // ================= 歷屆試題 =================
             { cat: "會考歷屆試題", q: "Studying in a foreign country _____ me a lot of money. That's why I had to sell my apartment.", opts: ["cost", "lost", "made", "spent"], ans: 0, pattern: ["Studying (V-ing作主詞)", "→", "cost (花費金錢)", "→", "me"], exp: "主詞是「在國外讀書」這件事 (Studying)，花費「金錢 (a lot of money)」，動詞必須用 cost。cost 三態同型。", exs: ["Buying a car costs a lot of money.", "It cost me 100 dollars."] },
@@ -142,11 +143,12 @@
             { cat: "第三部分：花費動詞判斷", q: "Making a delicious chocolate cake usually _____ her two hours, but she enjoys it very much.", opts: ["spends", "takes", "costs", "pays"], ans: 1, pattern: ["Making a cake (事)", "→", "takes (花時間)", "→", "two hours"], exp: "主詞是一件事 (Making a cake)，花費「時間 (two hours)」，動詞必須用 take。", exs: ["Baking a cake takes an hour.", "Doing the laundry takes time."] }
         ];
 
+        rawData.splice(0, rawData.length, ...(window.QuizUpgrade ? QuizUpgrade.fresh(rawData.slice(), QuizUpgrade.key) : rawData.slice())); // 先出沒做過的題目
         let currentIdx = 0;
         let score = 0;
 
         function render() {
-            const quiz = rawData[currentIdx];
+            const quiz = rawData[currentIdx]; window.QUID = window.QuizUpgrade?.key(quiz);
             document.getElementById('q-number').innerText = currentIdx + 1;
             document.getElementById('q-cat').innerText = quiz.cat;
             document.getElementById('progress-text').innerText = `${currentIdx + 1} / ${rawData.length}`;
@@ -281,5 +283,5 @@
     </script>
 
 <script src="mistake-kit.js?v=20261106-3"></script><script src="gem-mistake-adapter.js?v=20261106-3"></script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body></html>

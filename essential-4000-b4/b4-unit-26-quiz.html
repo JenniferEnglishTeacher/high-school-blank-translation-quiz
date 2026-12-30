@@ -1374,7 +1374,7 @@ function startQuiz() {
   if (!rg) { alert("請輸入正確範圍 Please enter a valid range (1–" + QUESTION_POOL.length + ")."); return; }
   RANGE = rg;
   try { const p = JSON.parse(localStorage.getItem('jenniferQuizStudentProfileV1') || '{}'); p.studentName = studentName; localStorage.setItem('jenniferQuizStudentProfileV1', JSON.stringify(p)); } catch (e) {}
-  questions = shuffle(QUESTION_POOL.slice(rg[0] - 1, rg[1]));   // only the selected range, random order
+  questions = shuffle(window.QuizUpgrade ? QuizUpgrade.fresh(QUESTION_POOL.slice(rg[0] - 1, rg[1]), q => q[0]) : QUESTION_POOL.slice(rg[0] - 1, rg[1]));   // only the selected range, random order
   totalQ    = questions.length;
   currentQ  = 0; score = 0; answered = false; wrongWords = []; lookedUp = new Set();
 
@@ -1391,7 +1391,7 @@ function startQuiz() {
 function renderQuestion() {
   answered = false;
   const q   = questions[currentQ];
-  const key = q[0];
+  const key = q[0]; window.QUID = key;
   const def = DEFS[key] || {};
   const pct = Math.round((currentQ / totalQ) * 100);
 
@@ -1860,6 +1860,6 @@ if (document.getElementById("poolCount")) {
 }
 </script>
 <script src="../mistake-kit.js?v=20261106-3"></script><script src="../awl/awl-mistake-adapter.js?v=20261109-1"></script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261129-2" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body>
 </html>
