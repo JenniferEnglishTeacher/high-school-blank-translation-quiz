@@ -846,5 +846,5 @@ window.WORD_POP={"e":[
 "153":{"we":7,"cannot":562,"use":237,"this":15,"medicine":678,"because":679,"it's":37,"already":680,"expired":672},
 "154":{"the":1,"expiration":681,"date":601,"of":69,"contract":682,"is":76,"december":683},
 "155":{"the":1,"volume":684,"of":69,"water":685,"in":55,"tank":686,"is":76,"liters":687},
-"x":{"the":1,"teacher":285,"put":688,"emphasis":291,"on":33,"it":604,"can":154,"you":94,"link":452,"with":83,"this":15,"computer":453}
+"x":{"the":1,"teacher":285,"always":111,"puts":688,"emphasis":291,"on":33,"it":604}
 }};

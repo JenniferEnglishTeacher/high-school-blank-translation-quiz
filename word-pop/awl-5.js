@@ -772,8 +772,7 @@ window.WORD_POP={"e":[
 ["bustle","n./v.","喧鬧；忙亂","busy, noisy movement of many people"],
 ["whereas","conj.","然而；而","used to compare two different facts or situations"],
 ["quiet","adj.","安靜的","with little or no sound"],
-["countryside","n.","鄉村；鄉下","land outside of cities and towns, with fields and farms"],
-["V","n.","代表「原形動詞」（這個片語後面接動詞）","a verb goes here"]
+["countryside","n.","鄉村；鄉下","land outside of cities and towns, with fields and farms"]
 ],"s":{
 "0":{"her":0,"academic":1,"achievements":2,"are":3,"remarkable":4},
 "1":{"she's":5,"been":6,"deeply":7,"involved":8,"in":9,"academics":10,"throughout":11,"her":0,"college":12,"life":13},
@@ -926,6 +925,5 @@ window.WORD_POP={"e":[
 "148":{"wearing":455,"vintage":755,"clothes":756,"has":16,"become":647,"very":689,"trendy":757,"among":758,"young":522,"people":496},
 "149":{"i":759,"prefer":760,"the":14,"original":234,"version":231,"of":20,"song":761,"to":34,"remix":762},
 "150":{"the":14,"new":36,"policy":395,"aims":559,"to":34,"improve":763,"welfare":764,"of":20,"country's":242,"elderly":765,"population":766},
-"151":{"some":32,"people":496,"love":767,"the":14,"hustle":768,"and":59,"bustle":769,"of":20,"city":320,"whereas":770,"others":391,"prefer":760,"quiet":771,"countryside":772},
-"x":{"v":773}
+"151":{"some":32,"people":496,"love":767,"the":14,"hustle":768,"and":59,"bustle":769,"of":20,"city":320,"whereas":770,"others":391,"prefer":760,"quiet":771,"countryside":772}
 }};

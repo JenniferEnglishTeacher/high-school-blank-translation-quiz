@@ -747,8 +747,7 @@ window.WORD_POP={"e":[
 ["thank","n.","感謝（thanks）","words that show you are grateful"],
 ["volunteer","n.","志願者，義工","a person who works to help others without being paid"],
 ["band","n.","樂團；帶子（band-aid OK 繃）","a group of musicians; a strip of material"],
-["album","n.","相簿；音樂專輯","a book for keeping photographs or stamps; a collection of audio tracks"],
-["V","n.","代表「原形動詞」（這個片語後面接動詞）","a verb goes here"]
+["album","n.","相簿；音樂專輯","a book for keeping photographs or stamps; a collection of audio tracks"]
 ],"s":{
 "0":{"the":0,"director":1,"decided":2,"to":3,"adapt":4,"novel":5,"into":6,"a":7,"screenplay":8,"for":9,"film":10},
 "1":{"it":11,"took":12,"him":13,"a":7,"few":14,"months":15,"to":3,"adapt":16,"the":0,"new":17,"work":18,"environment":19},
@@ -898,5 +897,5 @@ window.WORD_POP={"e":[
 "145":{"she":50,"took":12,"a":7,"voluntary":737,"leave":738,"of":21,"absence":739,"to":3,"care":740,"for":9,"her":151,"family":640},
 "146":{"many":41,"people":741,"volunteer":742,"their":83,"time":385,"and":47,"skills":743,"to":3,"help":509,"community":71,"projects":150},
 "147":{"the":0,"event":78,"was":23,"successful":669,"thanks":744,"to":3,"hard":654,"work":18,"of":21,"volunteer":745},
-"x":{"the":0,"band":746,"will":67,"release":583,"an":34,"album":747,"v":748}
+"x":{"she":50,"is":153,"disposed":251,"to":3,"agree":252,"the":0,"band":746,"will":67,"release":583,"an":34,"album":747}
 }};
