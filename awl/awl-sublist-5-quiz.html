@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -855,7 +855,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to make small changes",
   "cn": "做調整",
-  "ex": "We may need to make adjustment to the plan based on the feedback."
+  "ex": "We may need to make adjustments to the plan based on the feedback."
  },
  "alter": {
   "word": "alter",
@@ -903,7 +903,7 @@ const DEFS = {
   "cat": "v",
   "en": "to be careful of danger",
   "cn": "注意",
-  "ex": "beware of slippery roads when driving in rainy conditions."
+  "ex": "Beware of slippery roads when driving in rainy conditions."
  },
  "unaware": {
   "word": "unaware",
@@ -927,7 +927,7 @@ const DEFS = {
   "cat": "phr",
   "en": "having the ability to do something",
   "cn": "有能力的",
-  "ex": "She's be capable of achieving great things in her career."
+  "ex": "She's capable of achieving great things in her career."
  },
  "uncapable": {
   "word": "uncapable",
@@ -983,7 +983,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to solve a difficult problem",
   "cn": "克服挑戰",
-  "ex": "The math problem seemed impossible, but he worked all night and finally overcome a challenge."
+  "ex": "The math problem seemed impossible, but he worked all night and finally overcame the challenge."
  },
  "clause": {
   "word": "clause",
@@ -1151,7 +1151,7 @@ const DEFS = {
   "cat": "n",
   "en": "making sure people obey laws",
   "cn": "執行",
-  "ex": "enforcement of the new rules will begin next week."
+  "ex": "Enforcement of the new rules will begin next week."
  },
  "entity": {
   "word": "entity",
@@ -1183,7 +1183,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be equal to something",
   "cn": "等於",
-  "ex": "The value of this old coin be equivalent to a small fortune."
+  "ex": "The value of this old coin is equivalent to a small fortune."
  },
  "evolve": {
   "word": "evolve",
@@ -1271,7 +1271,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be in contact with something",
   "cn": "被暴露於",
-  "ex": "The workers were be exposed to hazardous chemicals without proper protection."
+  "ex": "The workers were exposed to hazardous chemicals without proper protection."
  },
  "exposure to": {
   "word": "exposure to",
@@ -1463,7 +1463,7 @@ const DEFS = {
   "cat": "adj",
   "en": "treated as unimportant by society",
   "cn": "被邊緣化的",
-  "ex": "marginalized groups often face more challenges in society."
+  "ex": "Marginalized groups often face more challenges in society."
  },
  "medical": {
   "word": "medical",
@@ -1583,7 +1583,7 @@ const DEFS = {
   "cat": "n",
   "en": "meeting people who can help you at work",
   "cn": "建立人脈",
-  "ex": "networking is essential for young professionals aiming to climb the corporate ladder."
+  "ex": "Networking is essential for young professionals aiming to climb the corporate ladder."
  },
  "social networking": {
   "word": "social networking",
@@ -1631,7 +1631,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be told officially",
   "cn": "被通知",
-  "ex": "We were be notified of the decision yesterday."
+  "ex": "We were notified of the decision yesterday."
  },
  "notification (n)": {
   "word": "notification (n)",
@@ -1679,7 +1679,7 @@ const DEFS = {
   "cat": "adj",
   "en": "focused on something",
   "cn": "以...為導向",
-  "ex": "The company is now more customer--oriented."
+  "ex": "The company is now more customer-oriented."
  },
  "orientation": {
   "word": "orientation",
@@ -1879,7 +1879,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to give something to someone for a decision",
   "cn": "提交至",
-  "ex": "Authors must submit to the editorial board: a full manuscript and a short summary."
+  "ex": "Authors must submit a full manuscript and a short summary to the editorial board."
  },
  "be submitted": {
   "word": "be submitted",
@@ -1887,7 +1887,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to have been given in officially",
   "cn": "已提交的",
-  "ex": "The report be submitted on time, despite the tight deadline."
+  "ex": "The report was submitted on time, despite the tight deadline."
  },
  "substitution": {
   "word": "substitution",
@@ -1911,7 +1911,7 @@ const DEFS = {
   "cat": "adj",
   "en": "able to continue without harming nature",
   "cn": "可持續的",
-  "ex": "sustainable farming practices are vital for protecting the environment."
+  "ex": "Sustainable farming practices are vital for protecting the environment."
  },
  "sustainability": {
   "word": "sustainability",
@@ -1935,7 +1935,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to stand for an idea",
   "cn": "象徵",
-  "ex": "The empty throne in the painting be symbolic of the missing leadership in the kingdom."
+  "ex": "The empty throne in the painting is symbolic of the missing leadership in the kingdom."
  },
  "symbolize": {
   "word": "symbolize",
@@ -1983,7 +1983,7 @@ const DEFS = {
   "cat": "adj",
   "en": "happening during a change",
   "cn": "過渡的",
-  "ex": "transitional governments often face challenges in ensuring stability."
+  "ex": "Transitional governments often face challenges in ensuring stability."
  },
  "trend": {
   "word": "trend",
@@ -3142,8 +3142,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -3242,7 +3243,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];

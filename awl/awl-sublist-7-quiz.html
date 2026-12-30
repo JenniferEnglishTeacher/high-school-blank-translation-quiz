@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -903,7 +903,7 @@ const DEFS = {
   "cat": "n",
   "en": "a substance used in chemistry",
   "cn": "化學品",
-  "ex": "The scientist mixed two chemical together to observe the reaction."
+  "ex": "The scientist mixed two chemicals together to observe the reaction."
  },
  "classical (adj)": {
   "word": "classical (adj)",
@@ -943,7 +943,7 @@ const DEFS = {
   "cat": "v",
   "en": "to be made up of certain parts",
   "cn": "包括",
-  "ex": "The committee comprise members from various departments."
+  "ex": "The committee comprises members from various departments."
  },
  "be comprised of": {
   "word": "be comprised of",
@@ -951,7 +951,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be made up of certain parts",
   "cn": "由...組成",
-  "ex": "The team be comprised of experts from different fields."
+  "ex": "The team is comprised of experts from different fields."
  },
  "confirm": {
   "word": "confirm",
@@ -999,7 +999,7 @@ const DEFS = {
   "cat": "phr",
   "en": "opposite to; not agreeing with",
   "cn": "與...相反",
-  "ex": "contrary to popular belief, not all spiders are dangerous."
+  "ex": "Contrary to popular belief, not all spiders are dangerous."
  },
  "convert": {
   "word": "convert",
@@ -1135,7 +1135,7 @@ const DEFS = {
   "cat": "n",
   "en": "the forces that cause change in a situation",
   "cn": "動態",
-  "ex": "The dynamic of the market changes rapidly, requiring businesses to adapt quickly."
+  "ex": "The dynamics of the market change rapidly, requiring businesses to adapt quickly."
  },
  "eliminate": {
   "word": "eliminate",
@@ -1183,7 +1183,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to have the tools or things you need",
   "cn": "配備有",
-  "ex": "The new facility be equipped with modern laboratories and state-of-the-art technology."
+  "ex": "The new facility is equipped with modern laboratories and state-of-the-art technology."
  },
  "well-equipped": {
   "word": "well-equipped",
@@ -1279,7 +1279,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be started or created",
   "cn": "被創立",
-  "ex": "The charity be founded in 2005 with the mission of alleviating poverty."
+  "ex": "The charity was founded in 2005 with the mission of alleviating poverty."
  },
  "founder": {
   "word": "founder",
@@ -1407,7 +1407,7 @@ const DEFS = {
   "cat": "n",
   "en": "a set of political beliefs",
   "cn": "意識形態",
-  "ex": "Different political ideology often lead to heated debates."
+  "ex": "Different political ideologies often lead to heated debates."
  },
  "infer": {
   "word": "infer",
@@ -1591,7 +1591,7 @@ const DEFS = {
   "cat": "v",
   "en": "to officially not allow something",
   "cn": "禁止",
-  "ex": "The law prohibit smoking in public places to protect the health of non-smokers."
+  "ex": "The law prohibits smoking in public places to protect the health of non-smokers."
  },
  "prohibited (adj)": {
   "word": "prohibited (adj)",
@@ -1879,7 +1879,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person who stays alive after danger",
   "cn": "生還者",
-  "ex": "The survivor of the accident were rescued and provided medical attention."
+  "ex": "The survivors of the accident were rescued and provided medical attention."
  },
  "thesis": {
   "word": "thesis",
@@ -1935,7 +1935,7 @@ const DEFS = {
   "cat": "adv",
   "en": "in the end",
   "cn": "最終",
-  "ex": "ultimately, the decision rests with the board of directors."
+  "ex": "Ultimately, the decision rests with the board of directors."
  },
  "unique": {
   "word": "unique",
@@ -1991,7 +1991,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person who works without being paid",
   "cn": "志願者",
-  "ex": "The event was successful thanks to the hard work of volunteer."
+  "ex": "The event was successful thanks to the hard work of volunteers."
  }
 };
 
@@ -3082,8 +3082,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -3182,7 +3183,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];

@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -839,7 +839,7 @@ const DEFS = {
   "cat": "phr",
   "en": "because of the situation",
   "cn": "在這種情況下",
-  "ex": "under the circumstance , I believe we made the right decision."
+  "ex": "Under the circumstances, I believe we made the right decision."
  },
  "comment on (v)": {
   "word": "comment on (v)",
@@ -1055,7 +1055,7 @@ const DEFS = {
   "cat": "phr",
   "en": "the most important belief or idea",
   "cn": "核心價值",
-  "ex": "Integrity is one of the company's core value."
+  "ex": "Integrity is one of the company's core values."
  },
  "corporate": {
   "word": "corporate",
@@ -1167,7 +1167,7 @@ const DEFS = {
   "cat": "n",
   "en": "an official paper",
   "cn": "文件",
-  "ex": "All the relevant document should be submitted by Friday."
+  "ex": "All the relevant documents should be submitted by Friday."
  },
  "document (v)": {
   "word": "document (v)",
@@ -1207,7 +1207,7 @@ const DEFS = {
   "cat": "adj",
   "en": "controlled by men",
   "cn": "男性主宰的",
-  "ex": "The engineering field has long been considered a male-dominating profession."
+  "ex": "The engineering field has long been considered a male-dominated profession."
  },
  "domination": {
   "word": "domination",
@@ -1303,7 +1303,7 @@ const DEFS = {
   "cat": "v",
   "en": "to have something as a part",
   "cn": "包括",
-  "ex": "The package include accommodation and meals."
+  "ex": "The package includes accommodation and meals."
  },
  "inclusive": {
   "word": "inclusive",
@@ -1407,7 +1407,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person who comes to live in another country",
   "cn": "移民",
-  "ex": "The city is home to a large population of immigrant."
+  "ex": "The city is home to a large population of immigrants."
  },
  "immigration": {
   "word": "immigration",
@@ -1463,7 +1463,7 @@ const DEFS = {
   "cat": "phr",
   "en": "for example",
   "cn": "舉例",
-  "ex": "There are many ways to approach the problem, for instance , we could try brainstorming first."
+  "ex": "There are many ways to approach the problem, for instance, we could try brainstorming first."
  },
  "interact with": {
   "word": "interact with",
@@ -1511,7 +1511,7 @@ const DEFS = {
   "cat": "v",
   "en": "to put something down",
   "cn": "放下",
-  "ex": "She lay-laid-laid the book on the table and walked away."
+  "ex": "She laid the book on the table and walked away."
  },
  "layer (n)": {
   "word": "layer (n)",
@@ -1519,7 +1519,7 @@ const DEFS = {
   "cat": "n",
   "en": "a thin covering over or under something",
   "cn": "層",
-  "ex": "The cake had multiple layer of chocolate and cream."
+  "ex": "The cake had multiple layers of chocolate and cream."
  },
  "link (v) towith": {
   "word": "link (v) to/with",
@@ -1551,7 +1551,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be in a certain place",
   "cn": "位於",
-  "ex": "The museum be located in the heart of the city."
+  "ex": "The museum is located in the heart of the city."
  },
  "maximum": {
   "word": "maximum",
@@ -1599,7 +1599,7 @@ const DEFS = {
   "cat": "phr",
   "en": "groups that are smaller in number in a society",
   "cn": "少數民族",
-  "ex": "the minorities often have their own unique cultures and traditions."
+  "ex": "The minorities often have their own unique cultures and traditions."
  },
  "the minority group": {
   "word": "the minority group",
@@ -1743,7 +1743,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to act because of something that happened",
   "cn": "對...的反應",
-  "ex": "The suspect react to swiftly to all the allegations and charges with confidence, trying to convince the jury of his innocence."
+  "ex": "The suspect reacted swiftly to all the allegations and charges with confidence, trying to convince the jury of his innocence."
  },
  "reaction to": {
   "word": "reaction to",
@@ -1895,7 +1895,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person's sexual feelings and interests",
   "cn": "性取向",
-  "ex": "It's important to promote understanding and acceptance of diverse sexuality."
+  "ex": "It's important to promote understanding and acceptance of diverse sexualities."
  },
  "shift (n)": {
   "word": "shift (n)",
@@ -1983,7 +1983,7 @@ const DEFS = {
   "cat": "adv",
   "en": "by the strict meaning of the rules",
   "cn": "從技術上講",
-  "ex": "technically speaking, the code is correct, but it could be optimized."
+  "ex": "Technically speaking, the code is correct, but it could be optimized."
  },
  "technological": {
   "word": "technological",
@@ -3202,8 +3202,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -3302,7 +3303,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];

@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -863,7 +863,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to stay with someone so they are not alone",
   "cn": "陪伴某人",
-  "ex": "Her friend was feeling down, so she decided to stay and keep someone company."
+  "ex": "Her friend was feeling down, so she decided to stay and keep her company."
  },
  "companion": {
   "word": "companion",
@@ -1143,7 +1143,7 @@ const DEFS = {
   "cat": "n",
   "en": "the money used in a country",
   "cn": "貨幣",
-  "ex": "The exchange rate between the two currency fluctuates daily."
+  "ex": "The exchange rate between the two currencies fluctuates daily."
  },
  "denote": {
   "word": "denote",
@@ -1151,7 +1151,7 @@ const DEFS = {
   "cat": "v",
   "en": "to mean or stand for something",
   "cn": "表示",
-  "ex": "The red symbol on the map denote a place of interest."
+  "ex": "The red symbol on the map denotes a place of interest."
  },
  "detect": {
   "word": "detect",
@@ -1399,7 +1399,7 @@ const DEFS = {
   "cat": "n",
   "en": "the best or most important part",
   "cn": "重點",
-  "ex": "One of the highlight of the event was the keynote speech."
+  "ex": "One of the highlights of the event was the keynote speech."
  },
  "highlighted": {
   "word": "highlighted",
@@ -2992,8 +2992,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -3092,7 +3093,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];

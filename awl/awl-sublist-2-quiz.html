@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -943,7 +943,7 @@ const DEFS = {
   "cat": "v",
   "en": "to put things into groups",
   "cn": "分類",
-  "ex": "The library categorize books by genre."
+  "ex": "The library categorizes books by genre."
  },
  "chapter": {
   "word": "chapter",
@@ -1007,7 +1007,7 @@ const DEFS = {
   "cat": "n",
   "en": "a new problem that makes things harder",
   "cn": "併發症",
-  "ex": "The surgery was successful, with no complication."
+  "ex": "The surgery was successful, with no complications."
  },
  "computer": {
   "word": "computer",
@@ -1031,7 +1031,7 @@ const DEFS = {
   "cat": "v",
   "en": "to end something; to decide after thinking",
   "cn": "結束",
-  "ex": "After a lengthy discussion, they conclude the meeting."
+  "ex": "After a lengthy discussion, they concluded the meeting."
  },
  "in conclusion": {
   "word": "in conclusion",
@@ -1039,7 +1039,7 @@ const DEFS = {
   "cat": "phr",
   "en": "finally; to finish what I am saying",
   "cn": "最後",
-  "ex": "in conclusion, I believe that we should adopt this new policy."
+  "ex": "In conclusion, I believe that we should adopt this new policy."
  },
  "conduct": {
   "word": "conduct",
@@ -1111,7 +1111,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person who buys and uses goods",
   "cn": "消費者",
-  "ex": "The product was popular among young consumer."
+  "ex": "The product was popular among young consumers."
  },
  "consumption": {
   "word": "consumption",
@@ -1135,7 +1135,7 @@ const DEFS = {
   "cat": "n",
   "en": "a unit of study at college or university",
   "cn": "學分",
-  "ex": "She needs 3 more credit to graduate, so she's taking an extra course."
+  "ex": "She needs 3 more credits to graduate, so she's taking an extra course."
  },
  "culture": {
   "word": "culture",
@@ -1199,7 +1199,7 @@ const DEFS = {
   "cat": "n",
   "en": "one basic part of something",
   "cn": "元素",
-  "ex": "Water is composed of two element: hydrogen and oxygen."
+  "ex": "Water is composed of two elements: hydrogen and oxygen."
  },
  "equation": {
   "word": "equation",
@@ -1591,7 +1591,7 @@ const DEFS = {
   "cat": "n",
   "en": "an official rule",
   "cn": "規定",
-  "ex": "There are certain regulation one must follow in the lab."
+  "ex": "There are certain regulations one must follow in the lab."
  },
  "relevant": {
   "word": "relevant",
@@ -1607,7 +1607,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to live in a place",
   "cn": "居住",
-  "ex": "My family reside in a small village."
+  "ex": "My family resides in a small village."
  },
  "resident": {
   "word": "resident",
@@ -1615,7 +1615,7 @@ const DEFS = {
   "cat": "n",
   "en": "a person who lives in a place",
   "cn": "居民",
-  "ex": "The local resident were upset about the construction noise."
+  "ex": "The local residents were upset about the construction noise."
  },
  "residential": {
   "word": "residential",
@@ -1687,7 +1687,7 @@ const DEFS = {
   "cat": "n",
   "en": "a rule that limits something",
   "cn": "限制",
-  "ex": "There are certain restriction on freedom of speech."
+  "ex": "There are certain restrictions on freedom of speech."
  },
  "secure (adj)": {
   "word": "secure (adj)",
@@ -1719,7 +1719,7 @@ const DEFS = {
   "cat": "v",
   "en": "to look for or try to get something",
   "cn": "尋求",
-  "ex": "She seek-sought-sought advice from her mentor."
+  "ex": "She sought advice from her mentor."
  },
  "select": {
   "word": "select",
@@ -2782,8 +2782,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -2882,7 +2883,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];
