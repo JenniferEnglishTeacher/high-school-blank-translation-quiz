@@ -574,8 +574,7 @@ window.WORD_POP={"e":[
 ["headquarter","n.","總部（通常寫作 headquarters）","the main office of a company"],
 ["regional","adj.","地區的；區域性的","relating to or characteristic of a specific area, district, or territory"],
 ["branch","n.","樹枝，分支","a part of a tree that grows out from the main part"],
-["Shanghai","","上海","a very large city in China"],
-["stay","v.","停留；待；保持","to continue to be in a place or condition"]
+["Shanghai","","上海","a very large city in China"]
 ],"s":{
 "0":{"to":0,"succeed":1,"in":2,"this":3,"field":4,"you":5,"must":6,"achieve":7,"a":8,"balance":9,"between":10,"work":11,"and":12,"relaxation":13},
 "1":{"winning":14,"the":15,"medal":16,"was":17,"a":8,"significant":18,"achievement":19,"for":20,"athlete":21},
@@ -705,5 +704,5 @@ window.WORD_POP={"e":[
 "125":{"they":164,"wore":80,"traditional":563,"costumes":564,"for":20,"the":15,"festival":237},
 "126":{"you":5,"can":90,"transfer":565,"the":15,"funds":566,"to":0,"my":157,"account":567},
 "127":{"he":57,"requested":568,"a":8,"job":569,"transfer":570,"from":74,"the":15,"company's":39,"headquarter":571,"to":0,"regional":572,"branch":573,"in":2,"shanghai":574},
-"x":{"he":57,"will":63,"stay":575,"focused":306}
+"x":{"he":57,"remained":305,"focused":306,"it":78,"will":63,"have":312,"a":8,"significant":18,"impact":313}
 }};

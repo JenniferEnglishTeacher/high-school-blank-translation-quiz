@@ -68,9 +68,10 @@ def awl_word(raw):  # = primary() in awl-learn.html
 # = learnForms in gept-jiejin-vocab-app.js
 LEARN_FORMS = {"6:relative": "relatives", "8:grape": "grapes", "10:dumpling": "dumplings", "15:CD": "CDs", "20:activity": "activities",
                "25:servant": "servants", "34:bug": "bugs", "35:goose": "geese", "36:wolf": "wolves", "37:bat": "bats"}
-# the quizzes' feedback examples (DEFS[…].ex) that still print both choices, such as "a task/mission"
-EXTRA = {1: "a mission with more urgency", 2: "He will stay focused", 3: "The teacher put emphasis on it. Can you link with this computer?",
-         5: "V", 7: "The band will release an album. V", 8: "to practice medicine", 10: "The cyberattack could pose a risk"}
+# words that only the quizzes' feedback examples (DEFS[…].ex) use, because the word list entry needs another form there
+EXTRA = {2: 'He remained focused. It will have a significant impact.',
+         3: 'The teacher always puts emphasis on it.',
+         7: 'She is disposed to agree. The band will release an album.'}
 
 
 def sentences():

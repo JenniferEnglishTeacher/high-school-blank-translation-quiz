@@ -451,9 +451,7 @@ window.WORD_POP={"e":[
 ["capability","n.","能力","the ability to do something"],
 ["devise","v.","設計發明","to invent or plan a method, system, or solution."],
 ["whereby","adv.","藉由","by which; through which"],
-["effectively","adv.","有效地","in a way that works well"],
-["pose","v.","擺姿勢","to sit or stand in a certain position for a photo or painting"],
-["risk","n.","風險","the possibility that something bad may happen"]
+["effectively","adv.","有效地","in a way that works well"]
 ],"s":{
 "0":{"the":0,"park":1,"adjacent":2,"to":3,"our":4,"house":5,"is":6,"always":7,"bustling":8,"with":9,"activity":10},
 "1":{"he":11,"agreed":12,"to":3,"come":13,"albeit":14,"reluctantly":15},
@@ -545,6 +543,5 @@ window.WORD_POP={"e":[
 "87":{"there":227,"are":200,"underlying":435,"issues":436,"that":92,"need":437,"to":3,"be":209,"addressed":438,"resolve":439,"the":0,"conflict":440},
 "88":{"the":0,"organization":441,"focuses":312,"on":293,"providing":21,"support":442,"to":3,"underprivileged":443,"children":444,"in":30,"community":193},
 "89":{"her":103,"skills":445,"were":50,"often":332,"underestimated":446,"but":174,"she":81,"proved":447,"capabilities":448},
-"90":{"they":16,"devised":449,"a":64,"plan":100,"whereby":450,"could":82,"achieve":323,"their":154,"goals":324,"more":241,"effectively":451},
-"x":{"the":0,"cyberattack":380,"could":82,"pose":452,"a":64,"risk":453}
+"90":{"they":16,"devised":449,"a":64,"plan":100,"whereby":450,"could":82,"achieve":323,"their":154,"goals":324,"more":241,"effectively":451}
 }};

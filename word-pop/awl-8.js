@@ -675,8 +675,7 @@ window.WORD_POP={"e":[
 ["visual","adj.","視覺的","relating to seeing"],
 ["effect","n.","影響；效果；結果","a change which is a result or consequence of an action or other cause"],
 ["movie","n.","電影","a story with moving pictures that you watch in a theater or on TV"],
-["stunning","adj.","極美的；令人震驚的","extremely beautiful or surprising"],
-["medicine","n.","醫學；醫藥","the study and treatment of illness"]
+["stunning","adj.","極美的；令人震驚的","extremely beautiful or surprising"]
 ],"s":{
 "0":{"they":0,"had":1,"to":2,"abandon":3,"their":4,"home":5,"due":6,"the":7,"natural":8,"disaster":9},
 "1":{"the":7,"abandoned":10,"building":11,"became":12,"a":13,"refuge":14,"for":15,"stray":16,"animals":17},
@@ -819,6 +818,5 @@ window.WORD_POP={"e":[
 "138":{"the":7,"virtual":659,"reality":660,"experience":661,"was":40,"incredibly":662,"realistic":663},
 "139":{"the":7,"small":664,"town":665,"is":80,"virtually":666,"unknown":667,"to":2,"outside":668,"world":192},
 "140":{"there's":188,"widespread":450,"agreement":621,"among":90,"experts":669,"about":670,"the":7,"cause":671,"of":29,"issue":83},
-"141":{"the":7,"visual":672,"effects":673,"in":23,"movie":674,"were":85,"stunning":675},
-"x":{"to":2,"practice":504,"medicine":676}
+"141":{"the":7,"visual":672,"effects":673,"in":23,"movie":674,"were":85,"stunning":675}
 }};

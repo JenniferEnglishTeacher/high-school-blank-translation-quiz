@@ -583,9 +583,7 @@ window.WORD_POP={"e":[
 ["surprise","v.","使驚訝；給…驚喜","to do something that someone did not expect"],
 ["police","n.","警察","the people whose job is to catch bad people and keep everyone safe"],
 ["find","v.","找到；發現；覺得","to see or get something you are looking for; to think or feel"],
-["counterfeit","adj.","偽造的","made to look real to trick people; fake"],
-["mission","n.","任務；使命","an important assignment given to a person or group, typically involving travel"],
-["urgency","n.","緊急；迫切","the need to act quickly"]
+["counterfeit","adj.","偽造的","made to look real to trick people; fake"]
 ],"s":{
 "0":{"after":0,"examining":1,"the":2,"data":3,"he":4,"needs":5,"to":6,"analyze":7,"results":8,"for":9,"trends":10},
 "1":{"his":11,"analysis":12,"of":13,"the":2,"novel":14,"was":15,"insightful":16,"and":17,"thorough":18},
@@ -724,6 +722,5 @@ window.WORD_POP={"e":[
 "134":{"he":4,"showed":341,"his":11,"proficiency":578,"in":91,"playing":503,"the":2,"piano":230},
 "135":{"many":131,"accidents":440,"occur":441,"on":116,"this":83,"road":579},
 "136":{"the":2,"occurrence":445,"of":13,"storm":124,"surprised":580,"everyone":81},
-"137":{"the":2,"police":581,"found":582,"many":131,"counterfeit":583,"bills":427,"in":91,"shop":566},
-"x":{"a":33,"mission":584,"with":35,"more":36,"urgency":585}
+"137":{"the":2,"police":581,"found":582,"many":131,"counterfeit":583,"bills":427,"in":91,"shop":566}
 }};
