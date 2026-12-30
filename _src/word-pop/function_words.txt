@@ -1,0 +1,172 @@
+the|art.|這（些）；那（些）；該|used before a noun when people know which one you mean
+a|art.|一（個）|used before a noun to mean one thing or person
+an|art.|一（個）（用於母音開頭的字前）|used instead of "a" before a vowel sound
+and|conj.|和；而且；然後|used to join words or ideas
+but|conj.|但是|used to add something different or surprising
+or|conj.|或者；否則|used to give another choice; if not
+so|conj. / adv.|所以；如此地；非常|for this reason; to such a great degree
+because|conj.|因為|for the reason that
+although|conj.|雖然；儘管|in spite of the fact that
+if|conj.|如果；是否|used to say that one thing depends on another; whether
+unless|conj.|除非|except if
+whether|conj.|是否；不論|used to talk about a choice between two possibilities
+while|conj.|當…的時候；然而|during the time that; but
+when|conj. / adv.|當…時；什麼時候|at the time that; at what time
+whenever|conj.|每當；無論何時|every time that; at any time
+where|adv. / conj.|哪裡；在…的地方|in or to what place; in the place that
+why|adv.|為什麼|for what reason
+how|adv.|如何；多麼|in what way; to what degree
+until|conj. / prep.|直到…（為止）|up to a certain time
+till|conj. / prep.|直到…（為止）|up to a certain time; until
+since|conj. / prep.|自從；既然；因為|from a time in the past until now; because
+once|adv. / conj.|一次；曾經；一旦|one time; in the past; as soon as
+than|conj. / prep.|比（用於比較）|used when you compare two things
+as|prep. / conj. / adv.|作為；當…時；像…一樣|in the job or role of; at the same time that; used to compare
+that|pron. / conj.|那個；（引導子句，不必翻譯）|used for a person or thing away from you; used to begin a clause
+this|pron. / adj.|這個|the thing or person that is near you
+these|pron. / adj.|這些|the things or people that are near you
+those|pron. / adj.|那些|the things or people that are away from you
+which|pron. / adj.|哪一個；（關係代名詞）那個…的|what one; used to give more information about a thing
+who|pron.|誰；（關係代名詞）…的人|what person; used to give more information about a person
+whose|pron. / adj.|誰的；（關係代名詞）那個人的|belonging to which person
+what|pron. / adj.|什麼|used to ask about something
+i|pron.|我|the person who is speaking
+me|pron.|我（受格）|the person who is speaking (object form)
+my|adj.|我的|belonging to me
+you|pron.|你；你們|the person or people being spoken to
+your|adj.|你的；你們的|belonging to you
+he|pron.|他|a boy, man, or male animal already mentioned
+him|pron.|他（受格）|a boy or man already mentioned (object form)
+his|adj. / pron.|他的|belonging to him
+himself|pron.|他自己|used when the man or boy who acts is also affected by the action
+she|pron.|她|a girl, woman, or female animal already mentioned
+her|pron. / adj.|她（受格）；她的|a girl or woman already mentioned (object form); belonging to her
+it|pron.|它；牠|a thing or an animal already mentioned
+its|adj.|它的；牠的|belonging to it
+we|pron.|我們|the speaker and one or more other people
+us|pron.|我們（受格）|the speaker and other people (object form)
+our|adj.|我們的|belonging to us
+they|pron.|他們；她們；它們|people, animals, or things already mentioned
+them|pron.|他們；她們；它們（受格）|people, animals, or things already mentioned (object form)
+their|adj.|他們的；她們的；它們的|belonging to them
+themselves|pron.|他們自己；它們自己|used when the people or things that act are also affected
+everyone|pron.|每個人；大家|every person
+everyone's|pron.|每個人的；大家的|belonging to every person
+everything|pron.|每件事物；一切|all things
+someone|pron.|某人；有人|a person, but you do not say who
+someone's|pron.|某人的|belonging to some person
+something|pron.|某事；某物|a thing, but you do not say what
+nothing|pron.|沒有任何東西；沒什麼|not anything
+nobody|pron.|沒有人|no person
+is|be v.|是；在（be 動詞，用於 he / she / it）|a form of "be"
+am|be v.|是；在（be 動詞，用於 I）|a form of "be"
+are|be v.|是；在（be 動詞，用於 you / we / they）|a form of "be"
+was|be v.|是；在（is / am 的過去式）|the past form of "is" and "am"
+were|be v.|是；在（are 的過去式）|the past form of "are"
+be|be v.|是；在；成為|used to say what someone or something is, or where they are
+been|be v.|是；去過（be 的過去分詞）|the past participle of "be"
+can|aux. v.|能夠；可以|to be able to; to be allowed to
+could|aux. v.|能夠（can 的過去式）；可以|the past form of "can"; used to say that something is possible
+will|aux. v.|將要；會|used to talk about the future
+would|aux. v.|將會（will 的過去式）；願意|the past form of "will"; used to be polite or to talk about something imagined
+should|aux. v.|應該|used to say what is right or what is a good idea
+must|aux. v.|必須；一定|used to say that something is necessary or very likely
+may|aux. v.|可能；可以|used to say that something is possible or allowed
+do|v. / aux. v.|做；（助動詞，幫助形成否定句和疑問句）|to perform an action; used to make negatives and questions
+does|v. / aux. v.|做；（助動詞 do，用於 he / she / it）|a form of "do"
+did|v. / aux. v.|做；（助動詞 do 的過去式）|the past form of "do"
+don't|aux. v.|不；不要（= do not）|short for "do not"
+didn't|aux. v.|沒有；不（= did not，過去式）|short for "did not"
+have|v. / aux. v.|有；吃；（have + 過去分詞）已經|to own or hold something; to eat; used to form the perfect tense
+has|v. / aux. v.|有；吃；（has + 過去分詞）已經|a form of "have" used with he, she, or it
+had|v. / aux. v.|有；吃（have 的過去式）；（had + 過去分詞）已經|the past form of "have"
+not|adv.|不；沒有|used to make a sentence negative
+to|prep.|到；向；給；（to + 原形動詞）去做…|in the direction of; used before the basic form of a verb
+of|prep.|…的；屬於|belonging to; connected with
+in|prep. / adv.|在…裡面；在（月、年、地區）|inside; during a period of time or within an area
+on|prep. / adv.|在…上面；在（某一天）；關於|touching the top of something; used with days and dates; about
+at|prep.|在（地點、時間點）|used to show an exact place or time
+for|prep.|為了；給；持續（一段時間）|intended to help or be given to; lasting a period of time
+from|prep.|從；來自|starting at a place, time, or person
+with|prep.|和…一起；用；帶有|together; using something; having
+without|prep.|沒有；不用|not having or not using
+by|prep. / adv.|被；藉由；在…旁邊；在…之前|used to show who or what does something; beside; not later than
+about|prep. / adv.|關於；大約|on the subject of; a little more or less than
+after|prep. / conj.|在…之後|later than; following
+before|prep. / conj.|在…之前|earlier than
+during|prep.|在…期間|through the whole of a period of time, or at some point in it
+between|prep.|在（兩者）之間|in the space or time that separates two things
+among|prep.|在（三者以上）之中|in the middle of a group; included in a group
+across|prep. / adv.|橫越；穿過；遍及|from one side to the other
+along|prep. / adv.|沿著；一起|following the line of something long
+around|prep. / adv.|圍繞；到處；大約|on all sides of; in many parts of; about
+against|prep.|反對；對抗；靠著|not agreeing with; playing or fighting another side; touching for support
+above|prep. / adv.|在…上方；高於|higher than something
+over|prep. / adv.|在…上方；越過；超過；結束|above or across something; more than; finished
+under|prep. / adv.|在…下面；在…之下；少於|below something; less than
+below|prep. / adv.|在…下方；低於|lower than something
+beneath|prep.|在…下方；在…之下|under or lower than something
+beside|prep.|在…旁邊|next to
+behind|prep. / adv.|在…後面；落後|at the back of; later or slower than others
+inside|prep. / adv.|在…裡面；在室內|in or into a place, room, or container
+outside|prep. / adv.|在…外面；在戶外|not in a building or room, but near it; out of
+into|prep.|進入…裡面；變成|to the inside of; used to show a change
+onto|prep.|到…上面|to a position on something
+off|prep. / adv.|離開；從…掉落；關掉；休假|away from a place or surface; not on; not at work
+out|adv. / prep.|向外；在外；出來|away from the inside of a place; not at home
+up|adv. / prep.|向上；起來；完全地|toward a higher place; into an upright position; completely
+down|adv. / prep.|向下；沿著|toward a lower place; along
+through|prep. / adv.|穿過；經由；從頭到尾|from one side to the other; by means of; from beginning to end
+throughout|prep.|遍及；從頭到尾|in every part of; during the whole time
+toward|prep.|朝向；對於|in the direction of
+near|prep. / adj. / adv.|在…附近；近的|not far from; close
+like|prep. / v.|像；喜歡|similar to; to enjoy or find pleasant
+unlike|prep.|不像；和…不同|different from
+despite|prep.|儘管；不管|without being affected by; even though there is
+upon|prep.|在…之上（= on，較正式）；一…就|a more formal word for "on"; as soon as something happens
+within|prep.|在…之內|inside a period of time, a distance, or an area
+per|prep.|每一（個）|for each
+due|adj.|到期的；（due to）由於|expected at a certain time; "due to" means because of
+plus|prep. / conj.|加上；外加|added to; and also
+minus|prep.|減去；（溫度）零下|less a number; below zero
+some|adj. / pron.|一些；某個|an amount or number that is not exact
+any|adj. / pron.|任何的；一些|one or more, it does not matter which; used in questions and negatives
+all|adj. / pron. / adv.|所有的；全部；完全地|every one or the whole of something; completely
+every|adj.|每一個|each one of a group
+each|adj. / pron.|每個；各自|every one, thought of separately
+both|adj. / pron.|兩者都|the two of them
+either|adj. / conj.|（兩者中）任一；（either…or）不是…就是|one or the other of two
+nor|conj.|也不|and not
+no|adj. / adv.|沒有；不|not any; used to give a negative answer
+another|adj. / pron.|另一個；再一個|one more; a different one
+such|adj.|如此的；這樣的|of this kind; so great
+half|n. / adj.|一半；半個|one of two equal parts
+there|adv.|那裡；（there is / are）有|in or to that place; used to say that something exists
+one|num. / pron.|一；一個（人或物）|the number 1; a person or thing
+two|num.|二；兩個|the number 2
+three|num.|三；三個|the number 3
+four|num.|四；四個|the number 4
+five|num.|五；五個|the number 5
+six|num.|六；六個|the number 6
+seven|num.|七；七個|the number 7
+eight|num.|八；八個|the number 8
+nine|num.|九；九個|the number 9
+ten|num.|十；十個|the number 10
+eleven|num.|十一|the number 11
+twelve|num.|十二|the number 12
+fourteen|num.|十四|the number 14
+fifteen|num.|十五|the number 15
+eighteen|num.|十八|the number 18
+twenty|num.|二十|the number 20
+thirty|num.|三十|the number 30
+sixty|num.|六十|the number 60
+eighty|num.|八十|the number 80
+zero|num.|零；零度|the number 0
+hundred|num.|一百|the number 100
+thousand|num.|一千|the number 1,000
+million|num.|一百萬|the number 1,000,000
+one's|pron.|某人的；自己的|belonging to a person in general
+there's|—|有…（= there is）|there is
+mine|pron.|我的（東西）|the one or ones belonging to me
+might|aux.|可能；或許|used to say that something is possible
+canned|adj.|罐裝的|kept in a can

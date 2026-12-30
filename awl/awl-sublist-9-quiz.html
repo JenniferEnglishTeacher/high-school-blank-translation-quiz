@@ -290,52 +290,6 @@ body {
 
 .card-body { padding: 24px 24px 20px; }
 
-/* ══════════════════════════════════
-   WORD HELPER (DICTIONARY)
-══════════════════════════════════ */
-.word-helper {
-  background: #fffbf0;
-  border: 1px solid var(--color-accent-light);
-  border-left: 4px solid var(--color-accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  margin-bottom: 18px;
-  font-size: 0.88rem;
-  line-height: 1.6;
-  display: none;
-  animation: fadeIn 0.2s ease;
-}
-.word-helper.active { display: block; }
-.helper-word {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--color-accent);
-  font-size: 1rem;
-  margin-bottom: 3px;
-}
-.helper-word-text { flex: 1; }
-.helper-tts-btn {
-  background: var(--color-accent);
-  border: none;
-  border-radius: 50%;
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  cursor: pointer;
-  font-size: 0.8rem;
-  flex-shrink: 0;
-  transition: background 0.18s, transform 0.12s;
-}
-.helper-tts-btn:hover { background: #a87825; transform: scale(1.1); }
-.helper-tts-btn.speaking { background: var(--color-primary); }
-.helper-pos { color: var(--color-muted); font-style: italic; font-size: 0.82rem; margin-bottom: 2px; }
-.helper-def { color: var(--color-text); }
-.helper-loader { color: var(--color-muted); font-style: italic; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ══════════════════════════════════
@@ -759,18 +713,6 @@ body {
         </div>
         <div class="card-body">
 
-          <!-- Word Helper -->
-          <div class="word-helper" id="wordHelper">
-            <div class="helper-word" id="helperWord">
-              <span class="helper-word-text" id="helperWordText"></span>
-              <button class="helper-tts-btn" id="helperTtsBtn" title="Listen to pronunciation">
-                <i class="fas fa-volume-high"></i>
-              </button>
-            </div>
-            <div class="helper-pos"  id="helperPos"></div>
-            <div class="helper-def"  id="helperDef"></div>
-          </div>
-
           <!-- POS badge + Passage -->
           <div class="pos-badge" id="posBadge">
             POS: <span class="pos-val" id="posVal"></span>
@@ -798,7 +740,7 @@ body {
       </div>
       <div class="hint-text">
         <i class="fas fa-hand-pointer"></i>
-        Click any word in the passage to look up its definition
+        滑鼠移到（或點一下）句子裡的任何一個字，旁邊就會出現中英文解釋並唸出來
       </div>
     </div>
 
@@ -853,6 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
+<script src="../word-pop/word-pop.js?v=20261231-1"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -3553,29 +3496,14 @@ function getDistractors(correctKey, count) {
       picked.push(fallback.pop()[0]);
   }
   return picked;
-}// Stop words skipped for lookup
-const STOP_WORDS = new Set([
-  "a","an","the","this","that","these","those","it","its","i","we","you","he","she","they",
-  "is","are","was","were","be","been","being","have","has","had","do","does","did",
-  "will","would","could","should","may","might","must","can","shall",
-  "and","but","or","nor","so","yet","for","at","by","in","on","to","of","up","as","into",
-  "if","all","not","no","any","my","our","your","his","her","their","its",
-  "from","with","about","than","then","also","very","just","more","most","such","too","even",
-  "what","which","who","whom","how","when","where","why","after","before","because","during",
-  "over","under","still","only","each","both","few","many","same","other","new","first","last","s"
-]);
+}
 
+// Every word in the passage can be looked up (../word-pop/word-pop.js); the blank stays a blank
 function renderPassage(text) {
-  return text.split(/(\s+)/).map(part => {
-    if (/^\s+$/.test(part)) return part;
-    if (/_/.test(part)) return part.replace(/_+/g, `<span class="word blank-word">__________</span>`);
-    const clean  = part.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g, "");
-    const prefix = part.match(/^[^a-zA-Z]*/)[0];
-    const suffix = part.match(/[^a-zA-Z]*$/)[0];
-    if (!clean || clean.length < 2) return part;
-    if (STOP_WORDS.has(clean.toLowerCase())) return part;
-    return `${prefix}<span class="word" data-word="${clean.toLowerCase()}" onclick="lookupWord(this)">${clean}</span>${suffix}`;
-  }).join("");
+  return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
+}
+function popWords(el, key) {
+  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -3669,14 +3597,12 @@ function renderQuestion() {
   document.getElementById("qNumber").textContent        = `Question ${currentQ + 1}`;
   document.getElementById("scoreDisplay").textContent   = score;
 
-  // Reset word helper
-  document.getElementById("wordHelper").classList.remove("active");
-
   // POS badge
   document.getElementById("posVal").textContent = def.pos || "";
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
+  popWords(document.getElementById("passageText"), key);
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];
@@ -3713,180 +3639,6 @@ function renderQuestion() {
   card.style.animation = "none";
   void card.offsetWidth;
   card.style.animation = "slideUp 0.35s ease";
-}
-
-// ══════════════════════════════════════════════════════
-//  BUILT-IN MINI DICTIONARY (common English words + CN)
-//  Used as fallback when a word is not in DEFS
-// ══════════════════════════════════════════════════════
-// ══════════════════════════════════════════════════════
-//  DICTIONARY LOOKUP — DEFS first, then Free Dict API + MyMemory CN translation
-// ══════════════════════════════════════════════════════
-//  WORD HELPER / DICTIONARY LOOKUP
-//  Layer 1: DEFS (this unit's vocab, instant)
-//  Layer 2: Free Dictionary API → English definition
-//  Layer 3: MyMemory API → 繁體中文 translation
-// ══════════════════════════════════════════════════════
-//  WORD HELPER / DICTIONARY LOOKUP
-//  Layer 1 : DEFS (this unit's vocab — instant)
-//  Layer 2 : Google Translate API → 繁中 + EN definitions
-//  Layer 3 : Free Dictionary API → EN definition (fallback)
-// ══════════════════════════════════════════════════════
-//  WORD HELPER / DICTIONARY LOOKUP
-//  Layer 1: DEFS (this unit's vocab — instant, always works)
-//  Layer 2: Google Translate API (CN + EN definition attempt)
-//  Layer 3: Cambridge Dictionary button (guaranteed fallback)
-// ══════════════════════════════════════════════════════
-async function lookupWord(el) {
-  var raw = el.dataset.word;
-  lookedUp.add(raw);
-
-  var helper = document.getElementById("wordHelper");
-  helper.classList.add("active");
-  document.getElementById("helperWordText").textContent = raw;
-  document.getElementById("helperPos").textContent = "";
-  document.getElementById("helperDef").innerHTML =
-    '<span class="helper-loader"><i class="fas fa-spinner fa-spin"></i> Looking up\u2026</span>';
-
-  // Rewire TTS button
-  var oldBtn = document.getElementById("helperTtsBtn");
-  var newBtn = oldBtn.cloneNode(true);
-  oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-  newBtn.addEventListener("click", function() {
-    newBtn.classList.add("speaking");
-    speakWordOnly(raw, function() { newBtn.classList.remove("speaking"); });
-  });
-
-  function showResult(posText, enText, cnText) {
-    document.getElementById("helperPos").textContent = posText;
-    document.getElementById("helperDef").innerHTML =
-      '<span style="color:#1c1c1c;display:block;margin-bottom:3px">' + enText + '</span>' +
-      '<span style="color:#6a4c93;font-family:\'Noto Serif TC\',serif;font-size:0.9rem">' + cnText + '</span>';
-  }
-
-  // Cambridge Dictionary link — guaranteed to work everywhere
-  var cambridgeUrl = "https://dictionary.cambridge.org/dictionary/english/" + encodeURIComponent(raw);
-  var cambridgeBtn =
-    '<a href="' + cambridgeUrl + '" target="_blank" rel="noopener" ' +
-    'style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;' +
-    'padding:5px 12px;background:#1a3a5c;color:#fff;border-radius:6px;' +
-    'font-size:0.8rem;text-decoration:none;font-weight:600;">' +
-    '<i class="fas fa-book-open"></i> Open in Cambridge Dictionary</a>';
-
-  function showWithLink(posText, enText, cnText) {
-    document.getElementById("helperPos").textContent = posText;
-    document.getElementById("helperDef").innerHTML =
-      '<span style="color:#1c1c1c;display:block;margin-bottom:3px">' + enText + '</span>' +
-      '<span style="color:#6a4c93;font-family:\'Noto Serif TC\',serif;font-size:0.9rem;display:block">' + cnText + '</span>' +
-      cambridgeBtn;
-  }
-
-  function showLinkOnly() {
-    document.getElementById("helperPos").textContent = "";
-    document.getElementById("helperDef").innerHTML =
-      '<span style="color:var(--color-muted);font-size:0.85rem;display:block;margin-bottom:4px">' +
-      '\u81ea\u52d5\u67e5\u8a62\u5931\u6557\uff0c\u8acb\u9ede\u64ca\u4e0b\u65b9\u6309\u9215\u67e5\u8a62\u5b8c\u6574\u5b57\u5178\uff1a</span>' +
-      cambridgeBtn;
-  }
-
-  // Strip suffix to get base form
-  function baseForm(w) {
-    if (/ied$/i.test(w))           return w.replace(/ied$/i, "y");
-    if (/ies$/i.test(w))           return w.replace(/ies$/i, "y");
-    if (/ves$/i.test(w))           return w.replace(/ves$/i, "f");
-    if (/(\w{4,})ness$/i.test(w))  return w.replace(/ness$/i, "");
-    if (/(\w{4,})tion$/i.test(w))  return w.replace(/tion$/i, "");
-    if (/(\w{4,})edly$/i.test(w))  return w.replace(/edly$/i, "e");
-    if (/(\w{4,})ing$/i.test(w))   return w.replace(/ing$/i, "");
-    if (/(\w{4,})ings$/i.test(w))  return w.replace(/ings$/i, "");
-    if (/(\w{4,})ed$/i.test(w))    return w.replace(/ed$/i, "");
-    if (/(\w{3,})ers?$/i.test(w))  return w.replace(/ers?$/i, "");
-    if (/(\w{4,})ment$/i.test(w))  return w.replace(/ment$/i, "");
-    if (/(\w{4,})ally$/i.test(w))  return w.replace(/ally$/i, "al");
-    if (/(\w{4,})ly$/i.test(w))    return w.replace(/ly$/i, "");
-    if (/(\w{3,})es$/i.test(w))    return w.replace(/es$/i, "");
-    if (/(\w{3,})s$/i.test(w))     return w.replace(/s$/i, "");
-    return w;
-  }
-
-  // ── Layer 1: DEFS (this unit's vocab words) ──────────────────────────────
-  var defsKey = Object.keys(DEFS).find(function(k) {
-    var dw = ((DEFS[k] && DEFS[k].word) || k).toLowerCase();
-    return dw === raw || dw.startsWith(raw + " ");
-  });
-  if (defsKey) {
-    showResult(DEFS[defsKey].pos, DEFS[defsKey].en, DEFS[defsKey].cn);
-    return;
-  }
-
-  // ── Layer 2: Google Translate API ────────────────────────────────────────
-  // Uses the lightweight client=gtx endpoint — no API key, CORS-enabled,
-  // works from browsers worldwide. dt=t gives translation, dt=md gives definitions.
-  var lookupWord = (baseForm(raw) !== raw) ? baseForm(raw) : raw;
-  var gtUrl = "https://translate.googleapis.com/translate_a/single" +
-              "?client=gtx&sl=en&tl=zh-TW&dt=t&dt=md&q=" + encodeURIComponent(lookupWord);
-  try {
-    var res = await fetch(gtUrl);
-    if (res && res.ok) {
-      var data = await res.json();
-      // data[0][0][0] = Chinese translation
-      var cn = "";
-      try { cn = (data[0] && data[0][0] && data[0][0][0]) ? data[0][0][0] : ""; } catch(e2) {}
-      if (cn && (cn.toLowerCase() === lookupWord || /^[\x00-\x7F\s]+$/.test(cn))) cn = "";
-
-      // data[12] = definitions: [[POS, [[def,...],...]],...]
-      var pos = "", en = "";
-      try {
-        if (data[12] && data[12][0]) {
-          pos = data[12][0][0] ? "(" + data[12][0][0] + ")" : "";
-          if (data[12][0][1] && data[12][0][1][0]) en = data[12][0][1][0][0] || "";
-        }
-      } catch(e3) {}
-
-      if (cn || en) {
-        var enShow  = en  || '<em style="font-size:0.82rem">\uff08\u82f1\u6587\u5b9a\u7fa9\u8acb\u5c55\u958b\u5b57\u5178\uff09</em>';
-        var cnShow  = cn  || '<em style="font-size:0.82rem">\uff08\u4e2d\u6587\u7ffb\u8b6f\u8acb\u5c55\u958b\u5b57\u5178\uff09</em>';
-        showWithLink(pos, enShow, cnShow);
-        return;
-      }
-    }
-  } catch(e) { /* fall through to Layer 3 */ }
-
-  // ── Layer 3: Free Dictionary API (second attempt) ────────────────────────
-  try {
-    var fdUrl = "https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(lookupWord);
-    var fdRes = await fetch(fdUrl);
-    if (fdRes && fdRes.ok) {
-      var fdData = await fdRes.json();
-      if (fdData && fdData[0] && fdData[0].meanings && fdData[0].meanings[0]) {
-        var m   = fdData[0].meanings[0];
-        var def = (m.definitions && m.definitions[0] && m.definitions[0].definition) || "";
-        if (def) {
-          var fdPos = m.partOfSpeech ? "(" + m.partOfSpeech + ")" : "";
-          showWithLink(fdPos, def, '<em style="font-size:0.82rem">\uff08\u4e2d\u6587\u7ffb\u8b6f\u8acb\u5c55\u958b\u5b57\u5178\uff09</em>');
-          return;
-        }
-      }
-    }
-  } catch(e) { /* fall through */ }
-
-  // ── Final fallback: Cambridge Dictionary link ────────────────────────────
-  showLinkOnly();
-}
-
-
-// Speaks a single word at slow rate, fires callback on end/error
-function speakWordOnly(word, onDone) {
-  window.speechSynthesis.cancel();
-  const utt  = new SpeechSynthesisUtterance(word);
-  utt.lang   = "en-US";
-  utt.rate   = 0.78;   // slower so pronunciation is clear
-  const voices = window.speechSynthesis.getVoices();
-  const female = voices.find(v => v.lang === "en-US" && /female|woman|samantha|karen|victoria|zira/i.test(v.name));
-  if (female) utt.voice = female;
-  utt.onend   = onDone || (() => {});
-  utt.onerror = onDone || (() => {});
-  window.speechSynthesis.speak(utt);
 }
 
 // ══════════════════════════════════════════════════════
@@ -3985,6 +3737,7 @@ function buildFeedback(q) {
 
     const exSpan = document.createElement("span");
     exSpan.textContent = exText;
+    popWords(exSpan, wk);
     exRow.appendChild(exSpan);
     item.appendChild(exRow);
 
@@ -4122,6 +3875,7 @@ function restartQuiz() {
 try{const p=JSON.parse(localStorage.getItem('jenniferQuizStudentProfileV1')||'{}');if(p.studentName)document.getElementById('nameInput').value=p.studentName;}catch(e){}
 // Init
 window.speechSynthesis.getVoices();
+WordPop.load("awl-9");
 // Set pool count on splash (fallback if DOMContentLoaded already fired)
 if (document.getElementById("poolCount")) {
   document.getElementById("poolCount").textContent = QUESTION_POOL.length;
