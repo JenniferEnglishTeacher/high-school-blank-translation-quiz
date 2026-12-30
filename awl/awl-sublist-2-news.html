@@ -9,14 +9,14 @@ input[type=text]{font:inherit;padding:10px 12px;border:1px solid #94a3b8;border-
 .score{font-size:34px;font-weight:800;color:#172554}.fb{padding:10px 12px;border-radius:9px;margin:10px 0}.good{background:#e9f7ef;color:#17613b}.bad{background:#fff0ef;color:#9f2f27}.info{background:#eff6ff;color:#1e3a8a}.keyrow{padding:9px 0;border-top:1px solid #e2e8f0}.hidden{display:none!important}
 @media(max-width:520px){.passage{font-size:17px}.w{padding:7px 9px;font-size:15px}.words{max-height:28vh}.blank{min-width:92px}}
 </style></head><body><header class="top"><b>AWL · Sublist 2</b><a href="../dashboard.html#vocab-awl">← Dashboard</a></header><main class="wrap">
-<section id="setup"><div class="card hero"><h1>Sublist 2｜News Fill-in-the-Blanks 時事短文填空</h1><p>用 Sublist 2 的困難單字完成新聞短文。先點空格，再點下方的單字，不必打字。</p><p class="muted small">4 篇短文＋1 組句子｜共 65 格｜每個字用一次｜每篇完成後成績自動寫入試算表</p></div>
+<section id="setup"><div class="card hero"><h1>Sublist 2｜News Fill-in-the-Blanks 時事短文填空</h1><p>用 Sublist 2 的困難單字完成新聞短文。先點空格，再點下方的單字，不必打字。滑鼠移到（或點一下）短文裡的任何一個字，旁邊就會出現中英文解釋並唸出來。</p><p class="muted small">4 篇短文＋1 組句子｜共 65 格｜每個字用一次｜每篇完成後成績自動寫入試算表</p></div>
 <div class="card"><label for="name"><b>姓名 Name</b></label><br><input type="text" id="name" autocomplete="name"><div id="nameErr" class="err hidden" role="alert">請先輸入姓名 Please enter your name first.</div><div id="pick" class="pick"></div></div>
 <div class="card small"><b>新聞來源 Sources</b>（查證日期 <span id="checked"></span>；古巴情勢與梁傑財案仍在發展中）<div id="sources" class="muted"></div></div></section>
 <section id="play" class="hidden"><div class="card"><h2 id="title"></h2><div id="result" class="hidden" aria-live="polite"></div><div id="passage" class="passage"></div></div>
 <div id="bank" class="bank"><div id="words" class="words"></div><div class="row"><button class="btn gold" id="check">對答案 Check</button><button class="btn line" id="clear">清除這格</button><label class="small"><input type="checkbox" id="hint"> 顯示中文提示</label><span id="left" class="muted small"></span></div><div id="warn" class="err small hidden" role="alert"></div></div>
 <div id="key" class="card hidden"></div><div class="row"><button class="btn line" id="back">← 選其他短文</button></div></section>
 </main>
-<script src="awl-sublist-2-news-data.js?v=20261229-1"></script><script src="../mistake-kit.js?v=20261106-3"></script>
+<script src="awl-sublist-2-news-data.js?v=20261229-1"></script><script src="../mistake-kit.js?v=20261106-3"></script><script src="../word-pop/word-pop.js?v=20261231-1"></script>
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwiWtLGgnt5VYftXgQRwWY0wZrT9CcFYJcFJaGNbMttBbUydyeHonbJCYkN3Y1UOU-4/exec",QKEY="awlQuizResultQueueV1",PKEY="jenniferQuizStudentProfileV1",BKEY="awlSublist2NewsBestV1";
 const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -35,6 +35,7 @@ function begin(){blanks=cur.paras.flat().filter(x=>typeof x==="object");fill={};
 function draw(){$("passage").replaceChildren(...cur.paras.map(par=>{const p=el("p");par.forEach(x=>{if(typeof x==="string"){p.append(x);return}
 const b=el("button","blank");b.type="button";b.dataset.n=x.n;b.append(el("span","no","("+x.n+")"),fill[x.n]?plain(fill[x.n]):"\u00a0");b.setAttribute("aria-label","第 "+x.n+" 格 "+(fill[x.n]||"未填"));
 if(done){b.disabled=true;const ok=fill[x.n]===x.a;b.classList.add(ok?"ok":"no-ok");p.append(b);if(!ok)p.append(el("span","fix"," → "+plain(x.a)+" "))}else{if(sel===x.n)b.classList.add("on");b.onclick=()=>{sel=x.n;draw()};p.append(b)}});return p}));
+[...$("passage").children].forEach((p,i)=>WordPop.wrap(p,cur.id+"-"+i));
 if(done)return;const used=new Set(Object.values(fill)),hint=$("hint").checked;
 $("words").replaceChildren(...[...blanks].sort((a,b)=>a.a.toLowerCase()<b.a.toLowerCase()?-1:1).map(x=>{const b=el("button","w"+(used.has(x.a)?" used":""),x.a);b.type="button";if(hint)b.append(el("small","",x.zh));b.onclick=()=>put(x.a);return b}));
 $("left").textContent="已填 "+Object.keys(fill).length+" / "+blanks.length}
@@ -54,6 +55,7 @@ if(!navigator.onLine){queue(p);st.textContent="目前沒有網路，成績已暫
 st.textContent="成績送出中…";send(p).then(()=>{st.className="fb good";st.textContent="成績已送出！"},()=>{queue(p);st.className="fb bad";st.textContent="送出失敗，成績已暫存，下次開啟時會自動重送。"})}
 function sentence(par,b){let s="";par.forEach(x=>{s+=typeof x==="string"?x:x===b?"\u0001":plain(x.a)});return(s.replace(/U\.S\./g,"U\u0002S\u0002").match(/[^.!?]*\u0001[^.!?]*[.!?”]*/)||[s])[0].replace(/\u0002/g,".").replace("\u0001","________").trim()}
 $("check").onclick=check;$("clear").onclick=()=>{delete fill[sel];draw()};$("hint").onchange=draw;$("back").onclick=()=>{$("play").classList.add("hidden");$("setup").classList.remove("hidden");menu();scrollTo(0,0)};
+WordPop.load("awl-2-news");
 MistakeKit.init({title:"AWL Sublist 2 News Fill-in-the-Blanks",bar:false});
 $("name").value=load(PKEY,{}).studentName||"";$("checked").textContent=NEWS_CHECKED;
 SOURCES.forEach(([t,l])=>{const d=el("div","",t+"： ");l.forEach(([n,u],i)=>{const a=el("a","",n);a.href=u;a.target="_blank";a.rel="noopener";d.append(i?"、":"",a)});$("sources").append(d)});menu();

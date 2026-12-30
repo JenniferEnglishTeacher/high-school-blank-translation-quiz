@@ -1,0 +1,3 @@
+awl-5:x:v|V|n.|代表「原形動詞」（這個片語後面接動詞）|a verb goes here
+awl-7:x:v|V|n.|代表「原形動詞」（這個片語後面接動詞）|a verb goes here
+awl-8:x:medicine|medicine|n.|醫學；醫藥|the study and treatment of illness

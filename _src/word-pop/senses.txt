@@ -1,0 +1,676 @@
+# word|pos|中文|English: extra senses that the word lists lack. They compete with the lists' entries (best match with the sentence's 中文 wins) and win ties.
+back|adv.|回；向後；以前|to the place or state before; away from the front
+back|v.|後退；支持|to move backward; to support
+might|aux.|可能；或許|used to say that something is possible
+mine|pron.|我的（東西）|the one or ones belonging to me
+bake|v.|烘烤；烘焙|to cook in an oven without extra fat
+backpack|v.|背包旅行|to travel with your things in a backpack
+band|v.|用帶子箍住|to put a strip of metal or cloth around something
+band|n.|樂團；帶子（band-aid OK 繃）|a group of musicians; a strip of material
+basic|n.|基礎；基本知識（basics）|the most important facts or skills
+bedding|n. / adj.|寢具（的）|sheets and covers for a bed
+blistering|adj.|炙熱的|extremely hot
+blank|n.|空格；空白處|an empty space to write in
+boil|n.|沸騰|the state of boiling
+bouncy|adj.|有彈性的|able to bounce well
+breach|v.|（鯨魚）躍出水面；違反|(of a whale) to jump out of the water; to break a rule
+brimmed|adj.|有帽簷的|(of a hat) having an edge that sticks out
+burn|n.|燒傷；燙傷|an injury caused by heat
+burst|adj.|破裂的|broken open
+cap|v.|覆蓋頂部（snow-capped 山頂積雪的）|to cover the top of something
+cap|n.|便帽；蓋子|a soft hat; a cover for a pen or bottle
+carve|v.|雕刻|to cut a shape into something hard
+carving|v.|雕刻（carve 的 -ing 形）|cutting a shape into something
+center|v.|以…為中心；集中於（center on）|to have something as the main subject
+check|n.|檢查；支票|a look to make sure that something is right; a paper used to pay
+check|v.|檢查；（check out）退房；結帳|to look carefully to make sure; "check out" = to leave a hotel
+click|v.|點擊；發出喀噠聲|to press a mouse button; to make a short sharp sound
+contrary|adj. / adv.|相反的（contrary to 與…相反）|completely different from something
+converse|n.|相反的情況；反過來說|the opposite of a statement
+courtesy|adj. / n.|禮貌；優待的（courtesy seat 博愛座）|polite behavior; given to help others
+cross|n.|十字；十字架（Red Cross 紅十字會）|a mark or shape like + or x
+cross|adj.|跨越…的（cross-border 跨國界的）|going from one side to the other
+dampen|v.|弄濕|to make slightly wet
+demographic|n.|人口統計資料|facts about the people in an area
+detail|v.|詳細說明|to give all the facts about something
+empty|v.|（河流）流入；倒空|(of a river) to flow into; to take everything out
+even|adj.|均勻的；平坦的；偶數的|equal in size or amount; flat
+feel|n.|觸感；感覺|the way something feels when you touch it
+flick|n. / v.|輕彈；快速揮動|a quick, light movement
+forensics|n.|鑑識科學|scientific methods used to solve crimes
+frank|n.|法蘭克（人名）|a man's name
+freeze|n. / v.|嚴寒期；結冰|a time of very cold weather; to turn to ice
+frosted|adj.|裹糖霜的；結霜的|covered with sweet icing or with frost
+frost|n.|霜；（Robert Frost）佛洛斯特，美國詩人|thin ice on cold surfaces; Robert Frost, an American poet
+fry|v. / n.|油炸；煎（stir-fry 快炒）|to cook in hot oil
+general|n.|將軍|a very important army officer
+grand|adj.|宏偉的；重大的（Grand Prix 大獎賽）|large and important
+green|n.|（高爾夫）果嶺；綠色|the smooth grass around a golf hole; a color
+help|n.|幫助|the act of helping
+herald|n.|傳令官；預兆|a person who carried messages for a king; a sign of something coming
+higher|adv.|更高地|to a greater height
+hoard|v.|囤積；儲藏|to collect and keep a large amount of something secretly
+hold|n.|握住；暫停（on hold 暫緩）|the act of holding; "on hold" = delayed
+hollow|v.|挖空|to make a hole inside something
+homing|adj.|能返回原地的（homing pigeon 信鴿）|(of a bird) able to find its way home
+jump|n.|跳；跳躍（high jump 跳高）|the act of jumping
+kick|n.|踢（penalty kick 罰球）|the act of hitting with the foot
+kick|v.|踢；（kick off）開球、開始|to hit with the foot; "kick off" = to start
+lead|adj.|主要的；領頭的|most important; main
+lean|v.|傾向；倚靠；傾斜|to have a tendency toward; to bend or rest against
+less|adv.|較少；較不|not so much
+load|n.|一批（衣物、貨物）；負荷|an amount carried or washed at one time
+look|n.|外觀；看一眼|the way something appears; the act of looking
+loom|v.|逼近；隱約出現|to seem close and worrying
+march|n.|遊行；行進|an organized walk by many people to show their opinion
+mate|n.|（動物的）配偶；（澳洲用語）朋友|an animal's partner; (in Australia) a friend
+matter|adv.|（no matter）不論|"no matter what" = whatever happens
+matter|n.|事情；物質（no matter 不論；dark matter 暗物質）|a subject or problem; what everything is made of
+meet|n.|運動會|a sports competition
+meet|v.|遇見；達到（要求）|to see and speak to someone; to reach what is needed
+mold|n.|黴菌；模子|a soft green or gray growth on old food or wet walls
+near|v.|接近|to come closer to
+neighboring|adj.|鄰近的|next to or near each other
+north|adj.|北方的；北部的|in or from the north
+official|n.|官員|a person with a position of authority in the government
+one's|pron.|某人的；自己的|belonging to a person in general
+open|adj. / adv.|開著的；開放的|not closed
+override|n.|手動控制（裝置）|a control used instead of an automatic one
+package|v.|包裝|to put into a box or wrapping to be sold
+page|n.|頁|one side of a sheet of paper in a book
+pair|v.|搭配|to put two things together
+pine|n. / adj.|松樹；松木（的）|a tall tree with needle leaves; its wood
+point|v.|指向；指著|to show something with your finger; to face a direction
+point|n.|重點；點；分數|the main idea; an exact place; a unit in a score
+polish|adj.|波蘭的（Polish）|from or connected with Poland
+pop|v.|爆開；砰地一聲打開（popped corn 爆米花）|to burst with a short sound
+pound|v.|用力敲打|to hit hard many times
+powdered|adj.|粉狀的（powdered sugar 糖粉）|in the form of powder
+power|v.|供電；提供動力|to give energy to a machine
+powered|v.|由…供電的；以…為動力|given energy by
+pride|v.|（pride oneself on）以…自豪|to be proud of something you do well
+pride|n.|驕傲；自豪；獅群|the feeling of being proud; a group of lions
+prior|adj. / adv.|之前的（prior to 在…之前）|before
+range|v.|（範圍）從…到…|to be between two limits
+reach|n.|伸手可及的範圍|the distance you can stretch your arm
+reflect|v.|反射；反映|to send back light; to show
+remote|adj. / adv.|遙控的；偏遠的|controlled from a distance; far from towns
+ride|n.|搭乘；騎乘|a trip in a vehicle or on an animal
+robed|adj.|穿著長袍的|wearing a long, loose piece of clothing
+round|n.|一輪；一回合|one stage of a competition or process
+run|n.|跑步；（hit-and-run）肇事逃逸|the act of running; "hit-and-run" = leaving after a car accident
+rush|adj. / n.|匆忙（的）；（rush hour）尖峰時間|hurry; "rush hour" = the busiest traffic time
+safe|n.|保險箱|a strong metal box for money and valuable things
+school|n.|學校|a place where children learn
+shake|v.|搖動；震動|to move quickly from side to side
+shipwreck|v.|使遭遇船難|to destroy a ship at sea
+sick|n.|病人（the sick）|"the sick" = people who are ill
+side|adj.|側面的；旁邊的|at the side
+sideline|n.|場邊；邊線|the line along the side of a sports field
+slanted|adj.|傾斜的|not level; leaning to one side
+soled|adj.|有…鞋底的|having a bottom part of a certain kind (of shoes)
+sound|adj. / adv.|酣睡地（sound asleep 熟睡）；健全的|"sound asleep" = sleeping deeply; in good condition
+specific|n.|細節；詳情（specifics）|the exact details
+stand|n.|架子；證人席；攤位；站立|a thing for holding objects; the place where you speak in court; a stall
+stand|v.|站立；忍受|to be on your feet; to accept something unpleasant
+start|n.|開始|the beginning
+stay|n.|停留期間|a period of living somewhere
+stick|adj.|（non-stick）不沾的|"non-stick" = that food does not stick to
+stir|adj.|（stir-fry）快炒|"stir-fry" = to cook quickly in hot oil while moving the food
+stir|n.|（stir-fried）快炒的；攪拌；轟動|"stir-fried" = cooked quickly in hot oil; the act of mixing; excitement
+sweeping|adj.|廣闊的；全面的|covering a wide area
+swim|n. / adj.|游泳（的）|the act of swimming
+term|n.|任期；學期（mid-term 期中）；術語|a fixed period of time; a part of the school year; a word
+there's|—|有…（= there is）|there is
+thirst|n.|口渴|the feeling of needing a drink
+though|adv. / conj.|不過；雖然|however; although
+throw|n.|投擲（free throw 罰球）|the act of throwing
+time|v.|計時|to measure how long something takes
+tonight|adv. / n.|今晚|this evening or night
+total|v.|總計為|to add up to
+trash|n.|垃圾|things you throw away
+up|n.|（start-up）新創公司|"start-up" = a new company
+up|adv. / prep.|向上；起來|to a higher place
+upside|adv.|（upside down）上下顛倒地|"upside down" = with the top at the bottom
+usher|n.|帶位員|a person who shows people to their seats
+visit|n.|拜訪；參觀；看診|the act of going to see a person or place
+walk|n.|散步；步行|a short trip on foot
+walk|v.|走路；行走|to go on foot
+way|adv.|遠遠地；大大地|by a large amount; far
+way|n.|方法；路；方式|a method; a road; how something is done
+weather|v.|平安度過（風雨、難關）|to come safely through a storm or a difficult time
+webbed|adj.|（腳）有蹼的|having skin between the toes
+weld|n. / v.|焊接|to join pieces of metal with heat
+whisk|v. / n.|攪打；迅速帶走|to mix quickly with a tool; to take somewhere very quickly
+whisk|n.|攪打；打蛋器|a tool for beating eggs; to mix quickly
+whistle|n.|哨子；汽笛聲|a high sound; a thing that makes it
+wish|n.|願望|something that you hope will happen
+wrong|n.|過錯；錯誤的行為|a bad or unfair action
+yes|int. / n.|是；同意|used to agree or accept
+yet|conj.|然而；但是|but
+yet|adv.|還（沒）；尚未|until now
+abandoned|adj.|被遺棄的；廢棄的|left empty and no longer used
+access|v.|進入；取得；使用|to get into or use something
+acclaim|v.|稱讚（critically acclaimed 廣受好評的）|to praise publicly
+acoustic|adj.|聲音的；原聲的（acoustic panel 吸音板）|connected with sound; (of an instrument) not electric
+act|v.|行動；表現；演戲|to do something; to behave; to perform
+address|v.|向…發表演說；處理（問題）|to speak to a group; to deal with a problem
+add|v.|增加；補充|to put something with something else
+adopt|v.|採用；採取；收養|to start using a plan; to take a child as your own
+aid|n.|援助；幫助（band-aid OK 繃）|help
+air|n.|空氣；空中；航空|what we breathe; the sky
+animated|adj.|熱烈的；動畫的|full of life and energy; made as a cartoon
+antenna|n.|天線；觸角|a wire or part that receives radio or TV signals; an insect's feeler
+apart|adv.|分開；相距|away from each other
+apple|n.|蘋果（custard apple 釋迦）|a round fruit
+apply|v.|塗抹；申請；應用|to put on a surface; to ask for a job; to use
+appreciation|n.|感激；欣賞；升值|thanks; enjoyment; a rise in value
+arrange|v.|安排；排列；布置|to plan; to put in order
+associate|adj. / n.|副的（associate degree 副學士學位）；同事|"associate degree" = a two-year college degree; a partner at work
+attend|v.|出席；參加；上（學）|to go to an event, a class or a place
+back|n.|背部；後面|the part of the body opposite the front; the rear
+bad|adj.|壞的；嚴重的|not good; serious
+badly|adv.|差勁地；嚴重地|in a bad way; seriously
+ball|n.|球；舞會|a round object used in games; a formal dance party
+bar|n.|槓；欄杆；條；酒吧（uneven bars 高低槓）|a long piece of metal; a block; a place to drink
+bath|n.|洗澡|the act of washing your body in a tub
+bear|v.|忍受；承受|to accept something difficult
+beam|v.|眉開眼笑；照射|to smile happily; to shine
+beg|v.|懇求；乞討（I beg your pardon 對不起；請再說一次）|to ask for something strongly
+black|adj.|黑色的（black tea 紅茶）|having the darkest color
+blackout|n.|停電；遮光（blackout curtain 遮光窗簾）|a loss of electric power; the blocking of light
+blink|v.|閃爍；眨眼|(of a light) to go on and off; to open and close the eyes
+block|v.|阻擋；攔阻|to stop something from moving through
+block|n.|街區；積木；（starting block）起跑架|the area between streets; a solid piece; a support for runners
+bolt|n.|閃電；門閂；螺栓|a flash of lightning; a metal bar or screw
+book|v.|預訂|to arrange to have a room, table or ticket
+border|v.|圍繞；與…接壤|to form an edge around something
+bound|adj.|裝訂的；被綁住的|(of a book) having covers of a certain kind; tied
+box|n.|盒子；箱子|a container with flat sides
+brand|n.|品牌（brand new 全新的）|the name of a product; "brand new" = completely new
+bubble|n.|泡泡；氣泡（bubble tea 珍珠奶茶）|a ball of air in liquid
+budget|adj. / n.|平價的；預算|cheap; a plan for spending money
+bulk|n.|大量（in bulk 大量地）；大部分|a large amount
+bullet|n.|子彈（bullet train 高鐵、子彈列車）|a small piece of metal fired from a gun
+burst|v.|爆裂；突然（大笑、大哭起來）|to break open suddenly; "burst into" = to suddenly start
+cabin|n.|機艙；小木屋|the inside of a plane; a small wooden house
+capital|n. / adj.|首都；資金；大寫的|the main city of a country; money; (of a letter) big, as A, B, C
+career|n.|職業；事業|the work you do for a long time
+carry|v.|搬；攜帶；承載|to hold and take somewhere
+case|n.|情況；案件；箱子（in case of 萬一）|a situation; a police or court matter; a box
+cast|v.|投（票）；投射；拋|to give a vote; to throw
+chamber|n.|房間；室；腔|a room or closed space
+change|n.|改變；變化；零錢|the act of becoming different; coins
+charge|n.|罪名；費用；指控|a statement that someone has done a crime; money you must pay
+charge|v.|收費；控告；充電|to ask for money; to accuse; to put electricity into
+clean|adj.|乾淨的|not dirty
+club|n.|社團；俱樂部（club sandwich 總匯三明治）|a group of people who meet for an activity
+coat|n.|大衣；（動物的）皮毛|a warm piece of clothing; an animal's fur
+command|v. / n.|命令；博得、擁有（高薪、尊敬）|to order; to deserve and get
+commit|v.|犯（罪、錯）；承諾；投入|to do something wrong; to promise
+company|n.|公司；同伴；劇團|a business; people you are with; a group of actors
+concentrated|adj.|專注的；濃縮的|giving all your attention; made stronger
+conditioning|n.|調節（air conditioning 空調）；制約|"air conditioning" = a system that cools a room; training to react in a certain way
+conference|n.|會議（press conference 記者會）|a large meeting
+conflicting|adj.|互相矛盾的；衝突的|not in agreement
+conflict|v.|矛盾；衝突|to be in disagreement
+conservation|n.|守恆；保存；保育|keeping an amount the same; protecting nature
+consumption|n.|攝取；消耗；消費|the act of eating, drinking or using
+control|n. / v.|控制；操控；防治|the power to make something do what you want
+convention|n.|大會；慣例|a large meeting; a usual way of doing something
+count|v.|數；計算；重要|to say numbers in order; to be important
+country|n.|國家；鄉村|a nation; land outside towns
+couple|n.|夫妻；情侶；幾個|two people who are married or in love; a few
+course|n.|課程；路線；球場（golf course 高爾夫球場）；一道菜|a set of lessons; a way; an area for golf; part of a meal
+court|n.|法院；球場|a place where law cases are heard; an area for ball games
+cover|n.|掩護；遮蓋；封面|something that hides or protects; the outside of a book
+crack|v.|使破裂；裂開（cracked corn 碎玉米）|to break without falling apart
+crash|v.|猛烈撞擊；撞毀|to hit something hard and loudly
+creep|v.|悄悄移動；爬行|to move slowly and quietly
+cry|v.|哭；大叫（cry out）|to have tears; to shout
+current|adj.|目前的；當前的（current events 時事）|happening now
+cut|v.|切；剪；削減；切斷|to divide with a knife; to reduce; to stop
+damage|n.|損害；損壞|harm done to something
+dark|adj.|黑暗的；深色的（dark roast 深焙）|with little light; not pale
+day|n.|日子；天；白天|24 hours; the time when it is light
+deal|v.|處理（deal with）；發（牌）|to do something about a problem
+defense|n.|防禦；保護（self-defense 自衛）|protection against attack
+deliver|v.|發表；宣告；遞送|to give a speech or decision; to take something to a place
+demanding|adj.|要求高的；吃力的|needing a lot of effort
+demonstrate|v.|示威；示範；證明|to march in protest; to show clearly
+departed|adj.|已故的|dead
+department|n.|部門；科系（department store 百貨公司；fire department 消防局）|a part of a company, store or government
+deprecating|adj.|（self-deprecating）自嘲的|"self-deprecating" = making jokes about yourself
+depreciation|n.|貶值；折舊|a fall in value
+depression|n.|憂鬱症；低氣壓；不景氣|great sadness; an area of low air pressure; a bad economic time
+diplomatic|adj.|外交的；圓融的|connected with relations between countries; careful not to upset people
+digital|adj.|數位的|using computer technology
+dimensional|adj.|立體的；…維的|having a certain number of dimensions
+direction|n.|方向；指示說明|the way you are going; instructions
+director|n.|主任；總監；導演|a person who manages a department; a person who makes films
+dish|n.|菜餚；盤子|food made in a certain way; a plate
+domestic|adj.|國內的；家庭的；馴養的|inside a country; of the home; (of an animal) kept by people
+dove|v.|俯衝；跳水（dive 的過去式）|the past form of "dive"
+draft|n. / adj.|草稿；桶裝的（draft beer 生啤酒）|a first piece of writing; (of beer) from a barrel
+draw|n.|抽獎；平手|the act of choosing a winner by chance; an equal score
+dress|n.|洋裝；衣著|a one-piece garment; clothing
+dress|v.|穿衣；打扮|to put on clothes
+drone|n.|無人機|an aircraft without a pilot
+drop|n.|下降；滴|a fall; a small amount of liquid
+drop|v.|掉落；下降；放棄|to fall; to become lower; to stop doing
+dry|adj.|乾的；（幽默）冷面的|not wet; (of humor) quiet and clever
+dried|adj.|乾燥的；曬乾的|with the water taken out
+dump|v.|傾倒；丟棄|to throw away waste
+embark|v.|展開（旅程）；開始（embark on）|to start something new
+entry|n.|（日記、詞典的）條目；進入；參賽作品|a written item; the act of going in; something entered in a contest
+eve|n.|前夕|the day before a holiday
+excuse|v.|原諒（Excuse me 不好意思）|to forgive
+execute|v.|執行；做出（動作）；處決|to do a planned action; to kill as a punishment
+exercise|n.|運動；練習|activity to keep fit; practice
+expert|n.|專家|a person who knows a lot about a subject
+eye|n.|眼睛；視力|the part of the body you see with
+fair|adj.|公平的；（皮膚）白皙的|treating people equally; (of skin) pale
+fair|n.|展覽會；市集|a large public event where things are shown or sold
+fast|adj.|快速的（fast food 速食）|quick
+feature|n. / adj.|特色；（feature film）劇情長片|an important part; "feature film" = a full-length film
+file|n.|檔案；縱隊（single file 單行縱隊）|a set of information; a line of people
+file|v.|提交；歸檔|to send in a document officially
+fire|v.|燃燒；開火；解僱（wood-fired 柴燒的）|to burn; to shoot; to make someone leave a job
+flip|v.|拋（硬幣）；翻轉|to throw a coin in the air; to turn over
+flock|v.|蜂擁；聚集|to go somewhere in large numbers
+flooded|adj.|淹水的；擠滿的|covered with water; full of people
+flood|v.|淹沒；湧入|to cover with water; to arrive in large numbers
+floor|n.|樓層；地板|a level of a building; the surface you walk on
+flyer|n.|搭機旅客；傳單|a person who travels by plane; a paper advertisement
+flyover|n.|空中分列式（飛越上空）；高架橋|planes flying over a crowd; a high bridge
+folk|adj. / n.|民間的；民俗的；人們|traditional among ordinary people; people
+foot|n.|腳；英尺（約 30 公分）|the end of the leg; a length of about 30 cm
+force|n.|力量；武力|strength; the use of violence
+force|v.|強迫|to make someone do something
+fork|n.|（樹）分叉處；叉子|the place where a branch divides; a tool for eating
+form|n.|表格；形式|a paper with spaces to fill in; a type
+form|v.|形成；構成|to begin to exist; to make up
+formula|n.|公式；配方（baby formula 嬰兒配方奶粉）|a rule in letters or numbers; milk powder for babies
+found|v.|建立；創辦|to start an organization
+frame|n.|框架；（保齡球）一局|a border around a picture; one part of a bowling game
+free|adj.|免費的；自由的|costing nothing; not controlled
+freedom|n.|自由|the state of being free
+fries|n.|薯條|thin pieces of fried potato
+front|n. / adj.|前面（的）（front desk 櫃檯）|the part that faces forward
+game|n.|比賽；遊戲|an activity or sport with rules
+gas|n.|瓦斯；氣體；汽油|a substance like air; fuel
+ginger|adj.|薑黃色的；橘色的|(of hair or fur) orange-brown
+ginger|n.|薑|a root with a hot taste used in cooking
+glass|n.|玻璃；玻璃杯|hard clear material; a cup made of it
+good|adj.|好的；擅長的|of high quality; able to do well
+goods|n.|商品；貨物|things that are made to be sold
+graduation|n.|畢業；畢業典禮|the act of finishing school; the ceremony for it
+graphic|adj.|平面視覺的（graphic design 平面設計）；生動的|connected with pictures and design; very clear
+ground|v.|使（飛機）停飛；使接地|to stop a plane from flying
+guard|n. / v.|警衛；守衛|a person who protects a place; to protect
+hall|n.|大廳；走廊（town hall 市政廳）|a large room; a passage in a building
+hand|v.|遞給（hand out 分發）|to give with your hand
+hang|v.|懸掛|to fix something so that the lower part is free
+hard|adj. / adv.|困難的；堅硬的；努力地|difficult; not soft; with effort
+have|v.|有；（have to）必須；已經|to own; "have to" = must; used to form perfect tenses
+head|n.|頭；首長；（蔬菜）一顆|the top part of the body; a leader; a whole cabbage or lettuce
+heated|adj.|加熱的；激烈的|made warm; full of strong feeling
+heavily|adv.|大量地；嚴重地；沉重地|in large amounts; with great weight
+hide|v.|隱藏；躲藏|to put where it cannot be seen
+hidden|v.|隱藏（hide 的過去分詞）|not able to be seen
+hood|n.|（汽車）引擎蓋；兜帽|the cover of a car engine; the part of a coat that covers the head
+hour|n.|小時；時間（opening hours 營業時間）|60 minutes; a time for something
+house|v.|容納；收藏|to give a place to live or be kept
+house|n.|房子|a building where people live
+human|n. / adj.|人類（的）|a person; connected with people
+incubator|n.|培養箱；保溫箱；育成中心|a machine that keeps eggs, babies or cells warm; a place that helps new companies
+infested|adj.|（害蟲）大批出沒的|full of insects or rats that cause damage
+institution|n.|機構|a large organization such as a university
+issue|v.|發布；下達；核發|to give or announce officially
+jam|n.|果醬；堵塞（traffic jam 塞車）|sweet fruit spread; a line of cars that cannot move
+jammed|adj.|卡住的；塞滿的|stuck; very full
+just|adv.|只是；剛剛；正好|only; a short time ago; exactly
+last|v.|持續|to continue for a time
+last|adj. / adv.|最後的；上一個的|coming after all others; the one before now
+lane|n.|巷子；車道；航道|a narrow road; a part of a road for one line of cars; a way for ships
+lap|n.|大腿（坐著時）；（跑道）一圈|the top of your legs when you sit; once around a track
+leading|adj.|主要的；領先的|most important
+leave|v.|離開；留下|to go away; to let something stay
+leaves|n.|葉子（leaf 的複數）|the flat green parts of plants
+left|adj. / n.|左邊（的）|on the side of your body where your heart is
+leg|n.|腿；（桌椅的）腳|the part of the body you walk with; a support of a chair or table
+let|v.|讓（let go of 放下、放手）|to allow
+light|n. / adj.|光；燈；輕的；淡的|brightness; a lamp; not heavy; pale
+like|v.|喜歡|to enjoy or find pleasant
+like|prep.|像；如同|similar to
+limit|n.|限制（off-limits 禁止進入的）|the greatest amount allowed
+line|n.|線；隊伍；路線|a long thin mark; a row of people; a train or bus way
+linen|n.|亞麻布；床單、桌巾類（bed linen）|cloth used for sheets and tablecloths
+link|n.|連結；（鏈條的）一環|a connection; one ring of a chain
+live|adv. / adj.|現場直播地；活的|shown as it happens; not dead
+local|adj.|當地的|belonging to the area nearby
+log|n. / v.|原木；伐木|a thick piece of a cut tree; to cut down trees
+long|adj. / adv.|長的；長久地|not short; for a great time
+lot|n.|許多（a lot of）；一塊地（parking lot 停車場）|a large amount; a piece of land
+loose|adj.|鬆的；寬鬆的|not tight
+low|adj.|低的|not high
+manage|v.|設法做到；管理|to succeed in doing something difficult; to be in charge of
+mark|v.|標示；慶祝、紀念|to put a sign on; to celebrate an event
+marked|adj.|有標示的；明顯的|with signs on it; easy to notice
+master|n. / adj.|大師；主人（concert master 樂團首席）|a very skilled person; the person in control
+master|v.|精通|to learn something completely
+match|n.|比賽；火柴|a game between two teams; a small stick for making fire
+mean|v.|意思是；意圖（be meant to 旨在）|to have a certain meaning; to intend
+measure|v.|測量；長度（或大小）為|to find the size of; to be a certain size
+measure|n.|措施|an action to deal with a problem
+minister|n.|部長（prime minister 首相、總理）|a member of a government
+miss|v.|錯過；想念|to fail to catch or see; to feel sad without someone
+monarch|n.|君主（monarch butterfly 帝王斑蝶）|a king or queen; a large orange butterfly
+mount|v.|登上；安裝；增加|to climb; to fix onto; to grow
+move|v.|移動；搬動；搬家|to change position or place
+moving|adj.|感人的；移動的|making you feel strong emotion; in motion
+navy|n.|海軍（navy blue 深藍色）|the part of an army that fights at sea; a dark blue
+news|n.|新聞；消息|information about recent events
+nine|num.|九|the number 9
+novel|n.|小說|a long story in a book
+nuclear|adj.|核子的|using the energy inside atoms
+number|n.|數字；號碼；數量|1, 2, 3 …; an amount
+nurse|n.|護士|a person who takes care of sick people
+nursing|n. / adj.|護理（的）（nursing home 養老院）|the work of caring for sick or old people
+object|n.|物體；目標|a thing; an aim
+object|v.|反對|to say that you do not agree
+occupy|v.|占領；占據|to take control of a place; to fill
+odd|adj.|奇怪的；不成對的|strange; not matching
+odds|n.|可能性（at odds with 與…不一致）|the chance of something; "at odds" = in disagreement
+off|adv. / prep.|離開；關掉|away from a place; not on
+one|num. / pron.|一；一個|the number 1; a single thing
+opening|n.|開口；洞口；開幕；職缺|a hole; the start of an event; a job
+opening|adj.|開頭的；開幕的；營業的|first; when a shop is open
+outlet|n.|（新聞）媒體機構；插座；暢貨中心|a news company; a place to plug in; a shop with low prices
+outstanding|adj.|傑出的；未付清的|excellent; not yet paid
+over|adv. / prep.|超過；在…上方；結束的|more than; above; finished
+overcome|v.|克服；（情緒、暈眩）襲擊|to control a problem; to affect someone strongly
+overhead|adj. / adv.|頭頂上的|above your head
+overwhelmed|adj.|情緒激動得難以承受的；不知所措的|feeling too much emotion or having too much to do
+overwhelming|adj.|無法抗拒的；壓倒性的|very strong or great
+pack|n.|包；（ice pack）冰敷袋；一群（狼）|a bag or packet; a group of wolves
+pack|v.|打包；擠滿|to put things in a bag; to fill completely
+padded|adj.|有襯墊的|filled with soft material
+paint|v.|繪畫；油漆；塗色|to make a picture or cover with color
+pair|n.|一雙；一對；一把（剪刀）|two things used together
+paper|n.|紙；報告；考卷；報紙|material for writing on; an essay; a test
+part|n.|部分；零件|a piece of something
+party|n.|派對；政黨|a social event; a political group
+pass|n.|傳球；通行證；山隘|the act of sending the ball to a teammate; a card that lets you in
+pass|v.|經過；通過；傳遞|to go by; to succeed in a test; to give to someone
+past|prep. / adv.|經過；超過|by; later than
+patch|n.|一塊（地、補丁）|a small area; a piece of cloth over a hole
+patient|n.|病人|a person who is being treated by a doctor
+patient|adj.|有耐心的|able to wait calmly
+pattern|n.|圖案；模式|a design; a regular way something happens
+peak|n.|山峰；尖端；最高點|the top of a mountain; the highest point
+pencil|n.|鉛筆（pencil skirt 窄裙）|a thing for writing or drawing
+personally|adv.|親自地；個人地|by yourself; as an individual
+piece|n.|片；塊；作品|a part of something; a work of art or music
+pinch|v.|捏；夾|to press hard between two things
+pitch|n.|音高；投球；球場|how high a sound is; a throw in baseball
+pitcher|n.|投手；大水壺|the player who throws the ball in baseball; a jug
+plank|n.|木板；棒式（運動）|a long flat piece of wood; an exercise
+plant|n.|植物；工廠（power plant 發電廠）|a living thing with leaves; a factory
+play|n.|戲劇；玩耍|a story acted in a theater; activity for fun
+playground|n.|遊樂場；操場|an area where children play
+position|n.|位置；局勢；職位|a place; the situation in a game; a job
+positive|adj.|正面的；（檢驗）陽性的|good; showing that something is present
+post|n.|崗位；郵政（post office 郵局）；貼文；柱子|a job or guard's place; the mail; a message online
+post|v.|張貼；發布|to put up a notice or message
+potter|n.|陶藝家；（Harry Potter）哈利波特|a person who makes pots; the hero of the Harry Potter books
+practice|v.|練習；執業（practice law 當律師）|to do often to become better; to work as a lawyer or doctor
+practice|n.|練習；做法|doing something often to improve; a usual way
+present|adj.|出席的；現在的|being there; of now
+present|n.|禮物|a gift
+present|v.|呈現；提出；頒發|to show or give
+press|n. / v.|新聞界（press conference 記者會）；按|newspapers and reporters; to push
+pressing|adj.|緊急的|needing to be dealt with soon
+principal|n.|校長|the head of a school
+private|adj.|私人的；私立的|for one person or group only
+proceed|v.|接著做；繼續進行|to go on to do something next
+promising|adj.|有希望的；有前途的|likely to be good
+pronounce|v.|宣判；發音；宣布|to say officially; to make the sound of a word
+puff|v.|（puff out）鼓起；喘氣|to make bigger with air; to breathe hard
+pull|v.|拉；拔|to move something toward you
+pump|v.|抽水；充氣（pump up 使振奮）|to move water or air; to make excited
+question|n.|問題；疑問|something you ask
+race|n.|種族；賽跑|a group of people with the same origin; a running competition
+raise|v.|舉起；提高；飼養；募（款）|to lift; to make higher; to take care of animals; to collect money
+range|n.|範圍；山脈|the limits between which things vary; a line of mountains
+real|adj.|真的（real estate 房地產）|not false; "real estate" = land and buildings
+record|n.|紀錄；唱片|the best result so far; written information; a disc of music
+record|v.|記錄；錄音|to write down or store
+reclining|adj.|可後仰的|(of a chair) with a back that can be moved down
+refreshment|n.|提神；清涼解渴；點心飲料|the feeling of being fresh again; food and drink
+register|n.|收銀機（cash register）；登記簿|a machine for money in a shop; an official list
+register|v.|顯示（讀數）；註冊|to show a measurement; to put your name on a list
+rehabilitation|n.|更生；復健|helping someone return to a normal life
+relative|n.|親戚|a member of your family
+relieved|adj.|鬆了一口氣的|happy because something bad is over
+relief|n.|寬慰；減輕；救濟|the happy feeling when worry ends; help
+rescue|n. / adj.|救援（的）|the act of saving from danger
+rest|n.|休息；其餘部分|a time of not working; what is left
+retriever|n.|尋回犬（golden retriever 黃金獵犬）|a kind of large friendly dog
+return|v.|返回；歸還；（球）回擊|to come or go back; to give or hit back
+reverse|n.|倒車檔；相反|the control that makes a car go backward; the opposite
+reward|v.|獎賞|to give something for good work
+rich|adj.|富有的；豐富的；肥沃的|having a lot of money; full of something
+right|adv. / adj.|正好；立刻；右邊的；對的|exactly; at once; not left; correct
+ring|n.|戒指；環；（拳擊）擂臺|jewelry for a finger; a circle; the area for boxing
+rise|n.|上升；（high-rise）高樓|an increase; "high-rise" = a tall building
+rock|n. / adj.|岩石；搖滾樂|stone; a type of loud music
+roll|n.|一捲；滾動；小餐包|something in a tube shape; the act of rolling; a small bread
+root|n.|根；根源|the part of a plant under the ground; the cause
+row|n.|一排|a line of people or things
+rub|v.|摩擦；揉|to move your hand over a surface
+ruling|adj.|統治的；執政的|having control of a country
+running|adj.|流動的；連續的|flowing; happening one after another
+sail|v.|航行|to travel on water
+save|v.|救；節省；儲存；保留|to keep from danger; to use less; to keep for later
+scale|n.|規模；磅秤；魚鱗；音階|size; a machine for weighing; a plate on a fish's skin
+school|adj.|學校的|connected with a school
+scrambled|adj.|炒的（scrambled eggs 炒蛋）|(of eggs) mixed and cooked in a pan
+sealed|adj.|密封的|closed tightly
+season|v.|調味|to add salt or spices to food
+seasoned|adj.|經驗豐富的；調味過的|with a lot of experience; with spices added
+second|n.|秒；片刻|one of the 60 parts of a minute
+second|num. / adj.|第二（的）|coming after the first
+secondary|adj.|中等教育的（secondary school 中學）；次要的|(of a school) for ages 12 to 18; less important
+secure|v.|取得；固定；使安全|to get after effort; to fix firmly; to make safe
+sentence|n.|刑期；判決；句子|a punishment given by a court; a group of words
+serious|adj.|嚴重的；認真的|bad or dangerous; not joking
+session|n.|（活動、課程的）一段時間；場次|a period of time for an activity
+set|n.|布景；一組|the place where a film is made; a group of things
+set|v.|設置；放；（太陽）下山|to put; to fix; (of the sun) to go down
+shape|n.|形狀；狀態（in good shape 身材、狀況好）|the form of something; physical condition
+sharp|adv.|（時間）整|exactly at a time
+sharp|adj.|鋒利的；敏銳的|having a thin cutting edge; quick to notice
+sharply|adv.|急劇地；猛然地|suddenly and by a large amount
+shaved|v.|刮；刨（shaved ice 剉冰）|cut hair off; cut into thin pieces
+shed|v.|脫落；（shed light on）使…更清楚|to lose leaves, skin or hair; "shed light on" = to make clear
+sheltered|adj.|有遮蔽的|protected from wind and rain
+shipping|n.|航運；運送|the business of carrying goods, especially by ship
+shoot|n.|嫩芽（bamboo shoot 竹筍）；拍攝|a new part growing from a plant; the act of filming
+shoot|v.|射擊；投籃；拍攝|to fire a gun; to throw at the basket; to film
+shot|v.|射擊；拍攝（shoot 的過去式）|the past form of "shoot"
+sign|n.|標誌；跡象（sign language 手語）|a board with information; something that shows a fact
+sign|v.|簽名；簽署|to write your name on
+single|adj.|單一的；單身的|only one; not married
+site|n.|地點；現場；網站|a place; a website
+sliding|adj.|滑動的（sliding tackle 滑鏟）|moving smoothly along a surface
+snack|n.|點心|a small amount of food between meals
+snap|v.|（猛地）咬、夾；啪地折斷|to try to bite suddenly; to break with a short sound
+snare|n.|陷阱；（snare drum）小鼓|a trap for animals; "snare drum" = a small flat drum
+soft|adj.|柔軟的（soft drink 無酒精汽水）|not hard
+sound|n.|聲音|something you hear
+sound|v.|響起；聽起來|to make a noise; to seem
+space|n.|空間；太空|an empty area; the area outside the earth
+speaker|n.|說話者；演講者；喇叭|a person who speaks; a thing that sound comes out of
+special|adj.|特別的|not ordinary
+spell|v.|拼字|to say or write the letters of a word
+spell|n.|咒語；一段時間|magic words; a short period
+spite|n.|（in spite of）儘管|"in spite of" = although something is true
+splash|n.|濺起的水花|water thrown into the air
+split|adj.|分開的（split second 一瞬間）|divided; "split second" = a very short time
+split|v.|劈開；分開|to divide into parts
+spot|n.|地點；斑點|a place; a small round mark
+spot|v.|發現|to see or notice
+spotted|adj.|有斑點的|having small round marks
+spread|v.|塗抹；散布；展開|to put over a surface; to reach more people or places
+spring|n.|春天；泉；彈簧|the season after winter; water from the ground; a coil of metal
+square|n.|廣場；正方形；平方|an open area in a town; a shape with four equal sides
+stained|adj.|有污漬的（stained glass 彩繪玻璃）|marked with dirt; "stained glass" = colored glass
+stamp|v.|壓印；蓋章；跺腳|to print a mark on; to put your foot down hard
+star|adj. / n.|明星（的）；星星|famous and very good; a light in the night sky
+state|n.|狀態；州；國家|a condition; a part of a country; a country
+state|v.|陳述；聲明|to say or write clearly
+statement|n.|聲明；陳述；（thesis statement）主題句|something that you say or write officially
+station|n.|車站；局、所（police station 警察局；TV station 電視臺）|a place where trains stop; a building for a service
+steal|v.|偷竊；偷偷地走|to take without permission; to move quietly
+stole|v.|偷溜；偷（steal 的過去式）|moved quietly; took without permission
+stellar|adj.|出色的；星球的|excellent; connected with stars
+step|n.|腳步；步驟；臺階|a movement of the foot; one action in a process; a stair
+step|v.|踏；走|to put your foot down
+stick|v.|黏貼；伸出（stick out）；堅持（stick to）|to fix with glue; "stick out" = to push out; to continue with
+stiff|adj.|僵硬的；硬挺的|hard to bend; firm
+stop|v.|停止；阻止|to not continue; to prevent
+store|v.|儲存|to keep for later use
+store|n.|商店|a place where things are sold
+story|n.|故事；樓層|a description of events; a level of a building
+straight|adv. / adj.|筆直地（的）；直接地|not bent; directly
+stream|v.|線上播放；流動|to watch or play over the internet; to flow
+strike|n.|好球；襲擊；罷工|a good throw in baseball; an attack; a stop of work
+strike|v.|打擊；襲擊；（鐘）敲響|to hit; to attack; (of a clock) to ring
+string|n.|細繩（string bean 四季豆）|thin rope; "string bean" = a long green bean
+struggle|v.|努力；掙扎|to try very hard to do something difficult
+study|n.|研究；讀書；書房|careful research; the act of learning; a room for work
+subject|n.|科目；主題；受試者（subject matter 主題內容）|an area of study; a topic; a person tested in research
+suit|n.|西裝|a jacket and trousers of the same cloth
+suit|v.|適合|to be right for
+supply|n.|補給品；供應（supplies 用品）|things that are needed
+support|v.|支持；支撐|to help or agree with; to hold up
+surrounding|adj.|周圍的|near or around something
+surge|n.|激增；大浪（tidal surge 暴潮）|a sudden increase; a sudden rise of the sea
+suspend|v.|懸掛；暫停；使停學|to hang; to stop for a time
+suspended|adj.|懸掛的；暫停的|hanging; stopped for a time
+sweep|v.|打掃；席捲、沖走|to clean with a brush; to carry away quickly
+table|n.|桌子；表格|a piece of furniture; a list in rows
+tackle|n.|（足球）鏟球、攔截；釣具|an attempt to take the ball; equipment for fishing
+take|v.|拿；花費；搭乘；帶|to get hold of; to need time; to use a bus or train; to carry
+talk|n.|談話；演講|a conversation; a speech
+tap|v.|輕拍；輕敲|to hit lightly
+task|v.|派（任務）給|to give someone a job to do
+teller|n.|（銀行）櫃員|a person who works at a bank counter
+terms|n.|任期；條款；術語|fixed periods of time; conditions
+test|n.|測驗；檢測|an exam; a medical check
+text|n.|（手機）簡訊；文字|a written phone message; written words
+thick|adj.|厚的；濃的|not thin; (of liquid or smoke) heavy
+thin|adj.|薄的；細的；瘦的|not thick; not fat
+think|v.|想；認為|to use your mind; to believe
+throw|v.|丟；投擲|to send through the air with your hand
+tie|n.|關係（ties）；領帶；平手|a connection; a piece of cloth worn round the neck
+tie|v.|綁；繫|to fasten with string or rope
+tight|adj.|緊的；狹窄的；緊迫的|close and firm; with little space or time
+tip|v.|輕觸、傾斜（帽子致意）；給小費|to lift your hat as a greeting; to give extra money
+tossed|v.|拋；翻攪（toss 的過去式）|threw lightly; mixed food
+toss|v.|拋；擲；翻拌（食物）|to throw lightly; to mix food gently
+tower|n.|塔；（電腦）主機|a tall building; the main box of a computer
+track|n.|跑道；軌道（keep track of 掌握、記錄）|a path for running; train rails; "keep track of" = to follow
+track|v.|追蹤|to follow
+trade|n.|貿易；手藝|buying and selling; a skilled job
+train|v.|訓練|to teach a skill
+transfer|n.|轉帳；轉乘；轉移|the act of moving money, a person or a thing
+treat|v.|對待；治療；請客|to act toward; to give medical care; to pay for someone
+treat|n.|點心；招待（trick or treat 不給糖就搗蛋）|something special and nice, often food
+trick|n.|把戲；惡作劇|something done to fool people
+trip|n.|旅行（field trip 校外教學）|a short journey
+trunk|n.|樹幹；象鼻；後車廂|the main part of a tree; an elephant's nose; the back of a car
+tune|v.|調整頻道（tune in 收看、收聽）；調音|to choose a radio or TV station; to make an instrument sound right
+turn|n.|輪到的機會；轉彎|the time when you may do something; a change of direction
+turn|v.|轉動；轉彎；變成|to move around; to change direction; to become
+twist|n.|轉折；（Oliver Twist）《孤雛淚》主角|an unexpected change; the hero of a Dickens novel
+twist|v.|扭傷；扭轉|to hurt a joint by turning it; to turn
+type|n.|類型；種類|a kind
+type|v.|打字|to write with a keyboard
+umbrella|n.|雨傘；（同一組織的）保護傘|a thing that keeps rain off; a group that covers others
+uneven|adj.|不平的（uneven bars 高低槓）|not flat or equal
+unit|n.|單元；單位；小隊|a part of a book; a measure; a small group of soldiers or police
+united|adj.|聯合的；團結的（United States 美國；United Nations 聯合國）|joined together
+use|n.|使用（single-use 一次性的）|the act of using
+vessel|n.|船；血管|a large ship; a tube that carries blood
+vice|adj.|副的（vice president 副總統、副總裁）|next in rank below the top person
+view|n.|景色；看法|what you can see; an opinion
+view|v.|觀看；看待|to look at; to think about in a certain way
+wail|v.|哀嚎；（警笛）尖鳴|to cry loudly; to make a long high sound
+warm|adj.|溫暖的|a little hot
+watch|n.|手錶；看守（neighborhood watch 守望相助）|a small clock on the wrist; the act of guarding
+watchdog|n.|看門狗；監督機構|a dog that guards a place; a group that checks others
+water|v.|澆水；流口水、流眼淚|to give water to plants; (of eyes or mouth) to become wet
+wave|v.|揮（手）；揮舞|to move your hand from side to side
+wave|n.|波浪；一波（cold wave 寒流）|a line of moving water; a sudden increase
+wear|v.|穿；戴|to have clothes on your body
+well|adv.|很好地|in a good way
+well|n.|水井|a deep hole with water
+well|int.|嗯；這個嘛|used when you start speaking
+whole|adj.|整個的；全部的|complete
+wide|adj. / adv.|寬的；張大地|not narrow; as far open as possible
+wind|n.|風|moving air
+wind|v.|蜿蜒；纏繞|to go in curves; to turn around something
+wound|v.|蜿蜒；纏繞（wind 的過去式）|the past form of "wind": went in curves
+wire|n. / adj.|電線；鐵絲；電匯（wire transfer）|a thin metal thread; sending money by bank computer
+work|v.|工作；運作；有效|to do a job; to operate; to be successful
+work|n.|工作；作品|a job; something made by an artist or writer
+worn|adj.|磨損的；破舊的|damaged from long use
+yard|n.|院子；碼（約 0.9 公尺）|land around a house; a length of about 0.9 m
+yield|v.|產生（結果）；屈服|to produce; to give up
+better|adj. / adv.|更好的；更好地|more good; in a more excellent way
+broken|adj.|破掉的；壞掉的|damaged or in pieces
+lost|adj.|迷路的；遺失的|not knowing where you are; that cannot be found
+fallen|adj.|掉落的；倒下的|that has dropped to the ground
+mixed|adj.|混合的；好壞參半的|made of different things; both good and bad
+retired|adj.|退休的|having stopped working because of age
+used|adj.|二手的；習慣的（used to）|not new; "be used to" = to know well
+pool|n.|水池；游泳池；水窪|an area of water; a place to swim
+major|adj.|主要的；重大的|important or large
+major|n. / v.|主修（科目）|the main subject you study at university
+minor|adj.|次要的；輕微的|small and not very important
+minor|n.|未成年人|a person who is not yet an adult
+grade|n.|年級；成績；等級|a school year; a mark for school work; a level of quality
+note|n.|筆記；便條；音符|words you write to remember; a short letter; a musical sound
+key|adj.|關鍵的|very important
+key|n.|鑰匙；（鋼琴、鍵盤）鍵|a thing that opens a lock; a part you press
+bill|n.|帳單；法案；鈔票；鳥嘴|a paper showing what you must pay; a plan for a law; paper money
+bank|n.|銀行；河岸|a place that keeps money; the side of a river
+bat|n.|蝙蝠；球棒|a flying animal of the night; a stick for hitting a ball
+seal|n.|封蠟；印章；海豹|a mark that closes a letter; a sea animal
+letter|n.|信；字母|a written message; A, B, C …
+ground|n.|地面|the surface of the earth
+kind|n.|種類|a type
+kind|adj.|親切的|friendly and helpful
+mind|v.|介意|to be unhappy about something
+close|adj. / adv.|接近的；親密的|near; knowing each other very well
+closely|adv.|密切地；仔細地|with great care or connection
+close|v.|關閉；結束|to shut; to end
+chinese|adj.|中國的；中式的（Chinese New Year 農曆新年）|from or connected with China
+chinese|n.|中文；中國人|the language of China; people from China
+bald|adj.|禿頭的（bald eagle 白頭海鵰）|having no hair on the head; "bald eagle" = a large American bird with a white head
+box|n.|盒子；箱子；（足球）禁區|a container with flat sides; (in soccer) the area near the goal
+taxi|n.|計程車|a car with a driver that you pay for
+tax|n.|稅|money you pay to the government
+canned|adj.|罐裝的|kept in a can
+can|aux.|能夠；會；可以|to be able to; to be allowed to
+explicit|adj.|明確的；（內容）露骨的|clear and exact; showing sex or violence openly
+canned|v.|罐裝的|kept in a can
+blade|n.|刀片；葉片|the flat cutting part of a knife or machine; a long thin part
+blanket|n.|毯子；覆蓋的一層|a warm cover for a bed; a layer that covers something
+erupt|v.|爆發；（歡呼聲）突然響起|to explode; to start suddenly
+crust|n.|外殼；（麵包）硬皮；地殼|a hard outer layer
+landscape|n.|風景；地形|what you see when you look across the land
+trip|v.|絆倒|to hit your foot on something and fall
+chain|n.|鏈條；連鎖（店）|a line of metal rings; a group of shops

@@ -34,6 +34,7 @@ header a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;paddin
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .tools label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--p);cursor:pointer;font-size:.92rem}
 .tools input{width:20px;height:20px}
+.popTip{font-size:.9rem;color:var(--mut);margin-bottom:12px}
 .rangeTitle{font-family:var(--h);font-size:1.25rem;color:var(--p)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px #0000000d}
 .card.seen{border-color:#a7d7b9}
@@ -88,6 +89,7 @@ header a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;paddin
         <label><input type="checkbox" id="hideToggle"> 自我測驗：遮住單字 Hide the words</label>
       </span>
     </div>
+    <p class="popTip"><b>查單字：</b>滑鼠移到例句的任何一個字（手機、平板請點一下），旁邊就會出現中英文解釋並唸出來。移到 ▶ 會唸整句。</p>
     <div id="cards"></div>
   </section>
 </main>
@@ -96,6 +98,7 @@ header a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;paddin
   <a class="btn green" id="quizBtn" href="#">📝 測驗這個範圍 Quiz this range</a>
 </div>
 
+<script src="../word-pop/word-pop.js?v=20261231-1"></script>
 <script>
 (function(){
   const n = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('sublist') || '1', 10) || 1));
@@ -109,6 +112,7 @@ header a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;paddin
 function init(DATA){
   const N = DATA.sublist, ITEMS = DATA.items, TOTAL = ITEMS.length, CHUNK = 20;
   const $ = id => document.getElementById(id);
+  WordPop.load('awl-' + N);
   const KEY = 'awlLearnV2-sublist-' + N;
   document.title = 'AWL Sublist ' + N + ' – Learning 學習區';
   $('title').innerHTML = 'AWL Sublist ' + N + '<small>學習區 · ' + TOTAL + ' 字</small>';
@@ -193,10 +197,11 @@ function init(DATA){
         '<div class="ch"><span class="num">' + k + '</span><button class="spk" data-say="w" aria-label="Listen">🔊</button><div class="word hov-w' + (hide ? ' hide' : '') + '"><span>' + esc(it.w) + '</span></div></div>' +
         '<div class="cb"><div class="meta"><span class="pos">' + esc(it.pos || '—') + '</span><span class="cn">' + esc(it.cn) + '</span></div>' +
         '<div class="def">' + esc(it.def || '') + '</div>' +
-        '<div class="ex hov-s"><button class="spk spk-s" data-say="s" aria-label="Listen to sentence">▶</button><div><div class="en">' + f.html.replace(/<mark>/g, hide ? '<mark class="hide">' : '<mark>') + '</div><div class="zh">' + esc(it.zh) + '</div></div></div>' +
+        '<div class="ex"><button class="spk spk-s hov-s" data-say="s" aria-label="Listen to sentence">▶</button><div><div class="en">' + f.html.replace(/<mark>/g, hide ? '<mark class="hide">' : '<mark>') + '</div><div class="zh">' + esc(it.zh) + '</div></div></div>' +
         '<button class="seenBtn">' + (seen.has(k) ? '✓ 已複習 Reviewed' : '○ 標記已複習 Mark as reviewed') + '</button></div></article>';
     }
     $('cards').innerHTML = html;
+    document.querySelectorAll('#cards .card').forEach(c => { const k = +c.dataset.k - 1, it = ITEMS[k]; WordPop.wrap(c.querySelector('.en'), k, { target: { word: primary(it.w), say: primary(it.w).replace(/\.{2,}/g, ' '), pos: it.pos, zh: it.cn, en: it.def } }); });
     updateDock(); renderChips(); renderResume();
     if (!window.LEARN_MARKS) { window.LEARN_MARKS = { card: '#cards .card', word: '.word', pos: '.pos', zh: '.cn', def: '.def', sentence: '.en', szh: '.zh', at: '.ch', host: '#cards' }; const s = document.createElement('script'); s.src = '../learn-marks.js?v=20261230-3'; document.head.append(s); }
     $('study').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -225,6 +230,7 @@ function init(DATA){
   let hoverOn = canHover && st.hover !== false, hoverTimer = null, lastHover = null;
   if (canHover) { $('hoverWrap').style.display = ''; $('hoverToggle').checked = hoverOn; }
   document.body.classList.toggle('hov-on', hoverOn);
+  WordPop.sound = () => hoverOn;
   $('hoverToggle').onchange = e => { hoverOn = e.target.checked; st.hover = hoverOn; save(); document.body.classList.toggle('hov-on', hoverOn); };
   // browsers only allow speech after the first click/tap on the page
   let unlocked = false;
@@ -232,7 +238,7 @@ function init(DATA){
   $('cards').addEventListener('mouseover', e => {
     if (!hoverOn) return;
     const zone = e.target.closest('.hov-w, .hov-s'); if (!zone || zone === lastHover) return;
-    if (zone.classList.contains('hide') || zone.querySelector('mark.hide')) return; // don't give away hidden words
+    if (zone.classList.contains('hide') || zone.closest('.card').querySelector('mark.hide')) return; // don't give away hidden words
     lastHover = zone; clearTimeout(hoverTimer);
     hoverTimer = setTimeout(() => {
       const card = zone.closest('.card'), it = ITEMS[+card.dataset.k - 1];
