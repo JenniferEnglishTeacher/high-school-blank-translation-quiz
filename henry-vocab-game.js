@@ -57,6 +57,7 @@
     if (id === 'paragraph') items = D.paragraphs.map(p => ({ p }));
     if (id === 'fix') items = words.map(w => ({ w }));
     if (id === 'make') items = words.map(w => ({ w }));
+    if (!retryItems && window.QuizUpgrade && /^(meaning|choice|sentence)$/.test(id)) items = QuizUpgrade.fresh(items, x => id + QuizUpgrade.key(x));
     if (retryItems) items = retryItems.map(x => ({ ...x, done: false, tries: 0, ...(x.o ? { opts: shuffle(x.o) } : {}) }));
     items.forEach((it, i) => it.no = it.no || i + 1);
     state = { sec, items, i: 0, total: 0, wrong: 0, wrongNos: [], wrongItems: [], responses: [] };
@@ -86,6 +87,7 @@
   function show() {
     chrome();
     const it = state.items[state.i], id = state.sec.id, area = $('#area');
+    window.QUID = window.QuizUpgrade ? id + QuizUpgrade.key(it) : undefined;
     $('#check').textContent = '檢查答案';
     if (id === 'cards') {
       const w = it.w;

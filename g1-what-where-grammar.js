@@ -13,13 +13,14 @@
   function start(btn) {
     let pool = CONFIG.items;
     if (btn.dataset.sec) { const secs = btn.dataset.sec.split(','); pool = pool.filter(it => secs.includes(it.id.split('-')[0])) }
+    if (window.QuizUpgrade) pool = QuizUpgrade.fresh(pool, QuizUpgrade.key);
     questions = btn.dataset.shuffle ? shuffle(pool).slice(0, +btn.dataset.count) : pool.slice(0, +(btn.dataset.count || pool.length));
     index = 0; score = 0; streak = 0; hearts = 3; wrong = new Map(); attempted = new Set(); completed = new Set();
     $('#select').classList.add('hidden'); $('#result').classList.add('hidden'); $('#quiz').classList.remove('hidden'); show()
   }
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => start(b));
   function show() {
-    window.speechSynthesis?.cancel(); currentWrong = false; const it = questions[index];
+    window.speechSynthesis?.cancel(); currentWrong = false; const it = questions[index]; window.QUID = window.QuizUpgrade?.key(it);
     $('#bar').style.width = (index + 1) / questions.length * 100 + '%';
     $('#meta').textContent = '第 ' + (index + 1) + ' / ' + questions.length + ' 題｜' + CONFIG.zh;
     $('#sec').innerHTML = '<span class="sec">' + esc(it.sec) + '</span>';

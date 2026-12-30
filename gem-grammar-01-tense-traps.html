@@ -102,7 +102,8 @@
         </div>
     </div>
 
-    <script>
+    <script src="/high-school-blank-translation-quiz/quiz-upgrade.js?v=20261230-3"></script>
+<script>
         const trapData = [
             // 陷阱一：看到 for 不一定用現在完成式
             {
@@ -373,11 +374,12 @@
             }
         ];
 
+        trapData.splice(0, trapData.length, ...(window.QuizUpgrade ? QuizUpgrade.fresh(trapData.slice(), QuizUpgrade.key) : trapData.slice())); // 先出沒做過的題目
         let currentIdx = 0;
         let score = 0;
 
         function renderQuestion() {
-            const quiz = trapData[currentIdx];
+            const quiz = trapData[currentIdx]; window.QUID = window.QuizUpgrade?.key(quiz);
             document.getElementById('q-number').innerText = currentIdx + 1;
             document.getElementById('trap-category').innerText = quiz.cat;
             document.getElementById('progress-text').innerText = `Question ${currentIdx + 1} / ${trapData.length}`;
@@ -524,5 +526,5 @@
     </script>
 
 <script src="mistake-kit.js?v=20261106-3"></script><script src="gem-mistake-adapter.js?v=20261106-3"></script>
-<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261205-5" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
 </body></html>

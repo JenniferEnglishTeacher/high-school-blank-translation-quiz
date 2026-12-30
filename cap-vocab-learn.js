@@ -72,6 +72,8 @@
   if(!canRec){recBox.disabled=true;recBox.parentElement.title='此瀏覽器不支援錄音'}
   recBox.addEventListener('change',e=>{recOn=e.target.checked;render()});
 
+  // 沒有自己的「不熟」標記的學習頁（10 個舊分類）使用共用標記
+  if(!window.LEARN_EXTRA){window.LEARN_MARKS={card:'#ltable .lw',word:'.lt',pos:'.lp',zh:'.lz',def:'.le',sentence:'.ls',szh:'.lc',at:'.lh',host:'#ltable'};setTimeout(()=>{const s=document.createElement('script');s.src='learn-marks.js?v=20261230-3';document.head.append(s)},0)}
   function showLearn(){learn.classList.remove('hidden');select.classList.add('hidden');quiz.classList.add('hidden');result.classList.add('hidden');tl.classList.add('on');tq.classList.remove('on')}
   function showQuiz(){if(active)active.stop();speechSynthesis.cancel();learn.classList.add('hidden');if(quiz.classList.contains('hidden')&&result.classList.contains('hidden'))select.classList.remove('hidden');tq.classList.add('on');tl.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})}
   tl.onclick=showLearn;tq.onclick=showQuiz;$('#toQuiz').onclick=showQuiz;

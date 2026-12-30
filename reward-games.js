@@ -7,6 +7,8 @@
 (() => {
   'use strict';
   if (window.RewardGames) return;
+  // 全站測驗共用功能（即時批改、不重複出題、不熟標記、錯題下載）
+  if (!window.QuizUpgrade && !document.querySelector('script[src*="quiz-upgrade.js"]')) { const s = document.createElement('script'); s.src = new URL('quiz-upgrade.js?v=20261230-3', document.currentScript?.src || location.origin + '/high-school-blank-translation-quiz/').href; document.head.append(s); }
   const EVERY = 5;
   const GAMES = [
     { id: 'run', name: '恐龍跳躍', desc: '按空白鍵或點畫面，跳過仙人掌｜3 條命｜60 秒' },

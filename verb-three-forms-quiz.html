@@ -17062,12 +17062,12 @@
       function startSection(key, n) {
         const name = $("studentName").value.trim();
         if (!name) { $("studentName").focus(); $("studentName").placeholder = "Please type your name first"; window.scrollTo({top:0,behavior:"smooth"}); return; }
-        let qs = shuffle(QUIZ_DATA.filter((item) => item.section === key)); if (n) qs = qs.slice(0, n);
+        let qs = shuffle(window.QuizUpgrade ? QuizUpgrade.fresh(QUIZ_DATA.filter((item) => item.section === key), QuizUpgrade.key) : QUIZ_DATA.filter((item) => item.section === key)); if (n) qs = qs.slice(0, n);
         Object.assign(state, { section:key, limit:n, questions:qs, index:0, correct:0, blanksRight:0, blanksTotal:0, answers:[], checked:false });
         $("home").style.display = "none"; $("quizShell").classList.add("active"); $("resultCard").classList.remove("active"); document.querySelector(".question-card").style.display = "block"; renderQuestion();
       }
       function renderQuestion() {
-        const item = state.questions[state.index]; state.checked = false;
+        const item = state.questions[state.index]; window.QUID = window.QuizUpgrade?.key(item); state.checked = false;
         $("quizTitle").textContent = item.sectionTitle; $("quizMeta").textContent = `${$("studentName").value.trim()} | Verb ${item.id}`;
         $("questionCount").textContent = `${state.index + 1}/${state.questions.length}`; $("scoreCount").textContent = `Correct ${state.correct}`;
         $("progressBar").style.width = `${(state.index / state.questions.length) * 100}%`; $("verbTag").textContent = `動詞：${item.base}（${item.zh}）`;
@@ -17113,5 +17113,6 @@
       $("checkBtn").addEventListener("click", checkAnswer); $("nextBtn").addEventListener("click", nextQuestion); $("submitBtn").addEventListener("click", submitResult); $("retryBtn").addEventListener("click", () => startSection(state.section, state.limit)); $("homeBtn").addEventListener("click", showHome); $("backBtn").addEventListener("click", showHome);
       renderSections();
     </script>
-  </body>
+  <script src="/high-school-blank-translation-quiz/quiz-upgrade.js?v=20261230-3" defer></script>
+</body>
 </html>
