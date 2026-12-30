@@ -1,7 +1,7 @@
 (function(){
   const D=window.LEARN_DATA||[],$=s=>document.querySelector(s);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const learn=$('#learn'),select=$('#select'),quiz=$('#quiz'),result=$('#result'),tl=$('#tabLearn'),tq=$('#tabQuiz');
+  const learn=$('#learn'),select=$('#select'),quiz=$('#quiz'),result=$('#result')||$('#roundResult'),tl=$('#tabLearn'),tq=$('#tabQuiz');
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const canRec=!!(navigator.mediaDevices&&window.MediaRecorder);
   let showAns=false,recOn=false,active=null;
@@ -33,16 +33,38 @@
   }
 
   // ---------- list ----------
+  // 喇叭緊接在單字、例句後面；用滑鼠時移到文字上就會唸
+  const spk=(i,k)=>'&nbsp;<button class="say near" data-k="'+k+'" data-i="'+i+'" type="button" title="聽發音" aria-label="'+(k==='t'?'唸單字':'唸例句')+'">🔊</button>';
+  const glue=(h,b)=>{const p=h.lastIndexOf(' ')+1;return h.slice(0,p)+'<span style="white-space:nowrap">'+h.slice(p)+b+'</span>'};
+  const textOf=(i,k)=>k==='t'?(D[i].y||cleanTerm(D[i].t)):full(D[i]);
+  const st=document.createElement('style');st.textContent='.say.near{padding:1px 7px;font-size:15px;line-height:1.5;vertical-align:middle;white-space:nowrap}.lb:empty{display:none}.reading{background:#fef9c3;border-radius:6px}@media(hover:hover) and (pointer:fine){body.hoverread [data-h]{cursor:pointer}body.hoverread [data-h]:hover{background:#fef9c3;border-radius:6px}}';document.head.append(st);
+  const HK='capHoverRead',canHover=window.matchMedia&&matchMedia('(any-hover:hover) and (any-pointer:fine)').matches;
+  const recording=()=>!!active;
+  let hoverOn=false,timer=0,last=null;
+  if(canHover){
+    let saved=null;try{saved=localStorage.getItem(HK)}catch(e){}
+    const lab=document.createElement('label');lab.className='pick inline';lab.innerHTML='<input id="hoverRead" type="checkbox"> 🖱️ 滑鼠移過就唸';$('#recOn').parentElement.before(lab);
+    const tip=document.createElement('p');tip.className='note';tip.id='hoverTip';tip.textContent='💡 先在頁面上點一下，之後滑鼠移到單字或例句上就會自動唸。';$('#ltable').before(tip);
+    const box=$('#hoverRead'),ready=()=>!navigator.userActivation||navigator.userActivation.hasBeenActive;
+    const sync=()=>{hoverOn=box.checked;document.body.classList.toggle('hoverread',hoverOn);tip.classList.toggle('hidden',!hoverOn||ready())};
+    box.checked=saved!=='0';sync();
+    box.addEventListener('change',()=>{try{localStorage.setItem(HK,box.checked?'1':'0')}catch(e){}if(!box.checked)speechSynthesis.cancel();sync()});
+    addEventListener('click',()=>setTimeout(sync,0));addEventListener('keyup',()=>setTimeout(sync,0));
+    const table=$('#ltable');
+    table.addEventListener('pointerover',e=>{if(!hoverOn||e.pointerType!=='mouse')return;const el=e.target.closest('[data-h]');if(!el||el===last)return;last=el;clearTimeout(timer);
+      timer=setTimeout(()=>{if(!recording())say(textOf(+el.dataset.i,el.dataset.h),el.querySelector('.say'))},250)});
+    table.addEventListener('pointerout',e=>{const el=e.target.closest('[data-h]');if(el&&!el.contains(e.relatedTarget)){clearTimeout(timer);if(last===el)last=null}});
+  }
   function render(){const k=$('#q').value.trim().toLowerCase();let last=null,n=0,h='';
-    D.forEach((r,i)=>{if(k&&!(r.t+' '+r.e+' '+r.z+' '+r.s+' '+(r.f||'')+' '+r.c).toLowerCase().includes(k))return;
+    D.forEach((r,i)=>{if(k&&!(r.t+' '+r.e+' '+r.z+' '+r.s+' '+(r.f||'')+' '+r.c).toLowerCase().includes(k)||window.LEARN_FILTER&&!window.LEARN_FILTER(r))return;
       if(r.g&&r.g!==last){h+='<div class="lg">'+esc(r.g)+'</div>';last=r.g}n++;
-      h+='<div class="lw"><div class="lh"><span class="lt">'+esc(r.t)+'</span><span class="lp">'+esc(r.p)+'</span><span class="lz">'+esc(r.z)+'</span></div>'
-        +'<div class="le">'+esc(r.e)+'</div><div class="ls">'+esc(showAns?full(r):r.s)+'</div><div class="lc">'+esc(r.c)+'</div>'
-        +'<div class="lb"><button class="say" data-k="t" data-i="'+i+'" type="button">🔊 單字</button><button class="say" data-k="s" data-i="'+i+'" type="button">🔊 例句</button>'
+      h+='<div class="lw"><div class="lh"><span class="lt" data-h="t" data-i="'+i+'">'+glue(esc(r.t),spk(i,'t'))+'</span><span class="lp">'+esc(r.p)+'</span><span class="lz">'+esc(r.z)+'</span></div>'
+        +'<div class="le">'+esc(r.e)+'</div><div class="ls"><span data-h="s" data-i="'+i+'">'+glue(esc(showAns?full(r):r.s),spk(i,'s'))+'</span></div><div class="lc">'+esc(r.c)+'</div>'
+        +'<div class="lb">'+(window.LEARN_EXTRA?window.LEARN_EXTRA(r,i):'')
         +(recOn?'<button class="rec" data-i="'+i+'" type="button">🎙️ 錄音</button>':'')+'</div><div id="rec'+i+'" class="recbox"></div></div>'});
     $('#ltable').innerHTML=h||'<p class="note">找不到符合的詞彙。</p>';$('#lcount').textContent='共 '+n+' 筆'}
-  $('#ltable').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,r=D[i];
-    if(b.classList.contains('say'))say(b.dataset.k==='t'?(r.y||cleanTerm(r.t)):full(r),b);else if(b.classList.contains('rec'))record(i,b)});
+  $('#ltable').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.i===undefined)return;const i=+b.dataset.i,r=D[i];
+    if(b.classList.contains('say')){clearTimeout(timer);say(textOf(i,b.dataset.k),b)}else if(b.classList.contains('rec'))record(i,b)});
   $('#q').addEventListener('input',render);
   $('#showZh').addEventListener('change',e=>learn.classList.toggle('nozh',!e.target.checked));
   $('#showAns').addEventListener('change',e=>{showAns=e.target.checked;render()});
@@ -54,5 +76,5 @@
   function showQuiz(){if(active)active.stop();speechSynthesis.cancel();learn.classList.add('hidden');if(quiz.classList.contains('hidden')&&result.classList.contains('hidden'))select.classList.remove('hidden');tq.classList.add('on');tl.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})}
   tl.onclick=showLearn;tq.onclick=showQuiz;$('#toQuiz').onclick=showQuiz;
   if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
-  render();showLearn();
+  window.LEARN_RENDER=render;render();showLearn();
 })();

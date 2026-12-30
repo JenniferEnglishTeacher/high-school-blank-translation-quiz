@@ -19,7 +19,7 @@
     const pr = (o.bold ? '<w:b/>' : '') + (o.color ? `<w:color w:val="${o.color}"/>` : '') + (o.size ? `<w:sz w:val="${o.size}"/><w:szCs w:val="${o.size}"/>` : '');
     return String(text).split('\n').map((line, i) => (i ? '<w:r><w:br/></w:r>' : '') + `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ''}<w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`).join('');
   }
-  const para = (runs, o = {}) => `<w:p><w:pPr>${o.style ? `<w:pStyle w:val="${o.style}"/>` : ''}<w:spacing w:after="${o.after ?? 80}"/>${o.indent ? `<w:ind w:left="${o.indent}"/>` : ''}${o.shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>` : ''}</w:pPr>${runs}</w:p>`;
+  const para = (runs, o = {}) => `<w:p><w:pPr>${o.style ? `<w:pStyle w:val="${o.style}"/>` : ''}${o.keep ? '<w:keepNext/>' : ''}<w:spacing w:after="${o.after ?? 80}"/>${o.indent ? `<w:ind w:left="${o.indent}"/>` : ''}${o.shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>` : ''}</w:pPr>${runs}</w:p>`;
   function documentXml(title, list) {
     const name = studentName(), date = new Date().toLocaleString('zh-TW', { hour12: false });
     let body = para(run(title + '｜錯題紀錄', { bold: true, size: 32 }), { after: 120 });
@@ -58,6 +58,13 @@
     const size = central.reduce((s, p) => s + p.length, 0), e = new DataView(new ArrayBuffer(22));
     e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, offset, true);
     return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+  /* 自訂內容的 DOCX：body 用 run()／para() 組成 */
+  function save(filename, body, o = {}) {
+    const [w, h] = o.landscape ? [16838, 11906] : [11906, 16838];
+    const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="${w}" w:h="${h}"${o.landscape ? ' w:orient="landscape"' : ''}/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const url = URL.createObjectURL(zip([['[Content_Types].xml', CT], ['_rels/.rels', RELS], ['word/_rels/document.xml.rels', DOCRELS], ['word/styles.xml', STYLES], ['word/document.xml', xml]])), a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
   function buildDocx(title, list) {
     return zip([['[Content_Types].xml', CT], ['_rels/.rels', RELS], ['word/_rels/document.xml.rels', DOCRELS], ['word/styles.xml', STYLES], ['word/document.xml', documentXml(title, list)]]);
@@ -107,5 +114,5 @@
     const tick = () => { try { const list = fn() || []; records.clear(); list.forEach(add); refresh(); } catch (_) {} };
     tick(); setInterval(tick, ms);
   }
-  window.MistakeKit = { init, add, syncFrom, download, buildDocx, clear: () => { records.clear(); refresh(); }, count: () => records.size, records: () => [...records.values()] };
+  window.MistakeKit = { init, add, syncFrom, download, buildDocx, run, para, save, clear: () => { records.clear(); refresh(); }, count: () => records.size, records: () => [...records.values()] };
 })();
