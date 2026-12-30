@@ -98,12 +98,12 @@ header a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;paddin
   <a class="btn green" id="quizBtn" href="#">📝 測驗這個範圍 Quiz this range</a>
 </div>
 
-<script src="../word-pop/word-pop.js?v=20261231-1"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 (function(){
   const n = Math.min(10, Math.max(1, parseInt(new URLSearchParams(location.search).get('sublist') || '1', 10) || 1));
   const s = document.createElement('script');
-  s.src = 'awl-sublist-' + n + '-data.js?v=20261109-1';
+  s.src = 'awl-sublist-' + n + '-data.js?v=20261231-3';
   s.onload = () => init(window.AWL_DATA);
   s.onerror = () => { document.getElementById('app').innerHTML = '<div class="err">找不到 Sublist ' + n + ' 的資料。</div>'; };
   document.head.appendChild(s);
@@ -121,6 +121,8 @@ function init(DATA){
   const stripNotes = w => w.replace(/\([^)]*\)/g, ' ').replace(/[　-鿿＀-￯]+/g, ' ').replace(/\+\s*N\b/g, ' ').replace(/\s+/g, ' ').trim();
   const primary = raw => stripNotes(raw).split('=')[0].replace(/\s*\/\s*/g, '/').split(' ').map(t => t.split('/')[0]).join(' ').replace(/\b[NV]\b$/, '').replace(/\s+/g, ' ').trim();
   function fillSentence(it){
+    // it.f = the finished sentence when the list word needs another form there; [ ] marks the target
+    if (it.f) return { html: esc(it.f).replace(/\[/g, '<mark>').replace(/\]/g, '</mark>'), text: it.f.replace(/[\[\]]/g, '') };
     const blanks = (it.s.match(/_{3,}/g) || []).length;
     const p = primary(it.w).replace(/\.{2,}\s*$/, '');
     if (!blanks) return { html: esc(it.s), text: it.s };

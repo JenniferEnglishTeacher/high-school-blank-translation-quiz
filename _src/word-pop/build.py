@@ -68,10 +68,6 @@ def awl_word(raw):  # = primary() in awl-learn.html
 # = learnForms in gept-jiejin-vocab-app.js
 LEARN_FORMS = {"6:relative": "relatives", "8:grape": "grapes", "10:dumpling": "dumplings", "15:CD": "CDs", "20:activity": "activities",
                "25:servant": "servants", "34:bug": "bugs", "35:goose": "geese", "36:wolf": "wolves", "37:bat": "bats"}
-# words that only the quizzes' feedback examples (DEFS[…].ex) use, because the word list entry needs another form there
-EXTRA = {2: 'He remained focused. It will have a significant impact.',
-         3: 'The teacher always puts emphasis on it.',
-         7: 'She is disposed to agree. The band will release an album.'}
 
 
 def sentences():
@@ -85,9 +81,11 @@ def sentences():
             yield page, f"q{q['number']}", fill(q["stem"], q["options"][ord(q["answer"]) - 65]), m.group(1) if m else q["explanation"]
     for n in range(1, 11):
         for i, v in enumerate(load_js(os.path.join(ROOT, f"awl/awl-sublist-{n}-data.js"))["items"]):
-            yield f"awl-{n}", str(i), fill(v["s"], awl_word(v["w"])), v["zh"]
-        if n in EXTRA:
-            yield f"awl-{n}", "x", EXTRA[n], ""
+            if "f" in v:  # the finished sentence; the quiz question may use other words around the blank
+                yield f"awl-{n}", str(i), re.sub(r"[\[\]]", "", v["f"]), v["zh"]
+                yield f"awl-{n}", f"q{i}", fill(v["s"], awl_word(v["w"])), v["zh"]
+            else:
+                yield f"awl-{n}", str(i), fill(v["s"], awl_word(v["w"])), v["zh"]
     path = os.path.join(ROOT, "awl/awl-sublist-2-news-data.js")
     for p in load_js(path, open(path, encoding="utf-8").read().index("const PASSAGES")):
         for i, par in enumerate(p["paras"]):

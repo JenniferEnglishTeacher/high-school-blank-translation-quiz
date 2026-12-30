@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -847,7 +847,7 @@ const DEFS = {
   "cat": "phr",
   "en": "a line of workers and machines making products",
   "cn": "生產線",
-  "ex": "the assembly line in the factory was automated to increase efficiency."
+  "ex": "The assembly line in the factory was automated to increase efficiency."
  },
  "collapse (v)": {
   "word": "collapse (v)",
@@ -1047,7 +1047,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to make someone not want to do something",
   "cn": "使氣餒",
-  "ex": "His failure did not discourage from trying again."
+  "ex": "His failure did not discourage him from trying again."
  },
  "discouraged": {
   "word": "discouraged",
@@ -1119,7 +1119,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be likely to do something",
   "cn": "傾向於",
-  "ex": "She be inclined to accept the offer after considering all factors."
+  "ex": "She is inclined to accept the offer after considering all factors."
  },
  "inclination": {
   "word": "inclination",
@@ -1159,7 +1159,7 @@ const DEFS = {
   "cat": "phr",
   "en": "a seat that can lean back",
   "cn": "可倒背的座椅",
-  "ex": "The airplane was equipped with reclining seat for a more comfortable journey."
+  "ex": "The airplane was equipped with reclining seats for a more comfortable journey."
  },
  "integrity": {
   "word": "integrity",
@@ -1271,7 +1271,7 @@ const DEFS = {
   "cat": "phr",
   "en": "in a similar way",
   "cn": "以相似的方式",
-  "ex": "Both artists approach their work in the similar manner, focusing on intricate details."
+  "ex": "Both artists approach their work in a similar manner, focusing on intricate details."
  },
  "nonetheless": {
   "word": "nonetheless",
@@ -1295,7 +1295,7 @@ const DEFS = {
   "cat": "adv",
   "en": "in spite of",
   "cn": "雖然",
-  "ex": "notwithstanding the obstacles, they achieved their goals."
+  "ex": "Notwithstanding the obstacles, they achieved their goals."
  },
  "odd": {
   "word": "odd",
@@ -1319,7 +1319,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to disagree with someone",
   "cn": "不和",
-  "ex": "They often be at odds with each other about trivial matters."
+  "ex": "They are often at odds with each other about trivial matters."
  },
  "ongoing": {
   "word": "ongoing",
@@ -1383,7 +1383,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to say firmly that something is true",
   "cn": "堅持",
-  "ex": "He insist that it was essential to follow safety protocols."
+  "ex": "He insisted that it was essential to follow safety protocols."
  },
  "insistent": {
   "word": "insistent",
@@ -1479,7 +1479,7 @@ const DEFS = {
   "cat": "v",
   "en": "to promise to do something",
   "cn": "承諾",
-  "ex": "She undertake to support the charitable cause with a significant donation."
+  "ex": "She undertook to support the charitable cause with a significant donation."
  },
  "undertaking": {
   "word": "undertaking",
@@ -2227,8 +2227,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -2327,7 +2328,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];

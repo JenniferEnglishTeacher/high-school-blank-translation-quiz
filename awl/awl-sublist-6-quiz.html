@@ -795,7 +795,7 @@ body {
   </div><!-- /app-container -->
 </div><!-- /quizScreen -->
 
-<script src="../word-pop/word-pop.js?v=20261231-2"></script>
+<script src="../word-pop/word-pop.js?v=20261231-3"></script>
 <script>
 // ══════════════════════════════════════════════════════
 //  CONFIG
@@ -967,7 +967,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to be fastened to; to love someone a lot",
   "cn": "附屬於",
-  "ex": "Even after moving abroad, she still be attached to her childhood home and visits it every year."
+  "ex": "Even after moving abroad, she is still attached to her childhood home and visits it every year."
  },
  "attachment (email)": {
   "word": "attachment (email)",
@@ -1015,7 +1015,7 @@ const DEFS = {
   "cat": "n",
   "en": "a paper you buy from a government",
   "cn": "債券",
-  "ex": "Investing in government bond is seen as a safe option during economic instability."
+  "ex": "Investing in government bonds is seen as a safe option during economic instability."
  },
  "bond (v)": {
   "word": "bond (v)",
@@ -1023,7 +1023,7 @@ const DEFS = {
   "cat": "v",
   "en": "to form a close relationship",
   "cn": "結合",
-  "ex": "The team bond well during the retreat, which helped improve their collaborative efforts."
+  "ex": "The team bonded well during the retreat, which helped improve their collaborative efforts."
  },
  "bonding": {
   "word": "bonding",
@@ -1119,7 +1119,7 @@ const DEFS = {
   "cat": "n",
   "en": "working together",
   "cn": "合作",
-  "ex": "cooperation between various stakeholders is crucial for the success of the initiative."
+  "ex": "Cooperation between various stakeholders is crucial for the success of the initiative."
  },
  "cooperative": {
   "word": "cooperative",
@@ -1135,7 +1135,7 @@ const DEFS = {
   "cat": "phr",
   "en": "to treat people unfairly",
   "cn": "歧視",
-  "ex": "Laws are in place to protect individuals who are discriminate against based on race, gender, or age."
+  "ex": "Laws are in place to protect individuals who are discriminated against based on race, gender, or age."
  },
  "discrimination": {
   "word": "discrimination",
@@ -1151,7 +1151,7 @@ const DEFS = {
   "cat": "phr",
   "en": "unfair treatment because of race",
   "cn": "種族歧視",
-  "ex": "racial discrimination is a serious issue that societies across the globe are working to eradicate."
+  "ex": "Racial discrimination is a serious issue that societies across the globe are working to eradicate."
  },
  "display (v)": {
   "word": "display (v)",
@@ -1295,7 +1295,7 @@ const DEFS = {
   "cat": "adj",
   "en": "too much",
   "cn": "過度的",
-  "ex": "excessive consumption of sugary drinks can lead to health issues."
+  "ex": "Excessive consumption of sugary drinks can lead to health issues."
  },
  "expert": {
   "word": "expert",
@@ -1367,7 +1367,7 @@ const DEFS = {
   "cat": "n",
   "en": "the ability to change easily",
   "cn": "靈活性",
-  "ex": "flexibility in decision-making can lead to better outcomes in unpredictable situations."
+  "ex": "Flexibility in decision-making can lead to better outcomes in unpredictable situations."
  },
  "furthermore": {
   "word": "furthermore",
@@ -1415,7 +1415,7 @@ const DEFS = {
   "cat": "n",
   "en": "lack of knowledge",
   "cn": "無知",
-  "ex": "ignorance of the historical context may lead to a misinterpretation of the event."
+  "ex": "Ignorance of the historical context may lead to a misinterpretation of the event."
  },
  "incentive": {
   "word": "incentive",
@@ -1535,7 +1535,7 @@ const DEFS = {
   "cat": "n",
   "en": "information on how to do something",
   "cn": "指示",
-  "ex": "Follow the instruction carefully to ensure the task is completed accurately."
+  "ex": "Follow the instructions carefully to ensure the task is completed accurately."
  },
  "intelligence": {
   "word": "intelligence",
@@ -1559,7 +1559,7 @@ const DEFS = {
   "cat": "n",
   "en": "the time between two events",
   "cn": "間隔",
-  "ex": "The training sessions are scheduled at regular interval throughout the week."
+  "ex": "The training sessions are scheduled at regular intervals throughout the week."
  },
  "lecture (n)": {
   "word": "lecture (n)",
@@ -1671,7 +1671,7 @@ const DEFS = {
   "cat": "adj",
   "en": "in a foreign country",
   "cn": "海外的",
-  "ex": "The company has several oversea branches that contribute to its global presence."
+  "ex": "The company has several overseas branches that contribute to its global presence."
  },
  "overseas": {
   "word": "overseas",
@@ -1799,7 +1799,7 @@ const DEFS = {
   "cat": "n",
   "en": "a company owned by a larger company",
   "cn": "子公司",
-  "ex": "The parent company has several subsidiary in different regions."
+  "ex": "The parent company has several subsidiaries in different regions."
  },
  "tape": {
   "word": "tape",
@@ -1815,7 +1815,7 @@ const DEFS = {
   "cat": "n",
   "en": "a small sign that something was there",
   "cn": "痕迹",
-  "ex": "Archaeologists found trace of ancient civilizations at the site."
+  "ex": "Archaeologists found traces of ancient civilizations at the site."
  },
  "trace (v)": {
   "word": "trace (v)",
@@ -2887,8 +2887,9 @@ function getDistractors(correctKey, count) {
 function renderPassage(text) {
   return text.replace(/_+/g, `<span class="blank-word">__________</span>`);
 }
-function popWords(el, key) {
-  WordPop.wrap(el, QUESTION_POOL.findIndex(x => x[0] === key), { cls: "word", onLook: w => lookedUp.add(w) });
+function popWords(el, key, pre) {
+  const i = QUESTION_POOL.findIndex(x => x[0] === key);
+  WordPop.wrap(el, pre && window.WORD_POP?.s[pre + i] ? pre + i : i, { cls: "word", onLook: w => lookedUp.add(w) });
 }
 
 // Show pool count on splash load
@@ -2987,7 +2988,7 @@ function renderQuestion() {
 
   // Passage
   document.getElementById("passageText").innerHTML = renderPassage(q[1]);
-  popWords(document.getElementById("passageText"), key);
+  popWords(document.getElementById("passageText"), key, "q");
 
   // Chinese hint
   document.getElementById("zhHint").textContent = q[2];
