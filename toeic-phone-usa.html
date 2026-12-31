@@ -56,6 +56,7 @@
   <section class="panel">
     <h3>✍️ Listening Cloze｜聽力填空</h3>
     <p class="muted">答案不分大小寫。輸入後按 Enter 或離開輸入框即可立即批改；答錯可直接修改重填。</p>
+    <p class="muted">🔊 <b>逐句播放：</b>按每句前面的 ▶，只會播放那一句，可以重複聽。</p>
     <div id="cloze" class="dialogue"></div>
     <div class="section-actions">
       <button id="checkCloze" class="primary-btn" type="button">檢查全部填空</button>
@@ -78,7 +79,8 @@
   </section>
   <footer class="footer">Jennifer English Teacher｜Travel Daily Conversation English</footer>
 </main>
-<script src="toeic-phone-usa-data.js?v=20261029-1"></script>
+<script src="toeic-phone-usa-data.js?v=20261231-3"></script>
+<script src="sentence-player.js?v=20261231-3"></script>
 <script>
 (() => {
   'use strict';
@@ -106,7 +108,7 @@
 
   function renderCloze(unit) {
     const pattern = /\((\d+)\)_+\s*\(([^)]*)\)/g;
-    $('#cloze').innerHTML = unit.cloze.map(([speaker,line]) => `<div class="line"><span class="speaker">${escapeHtml(speaker)}</span><div class="line-text">${line.replace(pattern, blankMarkup)}</div></div>`).join('');
+    $('#cloze').innerHTML = unit.cloze.map(([speaker],i) => `<div class="line"><span class="speaker">${escapeHtml(speaker)}</span><div class="line-text">${unit.parts[i].map((part,j) => `<span class="sent"><button class="sent-play" type="button" data-start="${unit.times[i][j][0]}" data-end="${unit.times[i][j][1]}" aria-label="播放這一句">▶</button>${part.replace(pattern, blankMarkup)}</span>`).join(' ')}</div></div>`).join('');
     document.querySelectorAll('.blank').forEach(input => {
       input.addEventListener('change', () => gradeBlank(input, true));
       input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); gradeBlank(input, true); const blanks=[...document.querySelectorAll('.blank')]; blanks[Math.min(blanks.indexOf(input)+1,blanks.length-1)].focus(); } });

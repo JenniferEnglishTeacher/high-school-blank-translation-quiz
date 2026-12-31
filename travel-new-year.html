@@ -17,7 +17,7 @@
     .transcript{margin-top:14px;padding:16px;border-left:5px solid var(--cyan);border-radius:10px;background:#f0f9ff}.transcript p{margin:8px 0}.transcript b{color:#075985}.completion{display:none;text-align:center;padding:20px;border:2px solid #86efac;background:#f0fdf4;border-radius:16px}.completion.show{display:block}.completion h3{color:#166534;font-size:25px}.footer{text-align:center;color:var(--muted);padding:24px}
     @media(max-width:760px){.wrap{padding:10px}.hero{padding:21px}.unit-nav{grid-template-columns:repeat(2,1fr)}.progress{grid-template-columns:1fr}.audio-box{grid-template-columns:1fr}.options{grid-template-columns:1fr}.line{grid-template-columns:42px minmax(0,1fr)}.speaker{width:36px;height:36px;font-size:13px}.blank{width:min(215px,70vw)}}
     .dialogue .speaker[data-s="M"]{background:#dbeafe;color:#1e40af}.dialogue .speaker[data-s="W"]{background:#fce7f3;color:#9d174d}
-    .vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.vcard{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fbfdff}.vcard b{font-size:19px;color:var(--navy)}.vcard .pos{color:var(--muted);font-style:italic;margin-left:6px}.vcard p{margin:4px 0}.vcard .ex{color:#334155;font-size:15px}.vzh,.lzh{color:#9a3412;font-weight:700}.lzh{font-size:15px;font-weight:600;margin:6px 0 0}.hide-vzh .vzh{visibility:hidden}.hide-lzh .lzh{display:none}.say{border:1px solid #a5f3fc;background:#fff;border-radius:8px;cursor:pointer;margin-left:6px;padding:1px 8px}.dialogue .say{margin:0 6px 0 0}.explain{color:#334155;font-weight:600}
+    .vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.vcard{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fbfdff}.vcard b{font-size:19px;color:var(--navy)}.vcard .pos{color:var(--muted);font-style:italic;margin-left:6px}.vcard p{margin:4px 0}.vcard .ex{color:#334155;font-size:15px}.vzh,.lzh{color:#9a3412;font-weight:700}.lzh{font-size:15px;font-weight:600;margin:6px 0 0}.hide-vzh .vzh{visibility:hidden}.hide-lzh .lzh{display:none}.say{border:1px solid #a5f3fc;background:#fff;border-radius:8px;cursor:pointer;margin-left:6px;padding:1px 8px}.explain{color:#334155;font-weight:600}
     @media(max-width:760px){.vocab-grid{grid-template-columns:1fr}.unit-nav{position:static}}
   </style>
 </head>
@@ -64,8 +64,9 @@
 
   <section class="panel">
     <h3>✍️ Listening Cloze｜聽力填空</h3>
-    <p class="muted">答案不分大小寫。輸入後按 Enter 或離開輸入框即可立即批改；答錯可直接修改重填。按 ▶ 可單獨重聽一句。</p>
+    <p class="muted">答案不分大小寫。輸入後按 Enter 或離開輸入框即可立即批改；答錯可直接修改重填。</p>
     <p><button id="toggleLineZh" class="soft-btn" type="button">顯示中文翻譯</button></p>
+    <p class="muted">🔊 <b>逐句播放：</b>按每句前面的 ▶，只會播放那一句，可以重複聽。</p>
     <div id="cloze" class="dialogue hide-lzh"></div>
     <div class="section-actions">
       <button id="checkCloze" class="primary-btn" type="button">檢查全部填空</button>
@@ -93,7 +94,8 @@
   </section>
   <footer class="footer">Jennifer English Teacher｜Travel Daily Conversation English</footer>
 </main>
-<script src="travel-new-year-data.js?v=20261231-2"></script>
+<script src="travel-new-year-data.js?v=20261231-3"></script>
+<script src="sentence-player.js?v=20261231-3"></script>
 <script>
 (() => {
   'use strict';
@@ -121,7 +123,7 @@
 
   function renderCloze(unit) {
     const pattern = /\((\d+)\)_+\s*\(([^)]*)\)/g;
-    $('#cloze').innerHTML = unit.cloze.map(([speaker,line],i) => `<div class="line"><span class="speaker" data-s="${escapeHtml(speaker)}">${escapeHtml(speaker)}</span><div class="line-text"><button class="say" type="button" data-line="${i}" aria-label="播放第 ${i+1} 句">▶</button>${line.replace(pattern, blankMarkup)}<p class="lzh">${escapeHtml(unit.zh[i])}</p></div></div>`).join('');
+    $('#cloze').innerHTML = unit.cloze.map(([speaker],i) => `<div class="line"><span class="speaker" data-s="${escapeHtml(speaker)}">${escapeHtml(speaker)}</span><div class="line-text">${unit.parts[i].map((part,j) => `<span class="sent"><button class="sent-play" type="button" data-start="${unit.times[i][j][0]}" data-end="${unit.times[i][j][1]}" aria-label="播放這一句">▶</button>${part.replace(pattern, blankMarkup)}</span>`).join(' ')}<p class="lzh">${escapeHtml(unit.zh[i])}</p></div></div>`).join('');
     document.querySelectorAll('.blank').forEach(input => {
       input.addEventListener('change', () => gradeBlank(input, true));
       input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); gradeBlank(input, true); const blanks=[...document.querySelectorAll('.blank')]; blanks[Math.min(blanks.indexOf(input)+1,blanks.length-1)].focus(); } });
@@ -129,11 +131,6 @@
     });
   }
 
-  let stopAt = null;
-  function playLine(index) { const player=$('#player'), [start,end]=units[current-1].times[index]; const go=()=>{ player.currentTime=Math.max(0,start-.1); stopAt=end+.15; player.play(); }; if (player.readyState>=1) go(); else { player.addEventListener('loadedmetadata',go,{once:true}); player.load(); } }
-  $('#player').addEventListener('timeupdate',()=>{ if (stopAt!==null && $('#player').currentTime>=stopAt) { stopAt=null; $('#player').pause(); } });
-  $('#player').addEventListener('seeking',()=>{ const player=$('#player'); if (stopAt!==null && (player.currentTime>stopAt || player.currentTime<stopAt-30)) stopAt=null; });
-  $('#cloze').addEventListener('click',event=>{ const button=event.target.closest('[data-line]'); if (button) playLine(Number(button.dataset.line)); });
   function say(word) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const speech=new SpeechSynthesisUtterance(word); speech.lang='en-US'; speech.rate=.85; speechSynthesis.speak(speech); }
   function renderVocab(unit) {
     $('#vocab').innerHTML=unit.vocab.map(([word,pos,zh,def,ex,exZh])=>`<article class="vcard"><b>${escapeHtml(word)}</b><span class="pos">${escapeHtml(pos)}</span><button class="say" type="button" data-say="${escapeHtml(word)}" aria-label="朗讀 ${escapeHtml(word)}">🔊</button><p class="vzh">${escapeHtml(zh)}</p><p>${escapeHtml(def)}</p><p class="ex">${escapeHtml(ex)}<br><span class="vzh">${escapeHtml(exZh)}</span></p></article>`).join('');
@@ -209,7 +206,7 @@
     current=id; location.hash=`conversation-${id}`; const unit=units[id-1];
     nav(); $('#unitTitle').textContent=`Conversation ${unit.id}｜${unit.titleEn}｜${unit.titleZh}`; $('#setting').textContent=`情境：${unit.setting}｜${unit.settingZh}`;
     $('#player').src=unit.audio; $('#player').playbackRate=1; document.querySelectorAll('.speed').forEach(button=>button.classList.toggle('active',button.dataset.speed==='1'));
-    $('#transcript').hidden=true; $('#showTranscript').textContent='查看完整對話'; stopAt=null; renderVocab(unit); renderCloze(unit); renderReading(unit); renderTranscript(unit); updateProgress();
+    $('#transcript').hidden=true; $('#showTranscript').textContent='查看完整對話'; renderVocab(unit); renderCloze(unit); renderReading(unit); renderTranscript(unit); updateProgress();
     $('#nextUnit').textContent=id<units.length?'前往下一篇對話 →':'回到 Conversation 1 ↺';
     window.scrollTo({top:0,behavior:'smooth'});
   }
