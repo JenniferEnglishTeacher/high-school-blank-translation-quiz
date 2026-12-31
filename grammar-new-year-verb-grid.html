@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="跨年主題動詞文法表：13 個文法表格，使用時機、句型、例句與 76 題動詞變化填空">
+<title>New Year Verb Grammar Grid｜跨年動詞文法表</title>
+<style>
+:root{--ink:#1c2740;--navy:#16264f;--main:#1f4e8c;--light:#e8f0fa;--line:#b9c9de;--gold:#ffd166;--ok:#166534;--bad:#b91c1c;--q:#6d28d9;--bg:#f5f7fb;--muted:#526079}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 90px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:20px 24px}
+.hero h1{margin:0 0 4px;font-size:1.8rem;line-height:1.2;color:var(--gold)}.hero p{margin:4px 0}
+.btn{display:inline-block;border:1px solid var(--main);border-radius:9px;padding:9px 16px;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;background:#fff;color:var(--main);text-decoration:none;margin:4px 6px 4px 0}
+.btn.primary{background:var(--main);color:#fff}.btn.small{padding:4px 12px;font-size:.92rem;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tab{border:1px solid var(--main);background:#fff;color:var(--main);border-radius:8px;padding:6px 11px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tab span{font-weight:400;font-size:.86em;margin-left:3px}.tab[aria-selected=true]{background:var(--main);color:#fff}
+.abbr{color:var(--muted);font-size:.93rem;margin:0 0 10px}
+.panel.off,.hidden{display:none}
+table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:middle}
+thead th{background:var(--main);color:#fff}
+.c1{width:23%}.c2{width:23%}.c3{width:22%}
+.g{background:var(--light);vertical-align:top;font-weight:400}
+.g h2{margin:0;font-size:1.25rem;line-height:1.25;color:var(--main)}.g .zh{font-weight:700;margin:0 0 8px}
+.g h3{margin:10px 0 0;font-size:.92rem;color:#9a3412}.g p{margin:0;font-size:.97rem}
+.kind{display:block;font-size:.88rem;font-weight:700}.kp{color:var(--ok)}.kn{color:var(--bad)}.kq{color:var(--q)}
+.ex b{color:#9a3412}
+.task{line-height:2}.no{font-weight:700;color:var(--main)}
+.task input{font:inherit;color:var(--ink);width:9.5em;max-width:100%;padding:1px 6px;border:0;border-bottom:2px solid #64748b;background:#f1f5fb;border-radius:4px 4px 0 0}
+.task input.short{width:4.8em}
+.task input.right{border-color:var(--ok);background:#dcfce7;color:var(--ok);font-weight:700;opacity:1}
+.task input.miss{border-color:var(--bad);background:#fee2e2}
+.hint{color:var(--main);font-style:italic;white-space:nowrap}
+.feedback{line-height:1.45;margin-top:5px;font-size:.97rem}.feedback:empty{display:none}.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}.card h2{margin:0;color:var(--main)}
+.muted{color:var(--muted);font-size:.92rem}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d97706;outline-offset:1px}
+@media(max-width:820px){
+  .hero{padding:16px 18px}.hero h1{font-size:1.45rem}
+  table,tbody,tr,td,tbody th{display:block;width:auto}thead{display:none}table{background:none}
+  tr{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+  td,tbody th{border:0;border-bottom:1px solid #e3eaf4;padding:9px 14px}
+  tr>:last-child{border-bottom:0}
+  .hint{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <h1>New Year Verb Grammar Grid</h1>
+  <p>跨年動詞文法表｜13 個文法表格、76 題動詞變化填空</p>
+  <p>先看使用時機、句型和例句，再把括號內的動詞改成正確形式。每題有兩次機會，成績以第一次作答計算。</p>
+  <a class="btn" href="dashboard.html#grammar">← 回 Dashboard</a>
+</header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="文法主題"></nav>
+<p class="abbr">VR 原形動詞｜Vs 三單動詞｜V2 過去式｜p.p. 過去分詞｜Ving 動詞加 -ing｜S 主詞｜O 受詞</p>
+<div id="view"></div>
+<section id="result" class="card hidden">
+  <h2>測驗結果</h2>
+  <div id="summary"></div>
+  <div id="wrongList"></div>
+  <button class="btn primary" id="retry">再做一次錯題</button>
+  <button class="btn" id="word">下載錯題 DOCX</button>
+  <button class="btn" id="closeResult">繼續作答</button>
+</section>
+<div class="nav"><button class="btn primary" id="finish">完成並查看結果</button><button class="btn" id="reset">重新開始</button></div>
+<p class="muted" style="text-align:center">Jennifer Chen珮珮老師製作</p>
+</main>
+<script>
+window.QUIZ_UPGRADE_OFF=true; // 本頁自備批改、錯題重做與 DOCX 下載
+/* 題目格式：[類型 + - ?, 句型, 例句 **粗體動詞**, 練習句]；練習句 {答案} 為空格，[動詞提示] */
+const G=[
+{"en":"Present Simple: be verbs","zh":"現在簡單式：be 動詞","use":"Say who or what someone is, how they feel, or where they are","uzh":"說明身分、狀態、感受或位置","cue":"now, today, every year, always","ch":["be → am / is / are","No do / does with be!","有 be 動詞就不加 do / does"],"rows":[
+["+","I + am + N / adj. / place","I **am** excited about the countdown.","I {am} [be] at Taipei 101 with my friends now."],
+["+","He / She / It + is + N / adj. / place","Hogmanay **is** a New Year festival in Scotland.","New Year’s Eve {is} [be] on December 31 every year."],
+["+","You / We / They + are + N / adj. / place","We **are** ready for the party.","The streets {are} [be] always full of people on New Year’s Eve."],
+["-","I am not / He isn’t / They aren’t + N / adj. / place","Umbrellas **aren’t** a good idea in a crowd.","The Times Square party {isn’t} [not / be] expensive. It is free!"],
+["?","Am / Is / Are + S + …?","**Are** you cold?","{Is} [be] the MRT station near the main stage?"],
+["?","WH + am / is / are + S?","What **is** your New Year’s wish?","Where {are} [be] the portable toilets?"]]},
+{"en":"Present Simple: action verbs","zh":"現在簡單式：一般動詞","use":"Habits, facts and timetables","uzh":"習慣、事實、固定時刻表","cue":"every year, always, usually","ch":["watch → watches","carry → carries","have → has"],"rows":[
+["+","I / You / We / They + VR","We **celebrate** New Year’s Eve every year.","People in Spain {eat} [eat] twelve grapes at midnight every year."],
+["+","He / She / It + Vs / Ves","The fireworks show **lasts** about six minutes.","The temple bell in Tokyo {rings} [ring] 108 times every New Year’s Eve."],
+["-","I / You / We / They + don’t + VR","My parents **don’t like** big crowds.","In Scotland, guests usually {don’t come} [not / come] empty-handed."],
+["-","He / She / It + doesn’t + VR","The MRT **doesn’t stop** at midnight on New Year’s Eve.","My brother {doesn’t go} [not / go] to bed early on New Year’s Eve."],
+["?","Do / Does + S + VR?","**Do** you **make** a wish every year?","{Does} your sister always {watch} [watch] the fireworks on TV?"],
+["?","WH + do / does + S + VR?","When **does** the countdown **start**?","How {do} people in Scotland usually {celebrate} [celebrate] the New Year?"]]},
+{"en":"Present Continuous","zh":"現在進行式","use":"Actions happening right now","uzh":"此刻正在進行的動作","cue":"now, right now, Look!","ch":["make → making","sit → sitting","lie → lying"],"rows":[
+["+","I + am + Ving","I **am holding** a light stick.","I {am saving} [save] a spot for you right now."],
+["+","He / She / It + is + Ving\nYou / We / They + are + Ving","The crowd **is waiting** for the countdown right now.","Look! The fireworks {are lighting} [light] up the sky."],
+["-","S + am / is / are + not + Ving","I **am not watching** TV now. I’m at a party.","It {isn’t raining} [not / rain] now, so you can put away your raincoat."],
+["?","Am / Is / Are + S + Ving?","**Are** you **having** fun at the party?","{Is} your favorite singer {coming} [come] on stage now?"],
+["?","WH + am / is / are + S + Ving?","What **are** they **doing** at the harbor now?","Look! Why {are} those people {running} [run] to the exit?"]]},
+{"en":"Past Simple: be verbs","zh":"過去簡單式：be 動詞","use":"Say who, how or where someone or something was in the past","uzh":"說明過去的身分、狀態、感受或位置","cue":"yesterday, last night, last year, … ago","ch":["am / is → was","are → were","No did with be!","有 be 動詞就不加 did"],"rows":[
+["+","I / He / She / It + was + N / adj. / place","The weather **was** cold and damp last night.","Daniel {was} [be] in New York last New Year’s Eve."],
+["+","You / We / They + were + N / adj. / place","We **were** tired after the party.","My shoes {were} [be] soaking wet last night."],
+["-","I / He / She / It + wasn’t + …\nYou / We / They + weren’t + …","The show **wasn’t** long.","There {weren’t} [not / be] any portable restrooms in Times Square last year."],
+["?","Was / Were + S + …?","**Was** the street party fun?","{Were} [be] you at the harbor at midnight last night?"],
+["?","WH + was / were + S?","How **was** your New Year’s Eve?","Where {were} [be] your parents during the countdown last night?"]]},
+{"en":"Past Simple: action verbs","zh":"過去簡單式：一般動詞","use":"Finished actions in the past","uzh":"過去已結束的動作","cue":"yesterday, last night, last year, … ago","ch":["stop → stopped","try → tried","give → gave"],"rows":[
+["+","S + V-ed (regular 規則)","We **watched** the fireworks last night.","Thousands of people {joined} [join] the parade last night."],
+["+","S + V2 (irregular 不規則)","Daniel **went** to Times Square last year.","He {stood} [stand] there for twelve hours last New Year’s Eve."],
+["-","S + didn’t + VR","I **didn’t sleep** until 2 a.m. last night.","Daniel {didn’t drink} [not / drink] much water that day because there were no restrooms."],
+["?","Did + S + VR?","**Did** you **make** a wish at midnight?","{Did} they {see} [see] the Ball Drop last year?"],
+["?","WH + did + S + VR?","Where **did** you **spend** last New Year’s Eve?","Why {did} Isabel {buy} [buy] so many grapes yesterday?"]]},
+{"en":"Past Continuous + used to","zh":"過去進行式＋used to","use":"was / were + Ving: in progress at a past moment\nused to + VR: true before, not now","uzh":"過去某時刻正在進行；過去的習慣，現在已改變","cue":"when…, at that time, at 11:59 last night; but now…","ch":["wait → was / were waiting","eat → used to eat"],"rows":[
+["+","I / He / She / It + was + Ving\nYou / We / They + were + Ving","We **were waiting** for the bus when the fireworks started.","At 11:59 last night, everyone {was looking} [look] at the big screen."],
+["-","S + wasn’t / weren’t + Ving","Mia **wasn’t standing** next to me when the countdown began.","They {weren’t sleeping} [not / sleep] at midnight last night; they were dancing."],
+["?","Was / Were + S + Ving?","**Were** you **holding** a light stick at that time?","{Was} it {raining} [rain] when you left the party last night?"],
+["?","WH + was / were + S + Ving?","Where **were** you **standing** when the show began?","What {were} you {doing} [do] when the clock struck twelve?"],
+["+","S + used to + VR","My family **used to eat** hot pot on New Year’s Eve, but now we eat out.","We {used to watch} [used to / watch] the show on TV, but now we go to Taipei 101."],
+["-","S + didn’t use to + VR","I **didn’t use to like** crowds, but now I do.","My brother {didn’t use to stay} [not / use to / stay] up late, but now he never misses the countdown."],
+["?","Did + S + use to + VR?","**Did** you **use to make** New Year’s resolutions?","{Did} your grandparents {use to celebrate} [use to / celebrate] New Year’s Eve when they were young?"]]},
+{"en":"Future: will / be going to","zh":"未來式","use":"will: predictions, promises, quick decisions\nbe going to: plans","uzh":"will：預測、承諾、當下決定；be going to：已有的計畫","cue":"tonight, tomorrow, next year, soon","ch":["be → will be","go → am / is / are going to go"],"rows":[
+["+","S + will + VR","The fireworks **will start** at midnight.","I promise I {will call} [will / call] you right after the countdown."],
+["-","S + won’t + VR","We **won’t be** late for the party.","The shops {won’t open} [will not / open] until noon tomorrow."],
+["?","(WH) + will + S + VR?","**Will** you **come** to my New Year’s party?","What time {will} the party {end} [will / end] tonight?"],
+["+","S + am / is / are going to + VR","She **is going to travel** to Japan next New Year.","We {are going to make} [be going to / make] three resolutions tonight."],
+["-","S + am / is / are + not going to + VR","They **aren’t going to drive** downtown tonight.","I {am not going to stay} [not / be going to / stay] home this New Year’s Eve."],
+["?","(WH) + am / is / are + S + going to + VR?","**Are** you **going to watch** the first sunrise?","Where {are} you {going to spend} [be going to / spend] next New Year’s Eve?"]]},
+{"en":"Present Perfect","zh":"現在完成式","use":"Past actions linked to now: experience, result, or time up to now","uzh":"從過去到現在的經驗、結果或持續","cue":"already, just, yet, ever, so far, since, for","ch":["give → given","do → done","sing → sung"],"rows":[
+["+","I / You / We / They + have + p.p.","We **have waited** here for three hours.","I {have seen} [see] the Taipei 101 fireworks three times so far."],
+["+","He / She / It + has + p.p.","The countdown **has** just **begun**.","Mia {has taken} [take] more than fifty photos since 9 p.m."],
+["-","S + haven’t / hasn’t + p.p.","I **haven’t finished** my list of resolutions yet.","Ethan {hasn’t eaten} [not / eat] anything since noon."],
+["?","Have / Has + S + p.p.?","**Have** you ever **been** to Times Square?","{Have} you {written} [write] your New Year cards yet?"],
+["?","WH + have / has + S + p.p.?","How long **has** she **been** in line?","How many wishes {have} you {made} [make] so far?"]]},
+{"en":"Passive Voice","zh":"被動語態（各時態）","use":"The action matters more than who does it; the subject receives the action","uzh":"主詞「被…」，重點在動作而非做的人","cue":"by + doer; use the time words to choose the tense of be","ch":["fill → is filled","sing → was sung","book → must be booked"],"rows":[
+["+","Present: am / is / are + p.p.","The square **is filled** with people every New Year’s Eve.","In Times Square, every bag {is searched} [search] by the police every year."],
+["+","Past: was / were + p.p.","The roads **were blocked** at seven last night.","This photo {was taken} [take] from above last New Year’s Eve."],
+["+","Future: will be + p.p.","The fireworks **will be streamed** live tonight.","The party {will be held} [will / hold] at City Hall Plaza tomorrow night."],
+["+","Perfect: have / has been + p.p.","All the hotel rooms **have been booked** already.","The main stage {has} already {been built} [build], so the band can practice now."],
+["+","Modal: must / can / should be + p.p.","Tickets **must be shown** at the gate.","Umbrellas {must be left} [must / leave] at home."],
+["-","S + be + not + p.p.","Backpacks **are not allowed** in Times Square.","The show {wasn’t canceled} [not / cancel] last night; it started on time."],
+["?","(WH) + be + S + p.p.?","Where **are** the light sticks **sold**?","Why {was} Exit 3 {closed} [close] at ten last night?"]]},
+{"en":"Modals: can / could / should / must","zh":"助動詞","use":"can / could: ability, permission, requests\nshould: advice   must: rules","uzh":"能力、許可、請求；建議；規定","cue":"Modals never change. The next verb is always VR.","ch":["~~he cans go~~ → he can go","~~must to go~~ → must go"],"rows":[
+["+","S + can / should / must + VR","You **should bring** a raincoat to the show.","We {should arrive} [should / arrive] early to find a good spot."],
+["-","S + can’t / shouldn’t / mustn’t + VR","You **can’t take** a backpack into Times Square.","You {shouldn’t open} [should not / open] an umbrella in the crowd."],
+["-","Past: S + could / couldn’t + VR","Daniel **couldn’t leave** his viewing area last year.","It was so crowded last night that I {couldn’t see} [could not / see] the stage."],
+["?","Can / Could / Should + S + VR?","**Can** we **take** the MRT after midnight?","{Could} you {lend} [could / lend] me your portable charger, please?"],
+["?","WH + can / should + S + VR?","What **should** we **wear** tonight?","Where {should} we {meet} [should / meet] before the countdown?"]]},
+{"en":"Imperatives & Suggestions","zh":"祈使句與提議句型","use":"Give instructions, make requests, suggest ideas","uzh":"下指令、請求、提議","cue":"Please, Let’s, Don’t, Why not…?, How about…?","ch":["Let’s / Why not + go","How about + going"],"rows":[
+["+","(Please) + VR","Please **stay** with your group.","Please {follow} [follow] the signs to the exit."],
+["+","Let’s + VR","Let’s **meet** next to Exit 3.","Let’s {walk} [walk] to the next MRT station after the show."],
+["-","Don’t + VR\nLet’s not + VR","**Don’t bring** an umbrella.","Please {don’t leave} [not / leave] your trash on the street."],
+["?","Why not + VR?\nWhy don’t you / we + VR?","Why don’t you **make** a New Year’s wish?","Why don’t we {take} [take] a photo with Taipei 101?"],
+["?","How about / What about + Ving?","How about **eating** hot pot before the show?","How about {watching} [watch] the first sunrise of the year?"]]},
+{"en":"Ving or to V?","zh":"Ving 還是 to V？","use":"The key word before the second verb decides its form","uzh":"看前面的關鍵字，決定第二個動詞的形式","cue":"","ch":["enjoy / keep / mind + Ving","be busy / have fun + Ving","look forward to + Ving","want / decide / plan + to V","It is… / My dream is + to V"],"rows":[
+["+","enjoy / keep / finish / mind + Ving","We enjoy **watching** the fireworks.","The crowd kept {cheering} [cheer] for the singer."],
+["+","be busy / have fun / spend time + Ving","Dad is busy **cooking** New Year’s dinner.","We had fun {dancing} [dance] at the street party last night."],
+["+","look forward to + Ving","I’m looking forward to **seeing** you at the party.","The children are looking forward to {opening} [open] their gifts."],
+["+","want / decide / plan / hope + to V","She wants **to visit** London next year.","We decided {to walk} [walk] home after the countdown."],
+["+","It is + adj. + to V\nMy dream is + to V","It is important **to stay** with your group.","My dream is {to see} [see] the fireworks in Sydney."],
+["-","V + not to V","He decided **not to go** out tonight.","I promise {not to eat} [not / eat] too much junk food this year."],
+["?","Do you enjoy / Would you mind + Ving?\nWH … want / plan + to V?","What do you want **to do** after the countdown?","Would you mind {saving} [save] my spot for five minutes?"]]},
+{"en":"Sense & Causative Verbs","zh":"感官動詞與使役動詞","use":"see / hear + O: what you notice\nmake / let / have / get + O: cause or allow an action","uzh":"看見、聽見某人做某事；使、讓、叫某人做某事","cue":"","ch":["VR = whole action 全程","Ving = in progress 正在進行","p.p. = passive 被動"],"rows":[
+["+","see / hear + O + VR (whole action)","We saw the ball **drop** at midnight.","I counted carefully and heard the clock {strike} [strike] twelve times."],
+["+","see / hear + O + Ving (in progress)","I saw people **dancing** in the street.","As I walked past the stage, I heard someone {singing} [sing]."],
+["+","see / hear + O + p.p. (passive)","I heard my name **called** in the crowd.","She was surprised to see her photo {shown} [show] on the big screen."],
+["+","make / let / have + O + VR","The cold wind made us **shake**.","My parents let me {stay} [stay] up until 1 a.m. last night."],
+["+","ask / tell / get + O + to V","Mia asked me **to save** her spot.","We got Dad {to drive} [drive] us to the party."],
+["-","don’t make / let + O + VR\nask / tell + O + not to V","The police told us **not to push**.","The teacher told us {not to bring} [not / bring] backpacks to the event."],
+["?","(WH) … make / let / see + O + VR?","Did you see the fireworks **light** up the sky?","What made you {change} [change] your New Year’s plans?"]]}
+];
+const ALSO={'wasn’t canceled':['was not cancelled']}; // 其他可接受答案
+
+const KEY='newYearVerbGridV1',$=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KIND={'+':['kp','Affirmative 肯定'],'-':['kn','Negative 否定'],'?':['kq','Question 疑問']};
+const Q=[];
+G.forEach((g,gi)=>g.rows.forEach(r=>{const ans=[...r[3].matchAll(/\{([^}]*)\}/g)].map(m=>m[1]);
+  Q.push({no:Q.length+1,g:gi,pat:r[1],t:r[3],ans,hint:/\[([^\]]*)\]/.exec(r[3])[1]});}));
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+// s = { first: 第一次是否答對, tried: 第一次寫的答案, done: 已結束, ok: 最後是否答對 }
+const norm=s=>String(s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/\bwon't\b/g,'will not').replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/^'m\b/,'am').replace(/^'re\b/,'are').replace(/^'s\b/,'is').replace(/^'ve\b/,'have').replace(/^'ll\b/,'will').replace(/[.?!,]+$/,'').replace(/\s+/g,' ').trim();
+const same=(a,v)=>[a,...(ALSO[a]||[])].some(x=>norm(x)===norm(v));
+const full=q=>{let i=0;return q.t.replace(/\{[^}]*\}/g,()=>q.ans[i++]).replace(/\s*\[[^\]]*\]/g,'')};
+const blank=q=>q.t.replace(/\{[^}]*\}/g,'__________').replace(/\[([^\]]*)\]/g,'($1)');
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+function taskHTML(q){let i=0;
+  const s=esc(q.t).replace(/\{[^}]*\}/g,()=>`<input type="text" class="${q.ans.length>1&&!i?'short':''}" data-i="${i++}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="第 ${q.no} 題${q.ans.length>1?` 第 ${i} 格`:''}">`).replace(/\[([^\]]*)\]/g,'<span class="hint">($1)</span>');
+  return `<div class="task" data-no="${q.no}"><span class="no">${q.no}.</span> ${s} <button class="btn small" data-check>檢查</button><div class="feedback" aria-live="polite"></div></div>`;}
+function build(){
+  let n=0;
+  $('#view').innerHTML=G.map((g,gi)=>{
+    const info=`<h2>${gi+1}. ${esc(g.en)}</h2><p class="zh">${esc(g.zh)}</p><h3>When to use 使用時機</h3>${g.use.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}<p>${esc(g.uzh)}</p>${g.cue?`<h3>Clues 提示</h3><p>${esc(g.cue)}</p>`:''}<h3>Verb change 動詞變化</h3>${g.ch.map(x=>`<p>${esc(x).replace(/~~(.*?)~~/g,'<s>$1</s>')}</p>`).join('')}`;
+    return `<section class="panel off" role="tabpanel" id="g${gi}" aria-label="${esc(g.en)}"><table><thead><tr><th class="c1">Grammar 文法</th><th class="c2">Pattern 句型</th><th class="c3">Example 例句</th><th>Your turn 換你寫</th></tr></thead><tbody>${g.rows.map((r,i)=>`<tr>${i?'':`<th class="g" rowspan="${g.rows.length}">${info}</th>`}<td><span class="kind ${KIND[r[0]][0]}">${KIND[r[0]][1]}</span>${r[1].split('\n').map(esc).join('<br>')}</td><td class="ex">${esc(r[2]).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}</td><td>${taskHTML(Q[n++])}</td></tr>`).join('')}</tbody></table>
+    <div class="nav">${gi?`<button class="btn" data-go="${gi-1}">← ${esc(G[gi-1].zh)}</button>`:''}${gi<G.length-1?`<button class="btn primary" data-go="${gi+1}">${esc(G[gi+1].zh)} →</button>`:''}</div></section>`;}).join('');
+  $('#tabs').innerHTML=G.map((g,i)=>`<button class="tab" role="tab" data-go="${i}">${i+1}. ${esc(g.zh)}<span></span></button>`).join('');
+  Q.forEach(q=>state[q.no]&&paint(q));
+}
+let cur=0;
+function counts(){$$('.tab').forEach((t,i)=>{const a=Q.filter(q=>q.g===i);const n=`${a.filter(q=>state[q.no]&&state[q.no].done).length}/${a.length}`,c=t.querySelector('span');if(c.textContent!==n)c.textContent=n;t.setAttribute('aria-selected',i===cur);});}
+function go(i,top){cur=i;$$('.panel').forEach((p,k)=>p.classList.toggle('off',k!==i));counts();if(top)$('#tabs').scrollIntoView();}
+const boxOf=q=>$(`.task[data-no="${q.no}"]`);
+function paint(q){
+  const s=state[q.no],box=boxOf(q),fb=box.querySelector('.feedback'),ins=$$('input',box),b=box.querySelector('[data-check]');
+  if(!s){ins.forEach(x=>{x.value='';x.disabled=false;x.className=x.classList.contains('short')?'short':''});b.classList.remove('hidden');fb.className='feedback';fb.textContent='';return;}
+  if(!s.done){fb.className='feedback bad';fb.textContent='✗ 再試一次。看看左邊的句型和提示。';return;}
+  ins.forEach((x,i)=>{x.value=q.ans[i];x.disabled=true;x.classList.remove('miss');x.classList.add('right')});b.classList.add('hidden');
+  fb.className='feedback '+(s.ok?'ok':'bad');
+  fb.innerHTML=(s.ok?(s.first?'✓ 答對了！':'✓ 第二次答對了！'):`✗ 正確答案：<b>${esc(q.ans.join(' … '))}</b>。句型：${esc(q.pat.replace(/\n/g,'；'))}`)+' <button class="btn small" data-say>🔊 聽句子</button>';
+}
+function check(q){
+  const box=boxOf(q),ins=$$('input',box),old=state[q.no];if(old&&old.done)return;
+  const empty=ins.find(x=>!x.value.trim());if(empty)return empty.focus();
+  const good=ins.map((x,i)=>same(q.ans[i],x.value)),ok=good.every(Boolean);
+  ins.forEach((x,i)=>x.classList.toggle('miss',!good[i]));
+  state[q.no]=old?{...old,done:1,ok}:{first:ok,tried:ins.map(x=>x.value.trim()).join(' … '),done:ok?1:0,ok};
+  save();paint(q);counts();
+  if(!state[q.no].done)ins[good.indexOf(false)].focus();
+  else{const nx=Q[q.no];if(ok&&nx&&nx.g===q.g&&!(state[nx.no]&&state[nx.no].done))boxOf(nx).querySelector('input').focus();}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(+b.dataset.go,true);
+  const t=b.closest('.task');if(!t)return;const q=Q[t.dataset.no-1];
+  if('check' in b.dataset)check(q);else if('say' in b.dataset)say(full(q));});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!e.target.matches('.task input'))return;
+  e.preventDefault();const t=e.target.closest('.task'),nx=$$('input',t).find(x=>!x.value.trim());nx?nx.focus():check(Q[t.dataset.no-1]);});
+
+const tried=()=>Q.filter(q=>state[q.no]),wrong=()=>tried().filter(q=>!state[q.no].first);
+$('#finish').onclick=()=>{const d=tried(),w=wrong();
+  $('#summary').innerHTML=d.length?`<p><b>已作答 ${d.length} 題｜答對 ${d.length-w.length} 題｜答錯 ${w.length} 題</b></p><p class="muted">以第一次作答計算。${G.map((g,i)=>{const a=d.filter(q=>q.g===i);return a.length?`${esc(g.zh)} ${a.filter(q=>state[q.no].first).length}/${a.length}`:''}).filter(Boolean).join('｜')}</p>`:'<p>還沒有作答，先選一個文法主題開始吧。</p>';
+  $('#wrongList').innerHTML=w.length?`<h3>錯題</h3><ul>${w.map(q=>`<li>第 ${q.no} 題：${esc(full(q))}<br><span class="muted">你寫的：${esc(state[q.no].tried)}　正確：<b>${esc(q.ans.join(' … '))}</b></span></li>`).join('')}</ul>`:'';
+  $('#retry').classList.toggle('hidden',!w.length);$('#word').classList.toggle('hidden',!w.length);
+  $('#result').classList.remove('hidden');$('#result').scrollIntoView({behavior:'smooth'});};
+$('#closeResult').onclick=()=>$('#result').classList.add('hidden');
+$('#retry').onclick=()=>{const w=wrong();w.forEach(q=>{delete state[q.no];paint(q)});save();$('#result').classList.add('hidden');go(w[0].g);const b=boxOf(w[0]);b.scrollIntoView({block:'center'});b.querySelector('input').focus();};
+$('#word').onclick=async()=>{const w=wrong();
+  try{if(!(window.MistakeKit&&MistakeKit.save))await new Promise((ok,no)=>{const s=document.createElement('script');s.src='mistake-kit.js?v=20261230-2';s.onload=ok;s.onerror=no;document.head.append(s)});
+    const K=MistakeKit;let x=K.para(K.run('New Year Verb Grammar Grid｜錯題練習',{bold:true,size:30,color:'1F4E79'}),{after:160});
+    w.forEach((q,i)=>x+=K.para(K.run(`${i+1}. ${blank(q)}`,{size:24}),{after:160}));
+    x+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+K.para(K.run('答案',{bold:true,size:28,color:'1F4E79'}));
+    w.forEach((q,i)=>x+=K.para(K.run(`${i+1}. ${q.ans.join(' … ')}`,{bold:true})+K.run(`　你寫的：${state[q.no].tried}`),{after:20})+K.para(K.run('句型：'+q.pat.replace(/\n/g,'；')),{indent:360,after:120}));
+    K.save('New Year Verb Grammar Grid_錯題.docx',x);
+  }catch(e){console.error(e);$('#word').textContent='下載失敗，請再試一次';}};
+let armed=0;
+$('#reset').onclick=e=>{const b=e.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='重新開始'},4000);b.textContent='再按一次清除全部作答';return;}
+  clearTimeout(armed);armed=0;b.textContent='重新開始';state={};save();Q.forEach(paint);$('#result').classList.add('hidden');go(0,true);};
+build();go(0);
+</script>
+<script src="/high-school-blank-translation-quiz/quiz-result-recorder.js?v=20261230-3" defer></script>
+<script src="/high-school-blank-translation-quiz/reward-games.js?v=20261230-3" defer></script>
+</body>
+</html>
