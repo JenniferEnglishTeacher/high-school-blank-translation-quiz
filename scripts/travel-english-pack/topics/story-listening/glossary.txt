@@ -1,0 +1,589 @@
+# Pop-up meanings. word,other forms|part of speech|中文|easy English. "3:" or "3,4:" in front = only in those sets. web.py stops if a word has no line.
+a|art.|一（個）|one
+an|art.|一（個）（用在母音開頭的字前）|one; used before a, e, i, o, u sounds
+about|prep. / adv.|關於；大約|on this topic; a little more or less than
+activity,activities|n.|活動|something you do for fun or to learn
+add|v.|加入|to put one thing in with other things
+advice|n.|建議；忠告|ideas that help someone
+afraid|adj.|害怕的|feeling fear
+after|prep. / conj.|在…之後|later than
+again|adv.|再一次|one more time
+agree|v.|同意；意見一致|to think the same thing
+Alaska|n.|阿拉斯加（美國的一州）|a big, cold state in the U.S.
+all|adj. / pron.|全部；所有的|every one; every part
+also|adv.|也|too
+American|adj.|美國的|from the United States
+and|conj.|和；而且|used to join two words or ideas
+angry|adj.|生氣的|mad; not happy with someone
+animal,animals|n.|動物|a living thing like a dog, a bird, or a fish
+Annie,Annie's||安妮（女生名）|a girl's name
+another|adj. / pron.|另一個|one more; a different one
+answer,answers|v. / n.|回答；回信|to say or write something back
+any|adj.|任何的|one or some; it is not important which
+apple,apples|n.|蘋果|a round red or green fruit
+be,am,is,are,was,being|v.|是；在|used to say who, what, how, or where
+arm|n.|手臂|the part of your body from your shoulder to your hand
+around|prep. / adv.|到處；繞圈|in a circle; to many parts of a place
+ask,asked,asks|v.|問；請求|to say a question; to say you want something
+at|prep.|在（地點、時間）|used to show a place or a time
+eat,ate,eating|v.|吃|to put food in your mouth and have it
+away|adv.|離開；遠離|not near; to another place
+awful|adj.|糟糕的|very, very bad
+back|adv.|回來；歸還|to the place or person from before
+bad|adj.|不好的|not good
+bag|n.|包包；袋子|something you use to carry things
+Bahamas|n.|巴哈馬（島國）|a warm country with many islands
+bake|v.|烘烤|to cook bread, cake, or pies in an oven
+baking|n.|烘焙（baking powder 泡打粉）|cooking in an oven; baking powder makes cakes soft and high
+baseball|n.|棒球|a game with a bat and a small ball
+beach,beaches|n.|海灘|a place with sand next to the sea
+beautiful|adj.|美麗的|very nice to look at
+because|conj.|因為|used to say why
+bed|n.|床|you sleep on it
+before|prep. / adv. / conj.|以前；在…之前|earlier than; at an earlier time
+beginning|n.|開始|the first part
+behind|prep.|在…後面|at the back of
+best|adj. / adv.|最好的；最|better than all the others
+better|adj. / adv.|更好的；更|more good
+big|adj.|大的|not small
+biggest|adj.|最大的|bigger than all the others
+bingo|n.|賓果遊戲|a game with numbers on a card
+binoculars|n.|雙筒望遠鏡|you look through them to see far things
+bird,birds|n.|鳥|an animal with wings
+birthday|n.|生日|the day you were born; you have one every year
+blue|adj.|藍色的|the color of the sky
+boat|n.|船|you ride in it on water
+body|n.|身體|all of a person: head, arms, legs, and more
+book|n.|書|you read it; it has many pages
+bored|adj.|感到無聊的|not happy because there is nothing fun to do
+boring|adj.|無聊的|not fun; not interesting
+both|adj. / pron.|兩者都|the two of them
+buy,bought,buying|v.|買|to pay money and get something
+bowl|n.|碗；大碗|a deep, round dish
+box|n.|盒子；箱子|you put things in it; it has flat sides
+boy|n.|男孩|a male child
+bread|n.|麵包|food made from flour
+break|v.|弄壞；打破|to make something stop working or go into pieces
+broke|v.|弄斷；弄壞|made something go into pieces (now: break)
+broken|adj.|壞掉的|not working; in pieces
+breathe|v.|呼吸|to take air in and let it out
+bright|adj.|明亮的|with a lot of light
+bring,brings|v.|帶來|to take something with you to a place
+brother|n.|哥哥；弟弟|a boy with the same mom and dad as you
+bus|n.|公車|a big car for many people
+but|conj.|但是|used to say something different
+cake|n.|蛋糕|a sweet food you bake
+call,calls|v.|叫；打電話給|to say someone's name, or to phone someone
+can|aux.|能；可以|to be able to; it is OK to
+can't|aux.|不能；不可以|cannot; not able to
+car|n.|汽車|it has four wheels and you drive it
+card|n.|卡片|a small, flat piece of paper or plastic
+carefully|adv.|仔細地；小心地|with a lot of care
+Caribbean|n.|加勒比海|a warm sea with many islands
+cash|n.|現金|paper money and coins
+center|n.|中心|a place where people go to do one thing; the middle
+change,changes|v.|改變；轉（台）|to make something different
+channel|n.|頻道|a number on the TV where you can watch shows
+cheer|v.|（cheer up）振作起來|cheer up: to stop being sad and feel happier
+child,children|n.|小孩|a young boy or girl
+clean,cleaning|v.|打掃；清理|to make something not dirty
+clear|adj.|清澈的|easy to see through
+clerk,clerk's|n.|店員|a person who works in a store
+close,closes|v.|關門；打烊|to stop being open
+closet|n.|衣櫃|a place where you keep your clothes
+cloth|n.|布|clothes are made of this
+clothes|n.|衣服|things you wear
+coffee|n.|咖啡|a hot brown drink
+coin,coins|n.|硬幣|small, round, metal money
+cold|adj.|冷的|not hot
+color,colors|n.|顏色|red, blue, green, and so on
+colorful|adj.|色彩繽紛的|with many bright colors
+column|n.|專欄|a part of a newspaper by one writer
+come,comes|v.|來|to move to this place
+comedy|n.|喜劇|a funny show or movie
+competition|n.|比賽|an event where people try to win
+congratulations|int.|恭喜|you say this when something good happens to someone
+contest,contests|n.|比賽|a game or event where people try to win
+conversation|n.|對話|when two or more people talk
+cook|v.|煮；做菜|to make food hot and ready to eat
+5:cook|n.|做菜的人；廚師|a person who makes food
+cookbook|n.|食譜書；料理書|a book that tells you how to make food
+cookie|n.|餅乾|a small, flat, sweet cake
+cool|adj.|涼爽的|a little cold
+corn|n.|玉米|a tall plant with yellow seeds you can eat
+cost|v.|花費（多少錢）|to have a price
+country|n.|國家|a place like Taiwan, Japan, or the U.S.
+course|n.|（of course）當然|of course: yes; sure
+credit|n.|（credit card）信用卡|credit card: a card you use to buy now and pay later
+cruise|n.|郵輪旅行|a vacation on a big ship
+cup,cups|n.|杯子；一杯|a small thing you drink from; how much is in it
+dad|n.|爸爸|father
+date|n.|日期|the day, month, and year
+day,days|n.|天；日子|24 hours
+dear|adj.|親愛的（寫信開頭）|you write this at the start of a letter
+deck|n.|甲板|the floor of a ship outside
+department|n.|（department store）百貨公司|department store: a big store that sells many kinds of things
+do,does,did,done|v. / aux.|做；（幫助形成問句和否定句）|to make an action; also used in questions
+6:done|adj.|完成了|finished
+didn't|aux.|沒有；不（過去）|did not
+doesn't|aux.|不|does not
+don't|aux.|不；不要|do not
+different|adj.|不同的|not the same
+dinner|n.|晚餐|the food you eat in the evening
+dirty|adj.|髒的|not clean
+dish|n.|一道菜|food made in one way
+diving|n.|跳水|the sport of jumping into water
+doctor,doctors|n.|醫生|a person who helps sick people
+down|adv.|向下|to a lower place
+drawing|n.|畫畫|making pictures with a pen or pencil
+dream|n.|夢想|something you want very much
+drink|n.|飲料|something like water, milk, or juice
+drop,drops|v.|使掉落|to let something fall
+during|prep.|在…期間|at the time of
+egg|n.|蛋|a food from a chicken; it is round and white or brown
+either|adv.|也（不）|also; used with "not"
+email|n.|電子郵件|a letter you send with a computer or phone
+emergency|n.|緊急情況（emergency room 急診室）|when someone needs help right away
+Emily||艾蜜莉（女生名）|a girl's name
+end|n.|結束；結尾|the last part
+ends|v.|結束|stops; is over
+enter|v.|報名參加；拿…參賽|to put something in a contest
+event|n.|活動|something big that many people come to
+ever|adv.|曾經；至今|at any time
+every|adj.|每一個|each one; all
+everyone|pron.|每個人|every person
+exchange|v.|更換；交換|to give something back and get another one
+excited|adj.|感到興奮的|very happy about something new or fun
+exciting|adj.|令人興奮的；刺激的|very fun and interesting
+excuse|v.|（excuse me）不好意思|excuse me: you say this before you ask a person for help
+exercise|v.|運動|to move your body to be strong
+eye,eyes|n.|眼睛|you see with them
+fair|n.|博覽會；園遊會|a big event with food, animals, and games
+family|n.|家人；家庭|your mom, dad, brothers, and sisters
+fantastic|adj.|極好的|very, very good
+far|adj.|遠的|not near
+fast|adv.|快速地|with a lot of speed; not slowly
+faster|adj.|更快的|with more speed
+favorite|adj.|最喜歡的|the one you like best
+feel|v.|感覺；覺得|to be happy, sad, tired, and so on
+feeling,feelings|n.|感受；心情|happy, sad, angry, and so on
+find,found,finds|v.|找到|to see something you are looking for
+2:finds|v.|發現|sees
+fine|adj.|很好的；沒事的|OK; not sick
+first|adj. / adv.|第一；首先|before all the others
+fish|n.|魚|an animal that lives in water
+fitness|n.|健康；體能（fitness center 健身中心）|being strong and healthy
+flat|adj.|平的|not high, low, or round
+floor|n.|地板|the part of a room you walk on
+Florida|n.|佛羅里達州|a warm state in the U.S.
+flour|n.|麵粉|white powder for making bread and cakes
+food,foods|n.|食物|things you eat
+for|prep.|給；為了；（時間）長達|to help or give to someone; used to say how long
+forget,forgot|v.|忘記|to not remember
+one|num. / pron.|一；一個|the number 1; a thing or person
+two|num.|二|the number 2
+three|num.|三|the number 3
+four|num.|四|the number 4
+five|num.|五|the number 5
+seven|num.|七|the number 7
+twenty|num.|二十|the number 20
+thirty|num.|三十|the number 30
+Friday|n.|星期五|the day after Thursday
+friend,friends|n.|朋友|a person you like and know well
+from|prep.|從；來自|used to say where something starts or who gives it
+fun|n. / adj.|好玩（的）；樂趣|something you enjoy
+funny|adj.|好笑的|making you laugh
+Gabby,Gabby's||蓋比（女生名）|a girl's name
+game,games|n.|遊戲；比賽|something you play
+get,gets,got|v.|得到；拿到|to be given something, or to go and buy it
+gift|n.|禮物|something you give to a person
+girl,girls|n.|女孩|a female child
+give,gave,gives|v.|給|to let someone have something
+5:give,gives|v.|給；（give up）放棄|to let someone have something; give up: to stop trying
+6:give|v.|（give me a hand）幫我一下|give someone a hand: help someone
+go,going,goes,went|v.|去；（go + V-ing）去做…|to move to a place
+good|adj.|好的|nice; not bad
+grandma,grandma's|n.|奶奶；外婆|grandmother
+grandmother,grandmother's|n.|奶奶；外婆|the mother of your mom or dad
+grandparent,grandparents|n.|（外）祖父母|your grandmother and grandfather
+great|adj.|很棒的|very good
+green|adj.|綠色的|the color of grass
+guess|v.|猜|to say an answer when you are not sure
+hand|n.|手；（give me a hand）幫忙|the end of your arm; give someone a hand: help someone
+happen,happened,happens|v.|發生|If something happens, it takes place.
+happy|adj.|開心的|feeling good
+happier|adj.|更開心的|more happy
+hard|adj.|困難的|not easy
+hat|n.|帽子|you wear it on your head
+hate,hates|v.|討厭|to not like at all
+have,has,having,had|v.|有；（have fun）玩得開心|to own something; to do or enjoy something
+he|pron.|他|a boy or man
+he's|pron. + v.|他是；他在|he is
+hear|v.|聽到|to get a sound with your ears
+hello|int.|哈囉；你好|you say this when you meet someone
+help,helped,helps|v. / n.|幫忙|to make something easier for someone
+her|pron. / adj.|她；她的|a girl or woman; belonging to her
+here|adv.|這裡|in this place
+here's|adv. + v.|這裡有|here is
+hey|int.|嘿|you say this to make someone look at you
+hi|int.|嗨|hello
+high|adj.|高的|tall; far from the ground
+him|pron.|他（受格）|a boy or man
+his|adj.|他的|belonging to him
+6:hold|v.|（hold on）等一下|hold on: wait
+7:hold|v.|拿著|to have in your hand
+home|n. / adv.|家；回家|the place where you live
+homework|n.|功課|school work you do at home
+honest|adj.|誠實的|telling the truth
+honey|n.|蜂蜜|sweet yellow food from bees
+hope|v.|希望|to want something good to happen
+horse|n.|馬|a big animal you can ride
+hospital|n.|醫院|a place for sick people and doctors
+hot|adj.|熱的|not cold
+house|n.|房子|a building where a family lives
+how|adv.|如何；怎麼；多麼|in what way; used to ask about something
+hurt,hurts|v.|傷害；（身體）痛|to make someone feel bad; to feel pain
+I|pron.|我|the person who is speaking
+I'll|pron. + aux.|我會；我將要|I will
+I'm|pron. + v.|我是；我正在|I am
+idea,ideas|n.|主意；想法|something you think of
+if|conj.|如果|used to say "maybe this happens"
+in|prep. / adv.|在…裡面；（時間）再過|inside; after some time
+ing||動詞的 -ing 形式|the letters at the end of words like "swimming"
+ingredient|n.|材料；原料|one of the foods you need to make a dish
+inside|adv. / prep.|在室內；在裡面|in a building; not outside
+into|prep.|進入…裡|to the inside of
+island,islands|n.|島|land with water all around it
+isn't|v.|不是；不在|is not
+it|pron.|它|a thing or an animal
+it's|pron. + v.|它是|it is
+Japan|n.|日本|a country near Taiwan
+job|n.|工作；事情|work that you do
+Joe,Joe's||喬（男生名）|a boy's name
+jumping|v.|跳|pushing your body up with your legs (jump)
+keep|v.|保留；留著|to have something and not give it away
+key|n.|鑰匙|you use it to open a door
+kind|adj.|善良的；溫和的|nice to other people
+kitchen|n.|廚房|the room where you cook
+know,knows|v.|知道|to have the answer in your head
+last|adj.|最後的；上一個的|after all the others; the one before this one
+3:last|adv.|最後|at the end
+later|adv.|之後；稍後|after some time
+laugh,laughed|v.|笑|to make a happy sound when something is funny
+learn|v.|學習；學到|to get to know something new
+leaving|v.|離開|going away from a place (leave)
+let|v.|讓|to say it is OK
+let's|v.|我們來…吧|let us; you say this when you want to do something together
+letter|n.|信|words you write on paper and send to someone
+library|n.|圖書館|a place with many books to read
+light|n.|光|the sun and lamps give us this
+lightning|n.|閃電|a bright light in the sky in a storm
+like,likes|v.|喜歡|to think something is nice
+4:like|prep.|像|the same in some way
+list|n.|清單|many things written one after another
+listen|v.|（仔細）聽|to use your ears and think about the sound
+live|v.|居住|to have your home in a place
+long|adj.|長的|not short
+look,looked,looks,looking|v.|看；看起來；（look for）尋找|to use your eyes; to seem; look for: try to find
+lose,loses,lost|v.|弄丟；輸掉|to not have something now; to not win
+1:lost|adj.|遺失的|If something is lost, you can't find it.
+7:lost|adj.|迷路的|not knowing where you are
+lot|n.|（a lot / a lot of）很多|a lot: very much or very many
+loud|adj.|大聲的|making a big sound
+love,loves|v.|愛；很喜歡|to like very, very much
+lower|adj.|較低的|less high
+lucky|adj.|幸運的|having good things happen to you
+main|adj.|主要的|the most important
+make,made,makes,making|v.|製作；使得|to put things together to get a new thing; to cause something
+many|adj.|很多的|a big number of
+Mark,Mark's||馬克（男生名）|a boy's name
+may|aux.|也許；可能|maybe will
+May's||May's（百貨公司名）|the name of the store
+maybe|adv.|也許|it can be yes or no
+me|pron.|我（受格）|the person who is speaking
+mean,means|v.|意思是|to have this idea
+mess|n.|一團亂|a dirty place, or things in the wrong places
+Mike,Mike's||麥克（男生名）|a boy's name
+milk|n.|牛奶|a white drink from cows
+milliliter,milliliters|n.|毫升|a very small amount of water or milk; 1,000 make one liter
+minute,minutes|n.|分鐘|60 seconds
+mistake,mistakes|n.|錯誤|something that is not right
+mix|v.|混合|to put things together and make them one
+mom,mom's|n.|媽媽|mother
+money|n.|錢|you use it to buy things
+month|n.|月|there are 12 in a year
+more|adj. / adv.|更多|a bigger number of; one more: another
+morning|n.|早上|the first part of the day
+mother|n.|媽媽|mom; a woman who has a child
+mountain,mountains|n.|山|very high land
+move,moved,moving|v.|移動；搬家|to go or put to another place
+movie|n.|電影|a long story you watch on a big screen
+much|adj. / adv.|很多；非常|a lot
+my|adj.|我的|belonging to me
+name|n.|名字|what people call you
+near|prep.|在…附近|not far from
+need|v.|需要|If you need something, you must have it.
+new|adj.|新的|not old
+newspaper|n.|報紙|big pages with news; you read it
+next|adj. / adv.|下一個；接下來|coming after this one
+nice|adj.|很好的；美好的|good; kind
+night|n.|晚上|when the sky is dark
+no|adv. / adj.|不；沒有|not yes; not any
+not|adv.|不；沒有|used to say "no" about something
+nothing|pron.|沒有東西|not one thing
+now|adv.|現在|at this time
+number|n.|數字；號碼|1, 2, 3, and so on
+October|n.|十月|the month after September
+of|prep.|…的；（數量）的|belonging to; used after amounts, like "a cup of milk"
+off|adv.|（take off）脫掉；（turn off）關掉|not on
+often|adv.|常常|many times
+oh|int.|喔|you say this when you feel or learn something
+OK|int. / adj.|好；可以|yes; all right
+old|adj.|舊的；老的|not new; not young
+Olympic|adj.|奧運的|of the biggest sports event in the world
+on|prep.|在…上面；在（某天）；正在播|touching the top of; used with days; showing on TV
+only|adj.|唯一的|with no others
+oops|int.|糟糕|you say this when you make a small mistake
+or|conj.|或者；否則|used between two choices
+orange|adj. / n.|橘色（的）|the color between red and yellow
+order|n.|順序；整齊|when things are in the right place
+other|adj.|其他的|not this one
+our|adj.|我們的|belonging to us
+out|adv. / prep.|外面；遠離|not in; away from
+over|prep.|在…上面；越過|above or across
+pay,pays,paid|v.|付錢|to give money for something
+palm|n.|（palm tree）棕櫚樹|palm tree: a tall tree in warm places
+pan|n.|平底鍋|a flat metal thing you cook with
+pancake,pancakes|n.|鬆餅|a thin, flat, round cake you cook in a pan
+paper|n.|紙|you write on it
+part|n.|部分|a piece of something; not all
+party|n.|派對|people come together to eat, play, and have fun
+passenger,passengers|n.|乘客|a person who rides in a bus, plane, or ship
+person,people|n.|人|a man, woman, or child
+pet,pets|n.|寵物|an animal that lives with you
+phone|n.|手機；電話|you use it to call people
+pick|v.|（pick up）拿起；撿起|pick up: to take something with your hand
+picture|n.|圖畫；照片|something you draw, or a photo
+pie,pies|n.|派|a round food with fruit or meat inside
+piece,pieces|n.|一片；一張；一塊|one part of something
+place|n.|地方|a home, a park, a school, and so on
+5:place|n.|名次|your number in a contest: first, second, last
+plane|n.|飛機|it flies in the sky and carries people
+play,played|v.|玩|to do something for fun
+please|adv.|請|you say this when you ask nicely
+pool,pools|n.|游泳池|a place with water for swimming
+popular|adj.|受歡迎的|liked by many people
+powder|n.|粉末|something dry and soft, like flour
+practice,practiced|v.|練習|to do something many times to get better
+present,presents|n.|禮物|a gift
+price|n.|價格|how much money something costs
+prize,prizes|n.|獎；獎品|what a winner gets
+problem,problems|n.|問題；煩惱|something that is hard or makes you worry
+put,puts|v.|放|to move something to a place
+quarter,quarters|n.|四分之一|one of four parts that are the same size
+quiet|adj.|安靜的|with little or no sound
+raining|v.|下雨|water is falling from the sky (rain)
+ranch|n.|牧場|a big farm with cows or horses
+read,reads,reading|v.|閱讀；唸|to look at words and understand or say them
+really|adv.|真的|very; it is true
+receipt|n.|收據|a piece of paper that shows what you bought
+recipe,recipes|n.|食譜|it tells you how to make a food
+red|adj.|紅色的|the color of an apple
+refund|n.|退款|the money a store gives back to you
+remote|n.|遙控器|you hold it and use it to change the TV channel
+restaurant,restaurants|n.|餐廳|a place where you buy and eat food
+return|v.|退還；歸還|to take something back
+ribbon|n.|緞帶；緞帶獎章|a long, thin piece of cloth; a winner gets one
+ride,rides|v.|搭乘|to sit in or on something that moves
+right|adj. / adv.|對的；（right now / right away）馬上|good and true, not wrong; right now: at this minute
+room|n.|房間|a part of a house or building
+round|adj.|圓的|like a ball or a circle
+sad|adj.|難過的|not happy
+safe|adj.|安全的|not in danger
+sale|n.|特價；販售（on sale 特價中）|a time when prices are lower
+salt|n.|鹽|white food from the sea; it makes food taste better
+Saturday|n.|星期六|the day after Friday
+say,says|v.|說|to speak words
+school|n.|學校|a place where you learn
+sea|n.|海|a very big place of blue water
+second|adj. / adv.|第二|number two; after the first
+see,saw|v.|看到|to use your eyes
+sell,selling,sells|v.|賣|to give something and get money for it
+send,sends|v.|寄；傳送|to make something go to another person
+sentence,sentences|n.|句子|words that tell one idea
+shade|n.|陰涼處|a cool place away from the sun
+shark|n.|鯊魚|a big fish with many teeth
+she|pron.|她|a girl or woman
+ship|n.|（大）船|a very big boat
+shoe,shoes|n.|鞋子|you wear them on your feet
+shop,shops|n.|商店|a place where you buy things
+shopping|n.|購物|going to stores to buy things
+short|adj.|短的|not long
+show,shows|n.|節目|something you watch on TV
+1,5:show,shows|v.|給…看；顯示|to let someone see something
+sick|adj.|生病的|not well
+singing|n.|唱歌|making music with your voice
+sit,sat|v.|坐|to rest on a chair or on the floor
+skiing|n.|滑雪|the sport of moving fast over snow
+ski,skis|n.|滑雪板|long, flat things you wear on your feet to go over snow
+skin|n.|皮膚|it covers all your body
+sky|n.|天空|you see the sun and clouds there
+sleep|v.|睡覺|to close your eyes and rest at night
+slowly|adv.|慢慢地|not fast
+small|adj.|小的|not big
+smell,smells|v.|聞起來|to have a smell; you use your nose
+snorkeling|n.|浮潛|swimming with a tube and looking under the water
+snow|n.|雪|soft, white, cold; it falls from the sky
+snowy|adj.|多雪的|with a lot of snow
+so|adv. / conj.|所以；非常；也|for this reason; very
+sofa|n.|沙發|a long, soft chair
+some|adj.|一些|a few; not all
+someone,someone's|pron.|某人|a person
+something|pron.|某件事；某樣東西|a thing
+sometimes|adv.|有時候|not always
+son,son's|n.|兒子|a boy child of a mom or dad
+soon|adv.|很快；不久|in a short time
+sorry|adj.|抱歉的；遺憾的|feeling bad about something
+sound|n.|聲音|something you hear
+3:sounds|v.|聽起來|seems, when you hear about it
+soup|n.|湯|hot food you eat with a spoon
+spoon|n.|湯匙|you eat soup with it
+sport,sports|n.|運動|baseball, swimming, skiing, and so on
+start,starts|v.|開始|to begin
+state,states|n.|（美國的）州|one part of the U.S., like Florida
+stay,stays|v.|留下；保持|to be in a place and not go away
+stir|v.|攪拌|to move food around with a spoon
+stand,stood|v.|站|to be on your feet
+stop,stops|v.|停止；停靠|to not move or not do something any more
+store,stores|n.|商店|a place where you buy things
+storm,storms|n.|暴風雨|very bad weather with rain and wind
+story|n.|故事|it tells what happened to someone
+strong|adj.|強壯的；耐用的|not weak; not easy to break
+subject|n.|（郵件）主旨|what an email is about
+sugar|n.|糖|it is white and very sweet
+suggestion,suggestions|n.|建議|an idea that may help someone
+sun|n.|太陽；陽光|it is bright and hot in the sky
+sunburn|n.|曬傷|red skin that hurts after too much sun
+Sunday|n.|星期日|the day after Saturday
+sure|int. / adj.|當然；確定的|yes, OK
+sweater,sweaters|n.|毛衣|warm clothes for the top part of your body
+swim|v.|游泳|to move in water with your arms and legs
+swimming|n.|游泳|moving in water with your arms and legs
+table|n.|桌子|you put food or books on it
+take,took|v.|拿；搭乘；（take off）脫掉|to get with your hand; to ride; take off: stop wearing
+talk,talking|v.|說話；談論|to say things to someone
+taste,tasted|v.|嚐起來|to have a taste; you use your mouth
+tea|n.|茶|a hot drink made from leaves
+teacher|n.|老師|a person who helps you learn
+teach,teaches|v.|教|to help someone learn
+teaspoon,teaspoons|n.|茶匙|a small spoon
+Ted,Ted's||泰德（男生名）|a boy's name
+tell,telling,tells|v.|告訴|to say something to someone
+terrific|adj.|很棒的|very, very good
+than|conj.|比|used when you talk about two different things
+thank,thanks|v. / n.|謝謝|you say this when someone is nice to you
+that|adj. / pron.|那個|the one over there; the one you know
+that's|pron. + v.|那是|that is
+the|art.|這（個）；那（個）|used when you know which one
+their|adj.|他們的|belonging to them
+them|pron.|他們；它們（受格）|two or more people or things
+then|adv.|然後；那時；那麼|next; at that time
+there|adv.|那裡；（there is / are）有|in that place; there is: something is in a place
+there's|adv. + v.|有|there is
+these|adj. / pron.|這些|more than one thing here
+they|pron.|他們；它們|two or more people or things
+they're|pron. + v.|他們是；他們在|they are
+thin|adj.|薄的；細的|not thick; not fat
+thing,things|n.|東西；事情|anything you can see, touch, or do
+think|v.|想；認為|to use your head; to have an idea
+third|adj. / adv.|第三|number three
+this|adj. / pron.|這個|the one here
+through|prep.|穿過|from one side to the other
+thunder|n.|雷聲|the big sound in a storm
+ticket|n.|票|you buy it to see a movie or ride a train
+time|n.|時間；次|minutes, hours, and days; one time: once
+tired|adj.|累的|You want to rest or sleep.
+title|n.|標題|the name of a book or story
+to|prep.|到；給；（to + 動詞）去做|in the direction of; used before a verb
+today|adv. / n.|今天|this day
+today's|n.|今天的|of this day
+together|adv.|一起|with each other
+tomorrow|adv. / n.|明天|the day after today
+too|adv.|也；太|also; more than is good
+top|n.|上面的部分|the highest part
+town|n.|小鎮|a small place with houses and shops
+toy|n.|玩具|a child plays with it
+tree,trees|n.|樹|a tall plant with leaves
+trip|n.|旅行|when you go to a place and come back
+truth|n.|實話；事實|what is true
+try,trying|v.|嘗試|to do something and see if you can or if you like it
+tube|n.|管子|a long, thin, round thing; air can go through it
+turn,turns|v.|（turn off）關掉|turn off: to make a TV or light stop
+TV|n.|電視|you watch shows on it
+U|n.|（the U.S.）美國|the U.S.: the United States of America
+ugly|adj.|醜的|not nice to look at
+ugliest|adj.|最醜的|more ugly than all the others
+under|prep.|在…下面|below something
+understand|v.|理解；明白|to know what something means or how someone feels
+up|adv.|向上；（價格）上漲|to a higher place
+5:up|adv.|（cheer up）振作起來；（give up）放棄|cheer up: to feel happier; give up: to stop trying
+6:up|adv.|（clean up）清理乾淨|clean up: to make a place clean again
+7:up|adv.|（pick up）拿起|pick up: to take with your hand
+us|pron.|我們（受格）|you and me; me and other people
+use,used,using|v.|使用|to do something with a thing
+V|n.|動詞（verb 的縮寫）|short for "verb"
+vacation,vacations|n.|假期|a time with no school or work; many people take trips
+vegetable,vegetables|n.|蔬菜|plants you can eat, like corn
+very|adv.|非常|used to make a word stronger
+visit,visits|v. / n.|拜訪；參觀|to go and see a person or place
+wait|v.|等待|to stay until something happens
+want,wanted,wants|v.|想要|to feel that you would like something
+warm|adj.|溫暖的|a little hot
+wasn't|v.|不是（過去）|was not
+watch,watched,watching|v.|觀看|to look at something for some time
+water|n.|水|you drink it; seas are full of it
+waterskiing|n.|滑水|skiing on water behind a boat
+2:way|n.|方式|how you do something
+7:way|n.|（No way!）才不要|No way!: No!
+we|pron.|我們|you and me; me and other people
+wear,wears,wearing|v.|穿；戴|to have clothes on your body
+weather|n.|天氣|sun, rain, wind, hot, or cold
+website|n.|網站|pages you look at on the internet
+week|n.|星期；週|seven days
+welcome|adj.|（You're welcome.）不客氣|you're welcome: you say this after "thank you"
+whale,whales|n.|鯨魚|a very, very big animal in the sea
+what|pron. / adj.|什麼；（What a …!）真是|used to ask about a thing
+what's|pron. + v.|…是什麼|what is
+when|adv. / conj.|何時；當…時|at what time; at the time that
+where|adv. / conj.|哪裡；在…的地方|in what place
+which|adj. / pron.|哪一個|what one
+white|adj.|白色的|the color of snow
+whites|n.|蛋白（egg whites）|the clear part of eggs; it turns white when you cook it
+who|pron.|誰；…的人|what person
+why|adv.|為什麼|for what reason
+will|aux.|將會|used to talk about later
+win,won,wins|v.|贏；得獎|to be the best in a game or contest
+winner|n.|優勝者|the person who wins
+winter|n.|冬天|the cold time of the year
+with|prep.|和…一起；用|together; using
+woman|n.|女士|a girl who is grown up
+won't|aux.|不會|will not
+word,words|n.|字；話|you say it or write it
+work,works|n. / v.|工作|to do a job
+worry|v.|擔心|to think bad things may happen
+would|aux.|（would like）想要|would like: want (a nice way to say it)
+wow|int.|哇|you say this when something is great
+write,writes|v.|寫|to put words on paper
+writer|n.|作者|a person who writes
+wrong|adj.|不對勁的；錯的|not right
+year,years|n.|年|12 months
+yellow|adj.|黃色的|the color of the sun
+yes|adv.|是；對|you say this when you agree
+yesterday|adv. / n.|昨天|the day before today
+yet|adv.|還（沒）|until now
+you|pron.|你；你們|the person I am speaking to
+you're|pron. + v.|你是|you are
+your|adj.|你的；你們的|belonging to you
+as|prep. / conj.|當作；像|used to say two things are the same
+S||（the U.S.）美國|the U.S.: the United States of America
+U.S.|n.|美國|the United States of America

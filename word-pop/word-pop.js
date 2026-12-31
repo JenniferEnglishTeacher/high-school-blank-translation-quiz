@@ -2,11 +2,12 @@
    頁面用法：WordPop.load('gept-u01')                           載入 word-pop/gept-u01.js（由 _src/word-pop/build.py 產生）
              WordPop.wrap(元素, 句子編號, {target, cls, onLook})   讓元素裡的字都可以查；元素裡的 <mark> 是本題／本卡單字
              target={word,pos,zh,en,say}：<mark> 的解釋；沒有給 target 的 <mark> 和 .hide（遮住的字）不會顯示解釋。
+   WORD_POP.k={字:KK 音標}（可省略）：有的話會顯示在單字旁邊。
    WordPop.sound=()=>false 可關掉「滑鼠移過就唸」（點一下還是會唸）。 */
 (() => {
   'use strict';
   if (window.WordPop) return;
-  const BASE = new URL('.', document.currentScript.src).href, VER = new URL(document.currentScript.src).search;
+  const BASE = new URL('.', document.currentScript.src || location.href).href, VER = document.currentScript.src ? new URL(document.currentScript.src).search : '';
   const TOKEN = /U\.S\.|[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’]*/g; // same as in build.py
   const INFO = new WeakMap();
   let pop, anchor = null, hideTimer = 0, showTimer = 0, lookTimer = 0;
@@ -18,6 +19,7 @@
 #wordPop[hidden]{display:none}#wordPop .wp-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 #wordPop button{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#ede9fe;font-size:18px;line-height:1;cursor:pointer}
 #wordPop b{font-size:21px;color:#3b2a7e;overflow-wrap:anywhere}#wordPop i{font-style:normal;font-size:14px;font-weight:700;color:#a8503a}
+#wordPop .wp-kk{font:400 16px/1.4 "Lucida Sans Unicode","DejaVu Sans",Arial,sans-serif;color:#475569}#wordPop .wp-kk:empty{display:none}
 #wordPop .wp-en{margin-top:6px}#wordPop .wp-zh{margin-top:4px;font-size:18px;font-weight:700;color:#2f5f64}`;
   document.head.append(style);
 
@@ -56,12 +58,12 @@
     if (i === undefined) for (const k in D.s) if ((i = D.s[k][form] ?? D.s[k][base]) !== undefined) break;
     if (i === undefined) return { word, say: word, zh: '這個字還沒有解釋。' };
     const [w, pos, zh, en] = D.e[i], same = w.toLowerCase() === form || w.toLowerCase() === base;
-    return { word: same ? w : /^[A-Z]/.test(w) ? word : form, pos: same ? pos : `${pos} · 原形 ${w}`, zh, en, say: word };
+    return { word: same ? w : /^[A-Z]/.test(w) ? word : form, pos: same ? pos : `${pos} · 原形 ${w}`, zh, en, say: word, kk: D.k?.[form] ?? D.k?.[base] };
   }
 
   function build() {
     pop = document.createElement('div'); pop.id = 'wordPop'; pop.hidden = true; pop.setAttribute('role', 'status');
-    pop.innerHTML = '<div class="wp-top"><button type="button" title="再聽一次" aria-label="再聽一次">🔊</button><b lang="en"></b><i></i></div><div class="wp-en" lang="en"></div><div class="wp-zh" lang="zh-Hant"></div>';
+    pop.innerHTML = '<div class="wp-top"><button type="button" title="再聽一次" aria-label="再聽一次">🔊</button><b lang="en"></b><span class="wp-kk"></span><i></i></div><div class="wp-en" lang="en"></div><div class="wp-zh" lang="zh-Hant"></div>';
     pop.addEventListener('pointerenter', () => clearTimeout(hideTimer));
     pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(200); });
     pop.querySelector('button').addEventListener('click', e => { e.stopPropagation(); speak(pop.dataset.say); });
@@ -79,7 +81,7 @@
     clearTimeout(hideTimer); anchor?.classList.remove('wp-on'); anchor = el; el.classList.add('wp-on');
     const d = find(info);
     pop.dataset.say = d.say || d.word;
-    pop.querySelector('b').textContent = d.word; pop.querySelector('i').textContent = d.pos || '';
+    pop.querySelector('b').textContent = d.word; pop.querySelector('i').textContent = d.pos || ''; pop.querySelector('.wp-kk').textContent = d.kk || '';
     pop.querySelector('.wp-en').textContent = d.en || ''; pop.querySelector('.wp-zh').textContent = d.zh || '';
     pop.hidden = false; place();
     if (loud) speak(pop.dataset.say);
