@@ -885,7 +885,8 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
   let gest = 0, gestAt = 0, pend = null;
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
     const t = e.target; if ((overlay && overlay.contains(t)) || (badge && badge.contains(t)) || (t && t.closest && t.closest('#tt-ov'))) return;
-    gest++; gestAt = Date.now();
+    const nav = t && t.closest && t.closest('button,a,[role=button]');   // 下一題／重新開始 only shows new text: never an answer
+    gest++; gestAt = nav && (ev === 'pointerdown' || e.key === 'Enter' || e.key === ' ') && /^[^A-Za-z\u4e00-\u9fff]*(下一|上一|next\b|previous\b|重新|再做|開始|start\b)/i.test((nav.textContent || '').trim()) ? 0 : Date.now();
   }, true));
   function signal(good, bad) {
     if (!gestAt || Date.now() - gestAt > 2500 || (!good && !bad)) return;
@@ -894,8 +895,15 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
     p.good += good; p.bad += bad; clearTimeout(p.timer);
     p.timer = setTimeout(() => { p.done = true; if (p.good && !p.bad && lastHit < p.at) correct(); }, 450);
   }
-  const ours = el => !el || (overlay && overlay.contains(el)) || (badge && badge.contains(el)) || !!(el.closest && el.closest('#tt-ov'));
-  const txtScore = (t) => { t = (t || '').replace(/\s+/g, ' ').trim(); if (!t || t.length > 160) return [0, 0]; const b = BAD_TXT.test(t); return [!b && GOOD_TXT.test(t) ? 1 : 0, b ? 1 : 0]; };
+  // quiz-upgrade.js toolbar: its menu says 答錯過的 / 本回合錯題 and is redrawn after every answer, so it must never count as a wrong answer
+  const TOOLS = '.qu-bar,.qu-src,.qu-tag';
+  const ours = el => !el || (overlay && overlay.contains(el)) || (badge && badge.contains(el)) || !!(el.closest && el.closest('#tt-ov,' + TOOLS));
+  const txtOf = el => { if (!el) return ''; if (!el.querySelector || !el.querySelector(TOOLS)) return el.textContent; const c = el.cloneNode(true); c.querySelectorAll(TOOLS).forEach(x => x.remove()); return c.textContent; };
+  // （曾答錯…）beside 正確 = right on a later try, still counts;
+  // running score lines (答對 3 / 5、正確率 80%、Correct: 3) are redrawn with every question: not a verdict on this answer
+  const TALLY = /(?:答對|答錯|正確|錯誤|錯題|\bcorrect|\bwrong|\bincorrect)(?:率|題數|數)?\s*[：:]?\s*\d+(?:\s*\/\s*\d+)?\s*[%題]?/gi;
+  const txtScore = (t) => { t = (t || '').replace(/\s+/g, ' ').replace(/[（(]曾答錯[^）)]*[）)]/g, ' ').replace(TALLY, ' ').trim(); if (!t || t.length > 160) return [0, 0]; const b = BAD_TXT.test(t); return [!b && GOOD_TXT.test(t) ? 1 : 0, b ? 1 : 0]; };
+  const manual = () => !!(window.RewardGamesConfig && window.RewardGamesConfig.manual); // the page reports every correct answer itself
   function generic(m) {
     if (!gestAt || Date.now() - gestAt > 2500) return;
     if (m.type === 'attributes') {
@@ -904,26 +912,28 @@ border:2px solid #f2b632;border-radius:999px;background:#0f5747;color:#fff;paddi
         const old = new Set((m.oldValue || '').split(/\s+/)); let g = 0, b = 0;
         el.classList.forEach(c => { if (old.has(c)) return; if (GOOD_CLS.test(c)) g = 1; if (BAD_CLS.test(c)) b = 1; });
         if (g || b) signal(g, b);
-        if (g || (m.oldValue && /\bhidden\b/.test(m.oldValue) && !el.classList.contains('hidden'))) { const [tg, tb] = txtScore(el.textContent); signal(tg, tb); }
-      } else if (m.attributeName === 'hidden' && !el.hidden) { const [tg, tb] = txtScore(el.textContent); signal(tg, tb); }
+        if (g || (m.oldValue && /\bhidden\b/.test(m.oldValue) && !el.classList.contains('hidden'))) { const [tg, tb] = txtScore(txtOf(el)); signal(tg, tb); }
+      } else if (m.attributeName === 'hidden' && !el.hidden) { const [tg, tb] = txtScore(txtOf(el)); signal(tg, tb); }
     } else if (m.type === 'childList') {
       const host = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (ours(host)) return;
+      let seen = 0;
       m.addedNodes.forEach(n => {
-        if (n.nodeType === 3) { const [g, b] = txtScore(n.textContent); signal(g, b); return; }
-        if (n.nodeType !== 1 || ours(n)) return;
+        if (n.nodeType === 3) { seen++; const [g, b] = txtScore(n.textContent); signal(g, b); return; }
+        if (n.nodeType !== 1 || ours(n)) return; seen++;
         let g = 0, b = 0;
         [n, ...n.querySelectorAll('[class]')].slice(0, 60).forEach(e => e.classList && e.classList.forEach(c => { if (GOOD_CLS.test(c)) g = 1; if (BAD_CLS.test(c)) b = 1; }));
-        const [tg, tb] = txtScore(n.textContent); signal(g || tg, b || tb);
+        const [tg, tb] = txtScore(txtOf(n)); signal(g || tg, b || tb);
       });
-      if (m.addedNodes.length && host) { const [g, b] = txtScore(host.textContent); signal(g, b); }
+      if (seen && host) { const [g, b] = txtScore(txtOf(host)); signal(g, b); }
     } else if (m.type === 'characterData') {
-      const host = m.target.parentElement; if (ours(host)) return; const [g, b] = txtScore(host && host.textContent); signal(g, b);
+      const host = m.target.parentElement; if (ours(host)) return; const [g, b] = txtScore(txtOf(host)); signal(g, b);
     }
   }
   function start() {
     mount();
     document.querySelectorAll('.feedback').forEach(el => fbState.set(el, { armed: !el.classList.contains('ok'), sig: el.textContent.replace(/\s+/g, ' ').trim() }));
     const mo = new MutationObserver(list => {
+      if (manual()) return;
       for (const m of list) {
         try { generic(m); } catch (_) { }
         if (m.type === 'attributes') inspect(m.target, m.oldValue || '');

@@ -98,6 +98,8 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
   }
   const fb = (cls, t) => { $('#fb').innerHTML = `<div class="feedback ${cls}">${t}</div>`; };
   const showNext = () => { const n = $('#next'); n.classList.remove('hidden'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); };
+  window.RewardGamesConfig = { ...window.RewardGamesConfig, manual: true }; // this page reports correct answers itself, one per finished question number
+  const reward = n => { for (let i = 0; i < n; i++) document.dispatchEvent(new CustomEvent('reward-correct')); }; // 5 = one mini-game (reward-games.js)
   const add = o => log.push({ sec: cur.sec, it: cur.it, ...o });
   const head = it => (it.h ? `<h3>${esc(it.h)}</h3>` : '') + (it.ctx ? `<div class="ctx" tabindex="0">${rich(it.ctx)}</div>` : '')
     + (it.table ? `<div class="tw"><table>${it.table.map((r, i) => `<tr>${r.map((c, j) => i && j ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>` : '');
@@ -115,7 +117,7 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
       add({ n: q.n, ok: first === q.a, scored: true, q: plain(q.q), answer: key, mine: first === q.a ? '' : `(${L[first]}) ${q.o[first]}` });
       const show = blank && !/… |\n/.test(q.q);
       fb('ok', `✔ 正確！答案是 ${esc(key)}${first === q.a ? '' : '（曾答錯，列入錯題複習）'}${show ? '\n' + esc(full()) : ''}`);
-      if (show) speak(full().replace(/\b[AB]: /g, '')); showNext();
+      if (show) speak(full().replace(/\b[AB]: /g, '')); reward(1); showNext();
     });
   }
 
@@ -167,11 +169,11 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
       if (allGood) {
         fb('ok', multi ? `✔ 全部正確！第一次答對 ${firstOk} / ${nums.length} 題。` : `✔ 正確！${rows[0].ok ? '' : '（第二次答對，列入錯題複習）'}\n${esc(sentence())}`);
       } else fb('bad', multi ? `第一次答對 ${firstOk} / ${nums.length} 題。綠色的字是正確答案。` : `正確答案：${esc(answer(nums[0]))}${ids[0] && it.b[ids[0]].w === 1 ? '' : '\n' + esc(sentence())}`);
-      for (let i = allGood ? 1 : 0; i < firstOk; i++) document.dispatchEvent(new CustomEvent('reward-correct'));
+      reward(nums.filter(n => ids.every(i => num(i) !== n || good[i])).length);
       if (!multi) speak(sentence().replace(/\b[AB]: /g, ''));
       if (!allGood && !multi && ids.some(i => it.b[i].w === 1)) { // other correct sentences are possible
         $('#fb').insertAdjacentHTML('beforeend', '<div class="actions"><button class="btn" id="same">我的句子意思和文法都對，算對</button></div>');
-        $('#same').onclick = e => { rows[0].ok = true; rows[0].self = true; e.target.disabled = true; e.target.textContent = '已改成答對（自己評的）'; };
+        $('#same').onclick = e => { rows[0].ok = true; rows[0].self = true; reward(1); e.target.disabled = true; e.target.textContent = '已改成答對（自己評的）'; };
       }
       showNext();
     }
@@ -184,7 +186,7 @@ label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700}
       const t = $('#ta').value.trim(); if (t.length < 5) return fb('info', '請先寫下你的答案，再看範例。');
       $('#fb').innerHTML = ''; $('#show').disabled = true;
       $('#ref').innerHTML = `<div class="reference"><b>範例</b>\n${esc(it.s)}</div><div class="actions"><button class="btn primary" data-self="1">我寫得不錯</button><button class="btn" data-self="0">還需要加強</button></div>`;
-      $$('[data-self]').forEach(b => b.onclick = () => { const ok = b.dataset.self === '1'; add({ n: it.n, ok, scored: false, q: plain(it.q), answer: it.s, mine: t }); $$('[data-self]').forEach(x => { x.disabled = true; }); if (ok) fb('ok', '✔ 完成！'); showNext(); });
+      $$('[data-self]').forEach(b => b.onclick = () => { const ok = b.dataset.self === '1'; add({ n: it.n, ok, scored: false, q: plain(it.q), answer: it.s, mine: t }); $$('[data-self]').forEach(x => { x.disabled = true; }); if (ok) { fb('ok', '✔ 完成！'); reward(1); } showNext(); });
     };
   }
 
